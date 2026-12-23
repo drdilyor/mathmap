@@ -1,0 +1,1 @@
+{"name":"mathmap","private":true,"type":"module","scripts":{"build":"node build/build.mjs"},"dependencies":{"@fontsource/ibm-plex-sans-condensed":"^5.3.1","@fontsource/stix-two-text":"^5.3.1","esbuild":"^0.28.2","katex":"^0.16.22","three":"^0.180.0"},"devDependencies":{"puppeteer-core":"^26.3.0"}}

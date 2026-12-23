@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map of mathematics</title>
+<meta name="claude:search" content="Interactive 3D map of mathematics: fields, definitions, theorems, algorithms and open problems placed so that related ones are close, coloured by area, with named theorems linking distant ones. Search, read definitions and theorems, open a local graph, or find a path between two fields.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="labels"></canvas>
+<header>
+  <div class="search"><input id="q" type="search" placeholder="Search the map" autocomplete="off" spellcheck="false" aria-label="Search the map"><kbd>/</kbd><ul id="hits" hidden></ul></div>
+  <button id="bPath" aria-expanded="false">Find a path</button>
+  <button id="bBridges" aria-pressed="true">Bridges</button>
+  <button id="bHome">Whole map</button>
+</header>
+<section id="path" hidden>
+  <div class="row"><input id="pA" list="fields" placeholder="From" aria-label="From field"><button id="pSwap" aria-label="Swap ends">⇅</button><input id="pB" list="fields" placeholder="To" aria-label="To field"><button id="pX" class="x" aria-label="Close path finder">×</button></div>
+  <ol id="pOut"></ol>
+</section>
+<datalist id="fields"></datalist>
+<nav id="legend" aria-label="Areas"></nav>
+<div id="key" role="group" aria-label="Show or hide kinds of entries"></div>
+<aside id="panel" hidden aria-live="polite"></aside>
+<section id="local" hidden><div class="bar"><span>Local graph</span><span class="seg"><button data-d="1" aria-pressed="true">1 step</button><button data-d="2" aria-pressed="false">2 steps</button></span></div><canvas id="lg"></canvas></section>
+
+<noscript>This map needs JavaScript and WebGL.</noscript>
+<script>/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

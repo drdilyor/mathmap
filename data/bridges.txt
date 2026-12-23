@@ -1,0 +1,375 @@
+# Long-range connections: id | id | label (label may be empty)
+# --- logic
+type-theory | category-theory | Curry–Howard–Lambek
+homotopy-type-theory | higher-categories | Univalence
+model-theory | arithmetic-geometry | Hrushovski: Mordell–Lang
+model-theory | additive-combinatorics | Hrushovski: approximate groups
+o-minimality | shimura-varieties | Pila–Zannier strategy
+o-minimality | hodge-theory | Bakker–Klingler–Tsimerman
+stability-theory | empirical-processes | NIP ⇔ finite VC dimension
+stability-theory | extremal-combinatorics | Malliaris–Shelah stable regularity
+computability-theory | diophantine-equations | MRDP theorem
+computability-theory | combinatorial-group-theory | Novikov–Boone; Higman embedding
+computability-theory | geometric-topology | Markov: homeomorphism problem
+descriptive-set-theory | operator-algebras | Borel complexity of classification
+descriptive-set-theory | geometric-group-theory | Hyperfinite equivalence relations
+forcing | operator-algebras | Farah: automorphisms of the Calkin algebra
+forcing | homological-algebra | Shelah: Whitehead problem
+large-cardinals | category-theory | Vopěnka's principle
+large-cardinals | knot-theory | Laver tables & braid order
+determinacy | game-theory | Infinite games
+nonstandard-analysis | additive-combinatorics | Ultraproduct limits
+nonstandard-analysis | stochastic-calculus | Loeb measures
+algorithmic-randomness | fractal-geometry | Point-to-set principle
+proof-theory | functional-analysis | Proof mining
+modal-logic | topos-theory | Lawvere–Tierney topologies
+modal-logic | general-topology | McKinsey–Tarski theorem
+ordinal-analysis | ramsey-theory | Paris–Harrington theorem
+reverse-mathematics | ramsey-theory | Strength of Ramsey's theorem
+constructive-mathematics | algorithms | Realizability
+set-theory | measure-theory | Solovay model
+# --- algebra
+galois-theory | algebraic-topology | Galois groups ↔ covering spaces
+commutative-algebra | algebraic-combinatorics | Stanley–Reisner rings
+group-theory | algebraic-topology | Fundamental group
+coxeter-groups | singularity-theory | ADE classification
+coxeter-groups | quiver-representations | Gabriel's theorem
+finite-groups | coding-theory | Golay code, Mathieu groups
+finite-groups | modular-forms | Monstrous moonshine
+cluster-algebras | teichmuller-theory | Penner coordinates; Fock–Goncharov
+cluster-algebras | mirror-symmetry | Gross–Hacking–Keel–Kontsevich
+hopf-algebras | algebraic-topology | Hopf: cohomology of Lie groups
+hopf-algebras | numerical-analysis | Butcher group
+nonassociative-algebras | quantum-mechanics | Jordan–von Neumann–Wigner
+nonassociative-algebras | homotopy-theory | Hopf invariant one
+brauer-groups | algebraic-varieties | Artin–Mumford: Brauer obstruction to rationality
+quadratic-forms | algebraic-k-theory | Milnor conjecture
+quadratic-forms | four-manifolds | Intersection forms
+combinatorial-group-theory | complexity-theory | Word problems
+geometric-group-theory | automata-theory | Automatic groups; Muller–Schupp
+semigroup-theory | complexity-theory | Barrington's theorem
+differential-algebra | integrable-systems | Morales–Ramis theorem
+valuation-theory | tropical-geometry | Tropicalisation
+profinite-groups | low-dimensional-topology | Profinite rigidity
+linear-algebra | quantum-computing | Unitary circuits
+universal-algebra | complexity-theory | CSP dichotomy
+# --- representation theory
+finite-group-representations | markov-chains | Diaconis–Shahshahani
+kac-moody-algebras | partitions-q-series | Macdonald identities
+vertex-algebras | sle | Conformal Ward identities
+moonshine | string-mathematics | No-ghost theorem in Borcherds's proof
+quantum-groups | knot-theory | Reshetikhin–Turaev invariants
+quantum-groups | low-dimensional-topology | WRT invariants
+hecke-algebras | knot-theory | Ocneanu trace: HOMFLY polynomial
+unitary-representations | spectral-graph-theory | Property (T) and expanders
+unitary-representations | quantum-field-theory | Wigner classification
+unitary-representations | special-functions | Matrix coefficients
+geometric-representation-theory | gauge-theory | Kapustin–Witten
+geometric-representation-theory | enumerative-geometry | Quantum cohomology of quiver varieties
+orbit-method | index-theory | Kirillov formula via index theorem
+tensor-categories | knot-theory | Ribbon categories
+d-modules | special-functions | Holonomic systems
+lie-algebras | poisson-geometry | Lie–Poisson structure on 𝔤*
+lie-algebras | rational-homotopy | Quillen models
+quiver-representations | gauge-theory | Nakajima quiver varieties
+quiver-representations | topological-data-analysis | Persistence modules
+highest-weight-theory | algebraic-varieties | Borel–Weil–Bott
+symmetric-functions | algebraic-topology | Cohomology of Grassmannians
+symmetric-functions | circuit-complexity | Geometric complexity theory
+# --- categories
+category-theory | lambda-calculus | Cartesian closed categories
+topos-theory | forcing | Tierney: forcing as sheaves
+operads | quantization | Kontsevich formality
+operads | knot-theory | Goodwillie–Weiss calculus
+infinity-categories | tqft | Cobordism hypothesis
+infinity-categories | geometric-representation-theory | Geometric Langlands
+algebraic-k-theory | algebraic-number-theory | Lichtenbaum conjecture
+algebraic-k-theory | geometric-topology | Waldhausen A-theory; s-cobordism
+algebraic-k-theory | operator-algebras | Elliott classification
+derived-categories | string-mathematics | D-branes, Bridgeland stability
+group-cohomology | topological-phases | Symmetry-protected phases
+sheaf-theory | pde | Sato's hyperfunctions
+sheaf-theory | symplectic-geometry | Kashiwara–Schapira; Tamarkin
+hochschild-homology | poisson-geometry | HKR and formality
+condensed-mathematics | formal-verification | Liquid tensor experiment
+monads | lambda-calculus | Moggi: computational effects
+enriched-categories | optimal-transport | Lawvere metric spaces
+applied-category-theory | quantum-computing | ZX-calculus
+model-categories | algebraic-k-theory | Waldhausen construction
+# --- number theory
+algebraic-number-theory | low-dimensional-topology | Primes ↔ knots
+algebraic-number-theory | dynamical-systems | Arithmetic of toral automorphisms
+analytic-number-theory | ergodic-theory | Sarnak conjecture
+analytic-number-theory | probability-theory | Erdős–Kac theorem
+l-functions | random-matrix-theory | Montgomery–Odlyzko; Katz–Sarnak
+l-functions | operator-algebras | Bost–Connes system
+modular-forms | discrete-geometry | Viazovska: sphere packing
+modular-forms | enumerative-geometry | Göttsche/KKV: curves on K3 surfaces
+modular-forms | string-mathematics | Partition functions, black holes
+elliptic-curves | cryptography | Elliptic curve discrete logarithm
+elliptic-curves | stable-homotopy-theory | Topological modular forms
+automorphic-forms | spectral-geometry | Selberg trace formula
+automorphic-forms | spectral-graph-theory | Ramanujan graphs
+langlands-program | conformal-field-theory | Beilinson–Drinfeld; Feigin–Frenkel
+langlands-program | mirror-symmetry | Hausel–Thaddeus
+additive-number-theory | harmonic-analysis | Decoupling ⇒ Vinogradov
+diophantine-approximation | hamiltonian-systems | Small divisors (KAM)
+diophantine-approximation | value-distribution | Vojta's dictionary
+diophantine-approximation | combinatorics-on-words | Adamczewski–Bugeaud
+transcendental-number-theory | quantum-field-theory | Feynman integrals as periods
+partitions-q-series | statistical-mechanics | Baxter: hard hexagon model
+geometry-of-numbers | cryptography | Lattice-based cryptography
+iwasawa-theory | knot-theory | Alexander ideal ↔ Iwasawa ideal
+function-field-arithmetic | coding-theory | Goppa codes
+function-field-arithmetic | algebraic-topology | Ellenberg–Venkatesh–Westerland
+arithmetic-statistics | random-matrix-theory | Cohen–Lenstra as random cokernels
+local-fields | exactly-solved-models | p-adic Whittaker functions
+sieve-theory | additive-combinatorics | Green–Tao transference
+perfectoid-spaces | commutative-algebra | André: direct summand theorem
+anabelian-geometry | mapping-class-groups | Grothendieck–Teichmüller group
+anabelian-geometry | graph-theory | Dessins d'enfants
+elementary-number-theory | cryptography | RSA
+class-field-theory | knot-theory | Mazur's analogy
+galois-representations | low-dimensional-topology | Deformations of holonomy ↔ Mazur
+arithmetic-dynamics | shimura-varieties | André–Oort analogues
+p-adic-group-representations | graph-theory | Bruhat–Tits trees
+# --- algebraic geometry
+algebraic-curves | integrable-systems | Krichever; Schottky problem
+algebraic-curves | function-field-arithmetic | Weil
+moduli-spaces | stable-homotopy-theory | Madsen–Weiss
+moduli-spaces | integrable-systems | Witten–Kontsevich: KdV
+toric-geometry | enumerative-combinatorics | Ehrhart theory
+toric-geometry | exactly-solved-models | Dimers and Harnack curves
+hodge-theory | matroid-theory | Adiprasito–Huh–Katz
+intersection-theory | convex-geometry | Hodge index ↔ Aleksandrov–Fenchel
+etale-cohomology | finite-groups-of-lie-type | Deligne–Lusztig
+etale-cohomology | analytic-number-theory | Deligne: exponential sums
+motives | quantum-field-theory | Motivic periods in amplitudes
+motives | hochschild-homology | Noncommutative motives
+birational-geometry | ricci-flow | Kähler–Ricci flow with surgery
+singularity-theory | dynamical-systems | Catastrophe theory
+singularity-theory | knot-theory | Links of plane curve singularities
+real-algebraic-geometry | complexity-theory | Decision over the reals; SOS
+invariant-theory | circuit-complexity | Mulmuley–Sohoni
+vector-bundles-moduli | integrable-systems | Hitchin system
+algebraic-varieties | mathematical-statistics | Algebraic statistics
+algebraic-varieties | incidence-geometry | Polynomial method
+mirror-symmetry | tropical-geometry | Gross–Siebert
+tropical-geometry | game-theory | Mean payoff games
+algebraic-surfaces | singularity-theory | McKay correspondence
+derived-algebraic-geometry | symplectic-geometry | Shifted symplectic structures
+abelian-varieties | dispersive-pde | Quasi-periodic KdV solutions
+noncommutative-algebraic-geometry | exactly-solved-models | Sklyanin algebra
+k-stability | geometric-analysis | Yau–Tian–Donaldson
+# --- topology
+algebraic-topology | distribution-theory | De Rham currents
+algebraic-topology | game-theory | Brouwer ⇒ Nash equilibria
+algebraic-topology | social-choice | Topological social choice
+general-topology | order-theory | Stone duality
+general-topology | operator-algebras | Gelfand duality
+topological-k-theory | operator-algebras | K-theory of C*-algebras
+topological-k-theory | string-mathematics | D-brane charges
+knot-theory | subfactors | Jones polynomial
+knot-theory | statistical-mechanics | Jones polynomial from Potts model
+knot-theory | algebraic-number-theory | Invariant trace fields
+quantum-topology | hyperbolic-geometry | Volume conjecture
+quantum-topology | quantum-computing | Approximating the Jones polynomial is BQP-complete
+braid-groups | quantum-computing | Anyonic computation
+braid-groups | hyperbolic-dynamics | Thurston–Nielsen theory of braids
+mapping-class-groups | algebraic-curves | Monodromy
+low-dimensional-topology | geometric-analysis | Geometrisation
+four-manifolds | string-mathematics | Seiberg–Witten theory
+floer-homology | hamiltonian-systems | Arnold conjecture
+morse-theory | supergeometry | Witten's deformation
+characteristic-classes | topological-phases | TKNN: Chern numbers
+equivariant-topology | topological-combinatorics | Equivariant obstruction theory
+equivariant-topology | enumerative-geometry | Virtual localisation
+fiber-bundles | gauge-theory | Yang–Mills
+differential-topology | dynamical-systems | Smale
+topological-groups | additive-combinatorics | Breuillard–Green–Tao
+coarse-geometry | pseudorandomness | Expanders
+topological-data-analysis | sheaf-theory | Persistence as sheaves
+cobordism | chromatic-homotopy-theory | Quillen: formal group laws
+cobordism | topological-phases | Freed–Hopkins
+chromatic-homotopy-theory | local-fields | Lubin–Tate theory
+rational-homotopy | commutative-algebra | Homology of local rings
+dimension-theory | operator-algebras | Nuclear dimension
+# --- geometry
+hyperbolic-geometry | algebraic-number-theory | Arithmetic hyperbolic manifolds
+hyperbolic-geometry | complex-dynamics | Sullivan's dictionary
+riemannian-geometry | optimal-transport | Lott–Sturm–Villani
+riemannian-geometry | stochastic-calculus | Malliavin; Bismut
+kahler-geometry | rational-homotopy | Formality (DGMS)
+complex-geometry | value-distribution | Kobayashi hyperbolicity
+symmetric-spaces | special-functions | Spherical functions
+symmetric-spaces | random-matrix-theory | Altland–Zirnbauer classes
+convex-geometry | symplectic-geometry | Symplectic capacities and Mahler's conjecture; Atiyah convexity
+convex-geometry | information-theory | Entropy power inequality
+convex-geometry | algorithms | Volume computation
+metric-geometry | algorithms | Metric embeddings
+metric-geometry | approximation-hardness | Sparsest cut, Goemans–Linial
+index-theory | quantum-field-theory | Anomalies
+index-theory | algebraic-varieties | Hirzebruch–Riemann–Roch
+spin-geometry | general-relativity | Witten: positive mass
+gauge-theory | knot-theory | Kronheimer–Mrowka
+geometric-measure-theory | harmonic-analysis | Kakeya; uniform rectifiability
+fractal-geometry | additive-combinatorics | Bourgain: discretised sum–product
+minimal-surfaces | general-relativity | Schoen–Yau: positive mass
+noncommutative-geometry | tilings | Gap labelling
+noncommutative-geometry | topological-phases | Bellissard: quantum Hall effect
+discrete-geometry | convex-optimization | Cohn–Elkies linear programming bound
+integral-geometry | signal-processing | Tomography
+foliations | von-neumann-algebras | Connes
+information-geometry | theory-deep-learning | Natural gradient
+ricci-flow | renormalization | Sigma-model renormalisation flow
+cartan-geometry | pde | Exterior differential systems
+contact-geometry | fluid-dynamics | Etnyre–Ghrist: Beltrami fields
+# --- analysis
+fourier-analysis | algorithms | Fast Fourier transform
+fourier-analysis | quantum-computing | Quantum Fourier transform
+harmonic-analysis | incidence-geometry | Kakeya, multilinear restriction
+harmonic-analysis | stochastic-processes | Martingale transforms (Burkholder)
+functional-analysis | quantum-mechanics | Hilbert space formalism
+banach-space-geometry | algorithms | Johnson–Lindenstrauss lemma
+banach-space-geometry | quantum-information | Grothendieck inequality, Tsirelson
+banach-space-geometry | ramsey-theory | Gowers's Ramsey theorem
+von-neumann-algebras | quantum-computing | MIP* = RE ⇒ ¬Connes embedding
+von-neumann-algebras | quantum-field-theory | Modular theory
+von-neumann-algebras | geometric-group-theory | W*-rigidity
+operator-algebras | statistical-mechanics | KMS states
+subfactors | conformal-field-theory | Conformal nets
+free-probability | finite-group-representations | Biane: large symmetric groups
+teichmuller-theory | string-mathematics | Polyakov integral
+teichmuller-theory | hyperbolic-dynamics | Teichmüller geodesic flow
+potential-theory | algebraic-number-theory | Fekete–Szegő; equidistribution
+microlocal-analysis | general-relativity | QFT on curved spacetime; black hole stability
+several-complex-variables | quantum-field-theory | Edge-of-the-wedge theorem
+several-complex-variables | birational-geometry | Multiplier ideals
+calculus-of-variations | gauge-theory | Yang–Mills functional
+special-functions | algebraic-varieties | Periods and Picard–Fuchs
+asymptotic-analysis | quantum-field-theory | Resurgence
+wavelets | mathematical-statistics | Donoho–Johnstone thresholding
+convex-analysis | large-deviations | Legendre transform
+orthogonal-polynomials | enumerative-geometry | Map enumeration via matrix models
+riemann-surfaces | exactly-solved-models | Baxter: chiral Potts model
+function-spaces | rough-paths | Besov reconstruction
+# --- dynamics / PDE
+ergodic-theory | statistical-mechanics | Thermodynamic formalism
+ergodic-theory | ramsey-theory | Furstenberg correspondence
+ergodic-theory | information-theory | Kolmogorov–Sinai entropy
+homogeneous-dynamics | quantum-chaos | Lindenstrauss: arithmetic QUE
+homogeneous-dynamics | arithmetic-geometry | Equidistribution of rational points
+symbolic-dynamics | computability-theory | Undecidable tilings
+symbolic-dynamics | information-theory | Constrained coding
+complex-dynamics | geometric-group-theory | Iterated monodromy groups
+complex-dynamics | sle | Loewner equation, conformal welding
+isomonodromy | moduli-spaces | Frobenius manifolds
+isomonodromy | conformal-field-theory | Isomonodromy/CFT correspondence
+elliptic-pde | convex-geometry | Minkowski problem
+elliptic-pde | complex-geometry | Calabi–Yau theorem
+parabolic-pde | brownian-motion | Heat kernel
+optimal-transport | fluid-dynamics | Arnold–Brenier: Euler geodesics
+optimal-transport | theory-deep-learning | Mean-field training as gradient flow
+dispersive-pde | random-matrix-theory | Nonlinear steepest descent
+dispersive-pde | statistical-mechanics | Invariant Gibbs measures
+fluid-dynamics | differential-topology | De Lellis–Székelyhidi: h-principle
+integrable-systems | kpz-universality | Tau functions
+integrable-systems | knot-theory | Colored HOMFLY, KP
+viscosity-solutions | game-theory | Tug of war (Peres–Schramm–Sheffield–Wilson)
+hyperbolic-dynamics | l-functions | Ruelle zeta functions
+ode | game-theory | Replicator dynamics
+bifurcation-theory | statistical-mechanics | Renormalisation
+# --- probability
+markov-chains | algorithms | MCMC, approximate counting
+markov-chains | bayesian-statistics | Metropolis–Hastings
+stochastic-processes | functional-analysis | Radon–Nikodym property
+brownian-motion | complex-analysis | Lévy: conformal invariance
+large-deviations | extremal-combinatorics | Chatterjee–Varadhan
+random-matrix-theory | quantum-mechanics | Wigner: nuclear spectra
+random-matrix-theory | enumerative-geometry | Topological recursion
+random-matrix-theory | enumerative-combinatorics | Genus expansion
+percolation | geometric-group-theory | Benjamini–Schramm
+sle | teichmuller-theory | Liouville quantum gravity
+gaussian-free-field | string-mathematics | Liouville theory
+gaussian-free-field | l-functions | Fyodorov–Hiary–Keating
+spdes | renormalization | Stochastic quantisation of Φ⁴
+rough-paths | theory-deep-learning | Signature method
+mathematical-statistics | communication-complexity | Information cost lower bounds
+concentration-of-measure | algorithms | Randomised algorithms
+empirical-processes | model-theory | VC dimension
+high-dimensional-statistics | statistical-mechanics | Spin glasses, replica formulas
+random-walks-groups | symmetric-spaces | Furstenberg boundary
+# --- combinatorics
+extremal-combinatorics | complexity-theory | Sunflowers and monotone circuits
+additive-combinatorics | pseudorandomness | Gowers norms, extractors
+matroid-theory | algorithms | Greedy algorithm
+matroid-theory | algebraic-varieties | Matroid strata, Mnëv universality
+graph-theory | algebraic-curves | Chip-firing: Riemann–Roch on graphs
+graph-limits | large-deviations | Large deviations of random graphs
+spectral-graph-theory | operator-algebras | Kadison–Singer (Marcus–Spielman–Srivastava)
+enumerative-combinatorics | quantum-field-theory | Feynman diagram expansion
+enumerative-combinatorics | group-theory | Burnside's lemma
+random-graphs | statistical-mechanics | Random k-SAT, cavity method
+finite-geometry | harmonic-analysis | Dvir: finite field Kakeya
+polytopes | commutative-algebra | Upper bound theorem
+polytopes | quantum-field-theory | Amplituhedron
+combinatorial-game-theory | complexity-theory | PSPACE-completeness of games
+tilings | statistical-mechanics | Random tilings, limit shapes
+design-theory | quantum-information | Mutually unbiased bases
+order-theory | algebraic-topology | Quillen: poset topology
+topological-combinatorics | complexity-theory | Evasiveness (Kahn–Saks–Sturtevant)
+algebraic-combinatorics | interacting-particles | Tableaux and the exclusion process
+# --- computation
+coding-theory | geometry-of-numbers | Leech lattice; Construction A
+coding-theory | modular-forms | Gleason's theorem
+information-theory | large-deviations | Sanov; Stein's lemma
+information-theory | group-theory | Entropy inequalities ↔ subgroup indices
+quantum-computing | elementary-number-theory | Shor's algorithm
+pseudorandomness | group-theory | Expander Cayley graphs
+communication-complexity | polytopes | Extension complexity
+algorithms | statistical-mechanics | Simulated annealing; phase transitions
+algorithms | invariant-theory | Operator scaling, null cone
+cryptography | game-theory | Interactive proofs
+boolean-functions | percolation | Noise sensitivity (Benjamini–Kalai–Schramm)
+proof-complexity | commutative-algebra | Effective Nullstellensatz
+formal-verification | discrete-geometry | Flyspeck: Kepler conjecture
+formal-verification | graph-theory | Four colour theorem
+complexity-theory | statistical-mechanics | Hardness of partition functions
+quantum-information | convex-optimization | Semidefinite hierarchies
+# --- mathematical physics
+statistical-mechanics | quantum-field-theory | Euclidean field theory
+exactly-solved-models | algebraic-combinatorics | Crystals, lattice models for Schur functions
+conformal-field-theory | moduli-spaces | Conformal blocks
+tqft | algebraic-curves | Verlinde formula
+general-relativity | differential-topology | Topology of event horizons
+schrodinger-operators | ergodic-theory | Ergodic operators; Lyapunov exponents
+schrodinger-operators | algebraic-curves | Finite-gap potentials
+quantum-field-theory | low-dimensional-topology | Witten: Chern–Simons
+topological-phases | coding-theory | Quantum error-correcting codes
+classical-mechanics | control-theory | Maximum principle
+twistor-theory | integrable-systems | Ward: reductions of ASD equations
+quantum-mechanics | probability-theory | Noncommutative probability
+renormalization | motives | Connes–Marcolli
+# --- applied
+linear-integer-programming | commutative-algebra | Toric ideals, Gröbner bases
+linear-integer-programming | game-theory | LP duality ⇔ minimax
+convex-optimization | real-algebraic-geometry | Sums of squares
+numerical-pde | algebraic-topology | Finite element exterior calculus
+numerical-analysis | symplectic-geometry | Symplectic integrators
+numerical-linear-algebra | quantum-mechanics | Density matrix renormalisation, tensor networks
+control-theory | complex-analysis | H∞ control: Nevanlinna–Pick
+mathematical-biology | algebraic-combinatorics | Phylogenetic trees
+mathematical-biology | topological-data-analysis |
+mathematical-biology | knot-theory | DNA topology
+mathematical-finance | functional-analysis | Kreps–Yan separation
+social-choice | order-theory | Lattice of stable matchings
+social-choice | graph-theory | Matching theory
+signal-processing | banach-space-geometry | Gelfand widths
+signal-processing | complex-analysis | Paley–Wiener, sampling
+theory-deep-learning | tropical-geometry | ReLU networks as tropical rational maps
+network-science | statistical-mechanics | Block models as spin systems
+queueing-theory | kpz-universality | Last-passage percolation
+continuum-mechanics | geometric-measure-theory | Fracture: Mumford–Shah functional
+continuum-mechanics | riemannian-geometry | Geometric rigidity
+data-assimilation | optimal-transport |
+stochastic-control | riemannian-geometry | Schrödinger bridges
