@@ -1,6 +1,10 @@
 // Parse data/ into {clusters, nodes, edges} and validate it.
 import fs from 'node:fs'; import path from 'node:path'; import katex from 'katex';
-export function load(root) {
+// Extra lines under an entry, or in data/links/*.txt after "@ id":
+//   needs: ids that must be understood first   lean: Mathlib declarations   read: references, separated by ;
+const EXTRA = /^(needs|lean|read):\s*(.*)$/;
+const addExtra = (n, k, v) => { n[k] = [...(n[k] || []), ...(k === 'needs' ? v.split(/[\s,]+/) : v.split(k === 'read' ? /;\s+/ : /[\s,]+/)).map(s => s.trim()).filter(Boolean)]; };
+export function load(root, leanNames) {
   const errors = [], clusters = [], nodes = [], byId = new Map();
   const dir = path.join(root, 'data/clusters');
   const checkTex = (s, where) => { for (const m of s.matchAll(/\$([^$]+)\$/g)) try { katex.renderToString(m[1], { throwOnError: true, strict: 'error' }); } catch (e) { errors.push(`${where}: ${e.message}`); }
@@ -37,10 +41,19 @@ export function load(root) {
       const h = L[i].split(' | '), text = (L[++i] || '').trim(), name = h[0].trim(), kind = KIND[(h[1] || '').replace('|', '').trim()], where = `${f}:${i}`;
       if (!kind || h.length < 2) { errors.push(`${where}: bad header "${L[i - 1].slice(0, 60)}"`); continue; }
       if (!text || !parent) { errors.push(`${where}: no text or no field`); continue; }
-      const id = slug(name); if (byId.has(id)) { errors.push(`${where}: duplicate id ${id}`); continue; }
+      const extra = []; while (EXTRA.test(L[i + 1] || '')) extra.push(L[++i].match(EXTRA));
+      const id = slug(name); if (byId.has(id)) { errors.push(`${where}: duplicate id ${id} (also in ${byId.get(id).file || 'clusters'})`); continue; }
       checkTex(text, id); checkTex(name, id);
-      const n = { id, name, size: 0, kind, parent: parent.id, msc: '', c: parent.c, near: [], ref: (h[2] || '').replace('|', '').split(/\s+/).filter(Boolean), pre: [], thm: [], text }; byId.set(id, n); nodes.push(n);
+      const n = { id, name, size: 0, kind, parent: parent.id, msc: '', c: parent.c, near: [], ref: (h[2] || '').replace('|', '').split(/\s+/).filter(Boolean), pre: [], thm: [], text, file: f }; extra.forEach(m => addExtra(n, m[1], m[2])); byId.set(id, n); nodes.push(n);
     }
+  }
+  const ldir = path.join(root, 'data/links');
+  if (fs.existsSync(ldir)) for (const f of fs.readdirSync(ldir).filter(f => f.endsWith('.txt')).sort()) {
+    let n = null; fs.readFileSync(path.join(ldir, f), 'utf8').split('\n').forEach((l, i) => {
+      if (!l.trim() || l.startsWith('#')) return; const m = l.match(EXTRA);
+      if (l.startsWith('@ ')) { n = byId.get(l.slice(2).trim()); if (!n) errors.push(`${f}:${i + 1}: unknown entry "${l.slice(2).trim()}"`); }
+      else if (m && n) addExtra(n, m[1], m[2]); else if (n) errors.push(`${f}:${i + 1}: cannot read "${l.slice(0, 50)}"`);
+    });
   }
   const idx = new Map(nodes.map((n, i) => [n.id, i])), edges = new Map();
   const key = (a, b) => a < b ? a + ',' + b : b + ',' + a;
@@ -53,7 +66,12 @@ export function load(root) {
   for (const n of nodes) for (const t of n.pre) if (idx.has(t)) { const a = idx.get(n.id), b = idx.get(t), kk = key(a, b); if (!edges.has(kk)) edges.set(kk, { a: Math.min(a, b), b: Math.max(a, b), t: 'pre', l: '' }); }
   const add = (a, b, t) => { const k = key(a, b); if (a !== b && !edges.has(k)) edges.set(k, { a: Math.min(a, b), b: Math.max(a, b), t, l: '' }); };
   for (const n of nodes) if (n.parent) add(idx.get(n.id), idx.get(n.parent), 'part');
-  for (const n of nodes) for (const r of n.ref || []) idx.has(r) ? add(idx.get(n.id), idx.get(r), 'ref') : errors.push(`${n.id} link: unknown "${r}"`);
+  for (const n of nodes) for (const r of n.ref || []) idx.has(r) ? add(idx.get(n.id), idx.get(r), 'ref') : errors.push(`${n.file}: ${n.id} link: unknown "${r}"`);
+  for (const n of nodes) { n.needs = [...new Set(n.needs || [])]; n.lean = [...new Set(n.lean || [])]; n.read ||= [];
+    n.needs = n.needs.filter(r => { if (!idx.has(r)) errors.push(`${n.file || 'fields'}: ${n.id} needs: unknown "${r}"`); else if (r === n.id || r === n.parent) errors.push(`${n.file}: ${n.id} needs itself or its own field`); else return true; });
+    if (n.parent) for (const r of n.needs) { const a = idx.get(n.id), b = idx.get(r), k = key(a, b), old = edges.get(k); if (!old || old.t === 'ref') edges.set(k, { a: Math.min(a, b), b: Math.max(a, b), t: 'need', l: '' }); }
+    if (leanNames) for (const l of n.lean) if (!leanNames.has(l)) errors.push(`${n.file || 'fields'}: ${n.id} lean: no declaration "${l}"`);
+    n.read.forEach(r => checkTex(r, n.id)); }
   // mentions: a multi-word entry name occurring in another entry's text becomes a link
   const names = nodes.filter(n => /[ –-]/.test(n.name) && !/[&$()]/.test(n.name) && n.name.length > 7).map(n => ({ i: idx.get(n.id), s: n.name.replace(/^The /, ''), }));
   const rx = names.map(o => { const w = /^[A-Z][a-z]+ (of|and|the)? ?[a-z]/.test(o.s) || /^[A-Z][a-z]+ [a-z]/.test(o.s) ? '[' + o.s[0] + o.s[0].toLowerCase() + ']' + esc(o.s.slice(1)) : esc(o.s); return { i: o.i, r: new RegExp('(?<![\\p{L}-])' + w + '(?:s|es)?(?![\\p{L}-])', 'u'), n: o.s.length }; }).sort((a, b) => b.n - a.n);
@@ -68,11 +86,15 @@ export function load(root) {
     const a = idx.get(x), b = idx.get(y), kk = key(a, b);
     if (seen.has(kk)) errors.push(`bridge duplicate: ${x} | ${y}`); seen.add(kk);
     const old = edges.get(kk);
-    if (old) { old.l = label; if (old.t === 'ref') old.t = 'bridge'; } // already adjacent: keep it as a local link, just named
+    if (old) { old.l = label; if (old.t === 'ref' || old.t === 'need') old.t = 'bridge'; } // already adjacent: keep it as a local link, just named
     else edges.set(kk, { a: Math.min(a, b), b: Math.max(a, b), t: 'bridge', l: label });
   }
   // prerequisites must be acyclic
   const st = new Map(); const visit = (id, trail) => { if (st.get(id) === 2) return; if (st.get(id) === 1) { errors.push('prerequisite cycle: ' + [...trail.slice(trail.indexOf(id)), id].join(' → ')); return; } st.set(id, 1); for (const p of byId.get(id).pre) if (byId.has(p)) visit(p, [...trail, id]); st.set(id, 2); };
   nodes.forEach(n => visit(n.id, []));
+  const s2 = new Map(), walk = (n, trail) => { if (s2.get(n) === 2) return; if (s2.get(n) === 1) { errors.push(`${n.file}: needs cycle: ` + [...trail.slice(trail.indexOf(n)), n].map(x => x.id).join(' → ')); return; } s2.set(n, 1); for (const r of n.needs) walk(byId.get(r), [...trail, n]); s2.set(n, 2); };
+  nodes.forEach(n => walk(n, []));
+  // learning order inside a field: file order, but whatever an entry needs comes first
+  for (const f of nodes) if (!f.parent) { const kids = nodes.filter(n => n.parent === f.id), out = [], seen = new Set(), put = n => { if (seen.has(n)) return; seen.add(n); n.needs.map(r => byId.get(r)).filter(r => r.parent === f.id).forEach(put); out.push(idx.get(n.id)); }; kids.forEach(put); f.order = out; }
   return { clusters, nodes, edges: [...edges.values()], errors };
 }

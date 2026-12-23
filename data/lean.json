@@ -1,0 +1,7 @@
+{
+ "CategoryTheory.SpectralSequence": "Mathlib/Algebra/Homology/SpectralSequence/Basic.html",
+ "ChainComplex": "Mathlib/Algebra/Homology/HomologicalComplex.html",
+ "HomologicalComplex": "Mathlib/Algebra/Homology/HomologicalComplex.html",
+ "IsNoetherianRing": "Mathlib/RingTheory/Noetherian/Defs.html",
+ "Module.Projective": "Mathlib/Algebra/Module/Projective.html"
+}

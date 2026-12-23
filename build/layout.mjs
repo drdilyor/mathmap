@@ -2,11 +2,11 @@
 export function layout(d) {
   // 1. fields alone decide the geography; 2. concepts settle around their field
   const F = d.nodes.filter(n => !n.parent).length, S = 1.6;
-  const base = layoutFields({ clusters: d.clusters, nodes: d.nodes.slice(0, F), edges: d.edges.filter(e => e.a < F && e.b < F && e.t !== 'ref') });
+  const base = layoutFields({ clusters: d.clusters, nodes: d.nodes.slice(0, F), edges: d.edges.filter(e => e.a < F && e.b < F && e.t !== 'ref' && e.t !== 'need') });
   const P = base.P.map(p => p.map(v => v * S)), idx = new Map(d.nodes.map((n, i) => [n.id, i]));
   const C = d.nodes.slice(F).map((n, k) => { const kids = k * 2.399963, y = 1 - 2 * ((k * .618034) % 1), r = Math.sqrt(1 - y * y), par = idx.get(n.parent); return { i: F + k, par, dir: [Math.cos(kids) * r, y, Math.sin(kids) * r], refs: [] }; });
   C.forEach(c => { P[c.i] = P[c.par].map((v, q) => v + c.dir[q] * 13); });
-  d.edges.forEach(e => { if (e.t === 'ref') { if (e.a >= F) C[e.a - F].refs.push(e.b); if (e.b >= F) C[e.b - F].refs.push(e.a); } });
+  d.edges.forEach(e => { if (e.t === 'ref' || e.t === 'need') { if (e.a >= F) C[e.a - F].refs.push(e.b); if (e.b >= F) C[e.b - F].refs.push(e.a); } });
   for (let it = 0; it < 220; it++) {
     const al = 1 - it / 220, G = new Map(), cell = 14, k3 = p => p.map(v => Math.floor(v / cell)); P.forEach((p, i) => { const k = k3(p).join(); (G.get(k) || G.set(k, []).get(k)).push(i); });
     const mv = C.map(c => {

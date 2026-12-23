@@ -12,9 +12,10 @@ const tex = s => s.split(/\$([^$]+)\$/).map((p, i) => i % 2 ? katex.renderToStri
 const plain = s => s.replace(/\$([^$]+)\$/g, (_, t) => t.replace(/\\(mathbb|mathrm|mathcal|mathsf|mathfrak|overline|operatorname)\s*/g, '').replace(/[{}\\]/g, ''));
 const col = clusters.map(c => new THREE.Color(c.color));
 const byId = new Map(nodes.map((n, i) => [n.id, i]));
-nodes.forEach((n, i) => { n.i = i; n.v = new THREE.Vector3(...n.p); n.adj = []; n.pre = n.pre.map(x => byId.get(x)); n.next = []; n.kind ||= 0; n.sub = []; n.r = [1.25, 2.1, 3, 4.3][n.size]; });
+nodes.forEach((n, i) => { n.i = i; n.v = new THREE.Vector3(...n.p); n.adj = []; n.pre = n.pre.map(x => byId.get(x)); n.next = []; n.kind ||= 0; n.sub = []; n.used = []; n.needs = n.needs.map(x => byId.get(x)); n.r = [1.25, 2.1, 3, 4.3][n.size]; });
 const KIND = [['Field', 'Fields'], ['Definition', 'Definitions'], ['Theorem', 'Theorems'], ['Open problem', 'Open problems'], ['Algorithm', 'Algorithms']];
-nodes.forEach(n => { if (n.parent) { n.par = byId.get(n.parent); nodes[n.par].sub.push(n.i); } });
+nodes.forEach(n => { if (n.parent) { n.par = byId.get(n.parent); } else n.sub = n.order; });
+nodes.forEach(n => n.needs.forEach(p => nodes[p].used.push(n.i)));
 nodes.forEach(n => n.pre.forEach(p => nodes[p].next.push(n.i)));
 edges.forEach((e, k) => { e.k = k; nodes[e.a].adj.push([e.b, e]); nodes[e.b].adj.push([e.a, e]); });
 clusters.forEach((c, k) => { c.n = nodes.filter(n => n.c === k && !n.parent); c.v = c.n.reduce((s, n) => s.add(n.v), new THREE.Vector3()).divideScalar(c.n.length); c.rad = Math.sqrt(c.n.reduce((s, n) => s + n.v.distanceToSquared(c.v), 0) / c.n.length); });
@@ -39,7 +40,7 @@ fogPts.renderOrder = -2; scene.add(fogPts);
 // nodes
 const ng = new THREE.BufferGeometry(); ng.setAttribute('position', attr(n => n.p, 3)); ng.setAttribute('color', attr(n => col[n.c].toArray(), 3)); ng.setAttribute('rad', attr(n => [n.r], 1)); ng.setAttribute('kind', attr(n => [n.kind], 1));
 const lit = new Float32Array(N).fill(1); ng.setAttribute('lit', new THREE.BufferAttribute(lit, 1));
-const pts = new THREE.Points(ng, mk(`attribute vec3 color;attribute float rad,lit,kind;varying vec3 c;varying float l,z,k,o;uniform float uH,uRef;void main(){c=color;l=lit;k=kind;vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;o=kind<.5||lit>1.?1.:1.-smoothstep(uRef*.34,uRef*.72,z);if(lit<=0.)o=0.;gl_Position=o<.02?vec4(9.,9.,9.,1.):projectionMatrix*p;gl_PointSize=max(2.*rad*uH/-p.z*(l>1.?1.3:1.)*(kind>1.5?1.25:1.),2.);}`,
+const pts = new THREE.Points(ng, mk(`attribute vec3 color;attribute float rad,lit,kind;varying vec3 c;varying float l,z,k,o;uniform float uH,uRef;void main(){c=color;l=lit;k=kind;vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;o=kind<.5||lit>1.?1.:1.-smoothstep(uRef*.34,uRef*.72,z);if(lit<=0.)o=0.;gl_Position=o<.02?vec4(9.,9.,9.,1.):projectionMatrix*p;if(lit<.5&&o>.02)gl_Position.z=gl_Position.w*.9999;gl_PointSize=max(2.*rad*uH/-p.z*(l>1.?1.3:1.)*(kind>1.5?1.25:1.),2.);}`,
   `varying vec3 c;varying float l,z,k,o;uniform float uRef;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q),s=1.;if(k>3.5){d=max(abs(q.x),abs(q.y))/.74;d*=d;}else if(k>2.5){if(d<.3&&d>.0)discard;}else if(k>1.5){d=abs(q.x)+abs(q.y);d*=d;s=q.y<0.?1.:.8;}if(d>1.)discard;float e=(1.-smoothstep(.8,1.,d))*o;if(k<1.5)s=.72+.28*dot(normalize(vec3(q.x,-q.y,sqrt(1.-d))),vec3(-.4,.6,.69));vec3 k=c*s;float far=smoothstep(uRef*.75,uRef*1.9,z)*.45;k=mix(k,vec3(.063,.07,.086),far);if(l>1.)k=mix(k,vec3(1.),.35);k=mix(vec3(.12,.13,.155),k,min(l,1.));gl_FragColor=vec4(k,e);}`, { depthWrite: true }));
 scene.add(pts);
 // links
@@ -58,10 +59,10 @@ const lineSet = (list, seg, alpha) => {
   m.renderOrder = -1; scene.add(m);
   return { m, u, set(f) { for (let i = 0; i < ids.length; i++) al[i] = f(edges[ids[i]]); g.attributes.al.needsUpdate = true; } };
 };
-const near = lineSet(edges.filter(e => e.t === 'near' || e.t === 'pre'), 1, .3), part = lineSet(edges.filter(e => e.t === 'part'), 1, .3), refs = lineSet(edges.filter(e => e.t === 'ref'), 1, .3), bridges = lineSet(edges.filter(e => e.t === 'bridge'), 18, .16);
+const near = lineSet(edges.filter(e => e.t === 'near' || e.t === 'pre'), 1, .3), part = lineSet(edges.filter(e => e.t === 'part'), 1, .3), refs = lineSet(edges.filter(e => e.t === 'ref' || e.t === 'need'), 1, .3), bridges = lineSet(edges.filter(e => e.t === 'bridge'), 18, .16);
 
 // ---------- state
-let sel = -1, hov = -1, path = null, hovC = -1, selC = -1, showBridges = true, dirty = true, W = 0, H = 0, focus = null, dimC = -1;
+let sel = -1, hov = -1, path = null, hovC = -1, selC = -1, showBridges = true, onlyLean = false, dirty = true, W = 0, H = 0, focus = null, dimC = -1;
 function restyle() {
   const act = hov >= 0 && !path ? hov : sel;
   let on = null, eOn = null;
@@ -70,9 +71,10 @@ function restyle() {
   focus = on;
   const pc = on ? -1 : hovC >= 0 ? hovC : selC; dimC = pc; [...$('legend').children].forEach((b, k) => b.classList.toggle('on', k === pc));
   for (let i = 0; i < N; i++) lit[i] = on ? on.has(i) ? 2 : .16 : pc >= 0 ? nodes[i].c === pc ? 1 : .2 : 1;
+  if (onlyLean && !on) for (let i = 0; i < N; i++) if (!nodes[i].lean.length) lit[i] = Math.min(lit[i], .14);
   for (let i = 0; i < N; i++) if (HIDE.has(nodes[i].kind) && lit[i] < 2) lit[i] = 0;
   ng.attributes.lit.needsUpdate = true;
-  const f = e => eOn ? eOn.has(e) ? ((e.t === 'pre' || e.t === 'ref') && !path ? 1.45 : 1.9) : .22 : pc >= 0 ? (nodes[e.a].c === pc || nodes[e.b].c === pc ? 1 : .08) : e.t === 'pre' ? 0 : 1;
+  const f = e => eOn ? eOn.has(e) ? ((e.t === 'pre' || e.t === 'ref' || e.t === 'need') && !path ? 1.45 : 1.9) : .22 : pc >= 0 ? (nodes[e.a].c === pc || nodes[e.b].c === pc ? 1 : .08) : e.t === 'pre' ? 0 : 1;
   near.set(f); const dead = e => HIDE.has(nodes[e.a].kind) || HIDE.has(nodes[e.b].kind); part.set(e => dead(e) && !eOn?.has(e) ? 0 : f(e)); refs.set(e => eOn?.has(e) ? f(e) : 0); bridges.set(e => showBridges || eOn?.has(e) ? f(e) : 0); dirty = true;
 }
 // ---------- camera
@@ -114,7 +116,7 @@ function drawLabels() {
   const first = focus ? [...new Set([...(path ? path.nodes : [hov >= 0 ? hov : sel]), ...order.filter(i => focus.has(i))])] : order;
   for (const i of first) {
     const n = nodes[i], s = scr[i]; if (s.z < 5 || s.x < -50 || s.x > W + 20 || s.y < -10 || s.y > H + 10) continue;
-    if (s.v < .3) continue; const need = [5.2, 4.8, 4.2, 3.6][n.size]; let a = focus ? 1 : Math.min(1, (s.r - need) / 1.2);
+    if (s.v < .3 || (onlyLean && !focus && !n.lean.length)) continue; const need = [5.2, 4.8, 4.2, 3.6][n.size]; let a = focus ? 1 : Math.min(1, (s.r - need) / 1.2);
     if (dimC >= 0 && n.c !== dimC) a = 0; if (!focus && n.c !== dimC) a *= 1 - out; if (!focus && n.c === dimC && !n.kind && s.r > 2) a = 1;
     if (a < .3) continue;
     const big = path ? path.nodes.includes(i) : i === hov || i === sel, px = big ? 17 : n.kind ? Math.max(12, Math.min(15, 10 + s.r * .4)) : Math.max(12.5, Math.min(17, 11 + s.r * .45)); cx.font = `${n.size === 3 || big ? 600 : 400} ${px}px ${F}`;
@@ -151,13 +153,13 @@ function select(i, keep) {
   sel = i; hov = -1; document.body.classList.toggle('sel', i >= 0); $('panel').hidden = i < 0; $('local').hidden = i < 0;
   history.replaceState(null, '', i < 0 ? location.pathname + location.search : '#' + nodes[i].id);
   if (i >= 0) {
-    selC = -1; const n = nodes[i], c = clusters[n.c], br = n.adj.filter(([, e]) => e.t === 'bridge' || e.l), loc = n.adj.filter(([j, e]) => e.t === 'near' && !e.l && !n.pre.includes(j) && !n.next.includes(j)), see = n.adj.filter(([, e]) => e.t === 'ref' && !e.l).map(x => x[0]);
+    selC = -1; const n = nodes[i], c = clusters[n.c], br = n.adj.filter(([, e]) => e.t === 'bridge' || e.l), loc = n.adj.filter(([j, e]) => e.t === 'near' && !e.l && !n.pre.includes(j) && !n.next.includes(j)), see = n.adj.filter(([j, e]) => (e.t === 'ref' || (e.t === 'need' && !n.needs.includes(j) && !n.used.includes(j))) && !e.l).map(x => x[0]);
     const bySize = l => [...l].sort((a, b) => nodes[b].size - nodes[a].size);
     const sec = (t, l) => l.length ? `<h2>${t}</h2><div class="links">${l.map(chip).join('')}</div>` : '';
     $('panel').innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="area" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)}</div><h1>${tex(n.name)}</h1><div class="msc">${n.parent ? `${KIND[n.kind][0]} in <a data-n="${n.par}" href="#${n.parent}">${esc(nodes[n.par].name)}</a>` : 'MSC ' + esc(n.msc)}</div>
 <p class="text">${linked(n)}</p><div class="acts"><button data-path="a">Path from here</button><button data-path="b">Path to here</button></div>
-${n.thm.length ? `<h2>Key results</h2><ul class="thm">${n.thm.map(t => `<li>${tex(t)}</li>`).join('')}</ul>` : ''}${[1, 2, 4, 3].map(k => sec(KIND[k][1], n.sub.filter(j => nodes[j].kind === k))).join('')}${sec('Builds on', n.pre)}${sec('Leads to', bySize(n.next))}
-${br.length ? `<h2>Connections</h2><ul class="br">${br.map(([j, e]) => `<li><button data-n="${j}" style="--c:${clusters[nodes[j].c].color}"><i class="dot"></i><b>${esc(nodes[j].name)}</b>${e.l ? `<small>${esc(e.l)}</small>` : ''}</button></li>`).join('')}</ul>` : ''}${sec('Nearby', bySize(loc.map(x => x[0])))}${sec('See also', bySize(see))}${n.parent ? sec('In the same field', nodes[n.par].sub.filter(j => j !== i && !see.includes(j))) : ''}`;
+${n.thm.length ? `<h2>Key results</h2><ul class="thm">${n.thm.map(t => `<li>${tex(t)}</li>`).join('')}</ul>` : ''}${n.lean.length ? `<h2>In Mathlib</h2><ul class="lean">${n.lean.map(([l, u]) => `<li><a target="_blank" rel="noopener" href="https://leanprover-community.github.io/mathlib4_docs/${esc(u)}#${encodeURIComponent(l)}">${esc(l)}</a></li>`).join('')}</ul>` : ''}${sec('Needs', n.needs)}${n.sub.length ? `<h2>Definitions and milestones, in learning order</h2><ol class="steps">${n.sub.map(j => `<li><button data-n="${j}" style="--c:${c.color}"><i class="dot k${nodes[j].kind}"></i><span>${esc(plain(nodes[j].name))}</span>${nodes[j].lean.length ? '<small>Mathlib</small>' : ''}</button></li>`).join('')}</ol>` : ''}${sec('Used for', n.used)}${sec('Builds on', n.pre)}${sec('Leads to', bySize(n.next))}
+${br.length ? `<h2>Connections</h2><ul class="br">${br.map(([j, e]) => `<li><button data-n="${j}" style="--c:${clusters[nodes[j].c].color}"><i class="dot"></i><b>${esc(nodes[j].name)}</b>${e.l ? `<small>${esc(e.l)}</small>` : ''}</button></li>`).join('')}</ul>` : ''}${sec('Nearby', bySize(loc.map(x => x[0])))}${sec('See also', bySize(see))}${n.read.length ? `<h2>Standard references</h2><ul class="thm">${n.read.map(r => `<li>${tex(r)}</li>`).join('')}</ul>` : ''}${n.parent ? sec('In the same field', nodes[n.par].sub.filter(j => j !== i && !see.includes(j) && !n.needs.includes(j) && !n.used.includes(j))) : ''}`;
     $('panel').scrollTop = 0;
     if (!keep) flyTo(n.v, n.parent ? 95 : 150);
     local.build(i);
@@ -202,7 +204,7 @@ const local = (() => {
 const names = new Map(nodes.map(n => [n.name.toLowerCase(), n.i]));
 $('fields').innerHTML = nodes.map(n => `<option value="${esc(n.name)}">`).join('');
 function shortest(a, b) {
-  const cost = e => e.t === 'pre' ? 1.15 : e.t === 'ref' || e.t === 'part' ? 1.1 : e.l ? 1 : 1.05, D = new Array(N).fill(1e9), from = [], done = new Set(); D[a] = 0;
+  const cost = e => e.t === 'pre' ? 1.15 : e.t === 'ref' || e.t === 'part' || e.t === 'need' ? 1.1 : e.l ? 1 : 1.05, D = new Array(N).fill(1e9), from = [], done = new Set(); D[a] = 0;
   while (true) { let u = -1; for (let i = 0; i < N; i++) if (!done.has(i) && D[i] < 1e9 && (u < 0 || D[i] < D[u])) u = i; if (u < 0 || u === b) break; done.add(u); for (const [v, e] of nodes[u].adj) if (D[u] + cost(e) < D[v]) { D[v] = D[u] + cost(e); from[v] = [u, e]; } }
   if (D[b] > 1e8) return null; const P = [b], E = []; while (P[0] !== a) { const [u, e] = from[P[0]]; P.unshift(u); E.unshift(e); } return { nodes: P, edges: E };
 }
@@ -213,7 +215,7 @@ function runPath() {
     path = shortest(A, B);
     if (!path) o.textContent = 'No chain of links joins these two fields.';
     else {
-      const rel = (e, a, b) => e.l || (e.t === 'part' ? (nodes[a].par === b ? 'belongs to' : 'contains') : e.t === 'ref' ? 'related' : '') || (nodes[b].pre.includes(a) ? 'is a prerequisite for' : nodes[a].pre.includes(b) ? 'builds on' : 'closely related');
+      const rel = (e, a, b) => e.l || (e.t === 'part' ? (nodes[a].par === b ? 'belongs to' : 'contains') : e.t === 'need' ? (nodes[b].needs.includes(a) ? 'is needed for' : 'needs') : e.t === 'ref' ? 'related' : '') || (nodes[b].pre.includes(a) ? 'is a prerequisite for' : nodes[a].pre.includes(b) ? 'builds on' : 'closely related');
       o.innerHTML = path.nodes.map((n, k) => `<li><button class="f" data-n="${n}" style="--c:${clusters[nodes[n].c].color}"><i class="dot"></i>${esc(nodes[n].name)}</button>${path.edges[k] ? `<span class="e">${esc(rel(path.edges[k], n, path.nodes[k + 1]))}</span>` : ''}</li>`).join('');
       if (sel >= 0) select(-1);
       const c = path.nodes.reduce((s, n) => s.add(nodes[n].v), new THREE.Vector3()).divideScalar(path.nodes.length), r = Math.max(45, ...path.nodes.map(n => nodes[n].v.distanceTo(c)));
@@ -246,8 +248,8 @@ addEventListener('keydown', e => { const typing = e.target.matches('input'); if 
 
 $('legend').innerHTML = clusters.map((c, k) => `<button data-c="${k}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)}</button>`).join('');
 $('legend').addEventListener('pointerover', e => { const b = e.target.closest('[data-c]'); if (b) { hovC = +b.dataset.c; restyle(); } }); $('legend').addEventListener('pointerleave', () => { hovC = -1; restyle(); }); $('legend').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) goCluster(+b.dataset.c); });
-$('key').innerHTML = [1, 2, 4, 3].map(k => `<button data-k="${k}" aria-pressed="true"><i class="dot k${k}"></i>${KIND[k][1]}</button>`).join('');
-$('key').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k, off = !HIDE.has(k); off ? HIDE.add(k) : HIDE.delete(k); b.setAttribute('aria-pressed', !off); restyle(); });
+$('key').innerHTML = [1, 2, 4, 3].map(k => `<button data-k="${k}" aria-pressed="true"><i class="dot k${k}"></i>${KIND[k][1]}</button>`).join('') + '<button data-lean aria-pressed="false">Only in Mathlib</button>';
+$('key').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('lean' in b.dataset) { onlyLean = !onlyLean; b.setAttribute('aria-pressed', onlyLean); restyle(); return; } const k = +b.dataset.k, off = !HIDE.has(k); off ? HIDE.add(k) : HIDE.delete(k); b.setAttribute('aria-pressed', !off); restyle(); });
 $('bHome').onclick = () => { openPath(false); selC = -1; select(-1); home(); };
 $('bBridges').onclick = () => { showBridges = !showBridges; $('bBridges').setAttribute('aria-pressed', showBridges); restyle(); };
 const fromHash = () => { const i = byId.get(decodeURIComponent(location.hash.slice(1))); if (i !== undefined && i !== sel) select(i); }; addEventListener('hashchange', fromHash);

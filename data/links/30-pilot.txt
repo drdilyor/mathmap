@@ -1,0 +1,10 @@
+@ spectral-sequences
+read: J. McCleary, A User's Guide to Spectral Sequences; C. Weibel, An Introduction to Homological Algebra, ch. 5
+@ noetherian-ring
+needs: ideal
+lean: IsNoetherianRing
+@ chain-complex
+lean: ChainComplex, HomologicalComplex
+@ projective-module
+needs: exact-sequence
+lean: Module.Projective
