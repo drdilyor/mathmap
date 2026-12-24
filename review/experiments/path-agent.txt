@@ -1,0 +1,224 @@
+1 | arithmetic-geometry > lie-groups
+1: Sato–Tate groups | An abelian variety over a number field determines a compact real Lie group (inside USp(2g)), and the normalised Frobenius classes, hence the point counts mod p, are conjectured (proved for elliptic curves over Q) to be equidistributed for its Haar measure.
+rating: strong
+
+2 | concentration-of-measure > probabilistic-combinatorics > combinatorial-game-theory
+1: Chernoff bounds and discrepancy | Exponential concentration of random signs plus a union bound shows that m subsets of an n-set have a two-colouring with every imbalance at most about sqrt(2n log 2m).
+2: Erdős–Selfridge potential method | Replacing the expectation by a weight function that a player keeps from increasing turns such random-colouring proofs into explicit strategies in Maker–Breaker and balancing games.
+rating: fair
+
+3 | symmetric-functions > category-o
+1: BGG resolution and the Jacobi–Trudi identity | The Schur polynomial is the character of a finite-dimensional gl_n-module, and its alternating-sum formulas are the Euler characteristic of the module's resolution by Verma modules in category O.
+rating: strong
+
+4 | fourier-analysis > diophantine-equations
+1: Decoupling and Vinogradov's mean value theorem | The number of solutions of the Vinogradov system x_1^j+...+x_s^j = y_1^j+...+y_s^j (1<=j<=k) is the 2s-th moment of an exponential sum, and Bourgain–Demeter–Guth's decoupling inequality for the moment curve bounds it almost optimally.
+rating: strong
+
+5 | algebraic-combinatorics > type-theory
+1: Combinatorial species and data types | Joyal's species and the containers of type theory are both functors given by shapes and positions, so sums, products and fixed points match inductive type formers, and the derivative of a species becomes the type of one-hole contexts of a data type.
+rating: strong
+
+6 | discrete-geometry > dimension-theory > general-topology
+1: Lebesgue's paving theorem | R^n can be tiled by small bricks with at most n+1 meeting at a point, and no fine enough closed cover of the cube does better, which makes n a covering dimension.
+2: Covering dimension and the Menger–Nöbeling theorem | The overlap number of refinements of open covers makes sense in every topological space, and a compact metrizable space of covering dimension n embeds in R^(2n+1).
+rating: strong
+
+7 | teichmuller-theory > quadratic-forms
+1: The upper half-plane as a space of forms | The Teichmüller space of the torus is the upper half-plane, which is also the space of positive definite binary quadratic forms up to scale; the mapping class group SL_2(Z) acts by change of basis, so moduli of tori are reduction theory of forms.
+rating: strong
+
+8 | transcendental-number-theory > computability-theory
+1: Macintyre–Wilkie theorem | If Schanuel's conjecture on the transcendence degree of numbers and their exponentials holds (its real version suffices), then the first-order theory of the real field with exponentiation is decidable.
+rating: strong
+
+9 | ergodic-theory > mathematical-biology
+1: Lyapunov exponents as growth rates | By the Furstenberg–Kesten theorem a structured population whose projection matrices vary in a stationary ergodic environment has an almost sure long-run growth rate, the top Lyapunov exponent, whose sign decides between growth and extinction or invasion.
+rating: strong
+
+10 | p-adic-hodge-theory > deformation-theory > model-categories
+1: Period rings from the cotangent complex | Fontaine's A_inf is a universal p-adic thickening of O_C, and Beilinson obtains B_dR^+ and the comparison theorem from the derived de Rham complex, built on the cotangent complex of O_C over Z_p.
+2: Quillen's homology of commutative rings | The cotangent complex is the left derived functor of Kähler differentials, computed by a cofibrant replacement in the model category of simplicial commutative rings.
+rating: strong
+
+11 | modular-forms > elliptic-pde
+1: Mean field equations on tori (Lin–Wang) | The equation Δu + e^u = 8πδ_0 on a flat torus has a solution exactly when the torus's Green function has a critical point besides the three half-periods, and this condition on τ is read off from zeros of weight-one Eisenstein-type functions.
+rating: strong
+
+12 | mapping-class-groups > automata-theory
+1: Mosher's theorem | Mapping class groups are automatic: a finite automaton recognises normal forms for the elements, and further automata recognise multiplication by a generator, giving a quadratic-time word problem.
+rating: strong
+
+13 | constraint-satisfaction > statistical-mechanics > value-distribution
+1: Partition functions as weighted counting CSPs | Ising, Potts and hard-core partition functions are sums over assignments of products of local constraint weights, so counting CSPs and spin systems are the same objects.
+2: Lee–Yang theorem | The zeros of the ferromagnetic Ising partition function in the magnetic field lie on a line, and in the limit this gives entire functions with only purely imaginary zeros, the class studied by Laguerre, Pólya and Newman.
+rating: fair
+
+14 | geometric-topology > operads
+1: Goodwillie–Weiss embedding calculus | In codimension at least three the space of embeddings of one manifold in another is recovered as a space of derived maps between right modules over the little discs operad built from their configuration spaces.
+rating: strong
+
+15 | differential-algebra > integrable-systems > minimal-surfaces
+1: Burchnall–Chaundy theory and the KdV hierarchy | Commuting ordinary differential operators satisfy a polynomial relation, and commutation with a Schrödinger operator is a differential polynomial identity in the potential, the stationary KdV hierarchy with its algebro-geometric solutions.
+2: Meeks–Pérez–Ros classification | The Shiffman function of a properly embedded minimal planar domain generates a KdV-type flow, whose algebro-geometric nature shows that the infinite-topology examples are Riemann's minimal surfaces.
+rating: strong
+
+16 | operator-algebras > string-mathematics > mirror-symmetry
+1: T-duality as a crossed product | For a continuous-trace C*-algebra over a torus bundle, the crossed product by R^n is the algebra of the T-dual bundle with flux, and the Connes–Thom isomorphism identifies their twisted K-theories up to degree shift.
+2: Strominger–Yau–Zaslow conjecture | Mirror Calabi–Yau manifolds should carry dual special Lagrangian torus fibrations, so that mirror symmetry is T-duality applied fibre by fibre.
+rating: strong
+
+17 | determinacy > parameterized-complexity
+1: Parity games | Parity games are determined with positional winning strategies, which makes finding the winner a finite search problem, and Calude, Jain, Khoussainov, Li and Stephan solve it in quasipolynomial time and in fixed-parameter time in the number of priorities.
+rating: strong
+
+18 | mathematical-statistics > value-distribution > transcendental-number-theory
+1: Cramér's decomposition theorem | If a sum of independent variables is normal then so are the summands, because their characteristic functions are zero-free entire functions of order at most two and Hadamard factorisation forces the exponential of a quadratic.
+2: Schneider–Lang theorem | The same comparison of growth order with number of zeros shows that algebraically independent meromorphic functions of finite order satisfying algebraic differential equations take values in a number field together at only finitely many points, whence the transcendence of e^α.
+rating: fair
+
+19 | schrodinger-operators > topological-phases > quantum-topology
+1: Quantum Hall effect (TKNN) | For a magnetic Schrödinger operator with the Fermi level in a spectral gap, the Hall conductance is the Chern number of the spectral projection.
+2: Anyons and modular tensor categories | With interactions, fractional Hall phases are modelled by anyons whose fusion and braiding form a modular tensor category, the input for the Reshetikhin–Turaev invariants of links and 3-manifolds.
+rating: strong
+
+20 | fourier-analysis > cluster-algebras
+1: Quantum dilogarithm and cluster mutations | Faddeev's quantum dilogarithm is essentially its own Fourier transform; Fock and Goncharov build from it the unitary operators on L^2 that quantise cluster mutations, and its Fourier identity yields the pentagon relation of type A_2.
+rating: strong
+
+21 | topological-groups > spectral-graph-theory > data-structures
+1: Property (T) and Margulis's expanders | Finite quotients of a group with Kazhdan's property (T), such as SL_3(Z) as a lattice in the locally compact group SL_3(R), have Cayley graphs with a uniform spectral gap.
+2: Expander-based dictionaries | Storing a set along the neighbourhoods of an expander, in its unbalanced bipartite form, lets membership queries read a single random bit in nearly optimal space (Buhrman, Miltersen, Radhakrishnan, Venkatesh).
+rating: fair
+
+22 | quantum-computing > boolean-functions > extremal-combinatorics
+1: Polynomial method for quantum queries | The acceptance probability of a T-query quantum algorithm is a polynomial of degree at most 2T, so quantum query complexity is bounded below by the approximate degree of the Boolean function.
+2: Huang's theorem | By Gotsman and Linial, a polynomial relation between degree and sensitivity is equivalent to an extremal statement on the cube, which Huang proved: any 2^(n-1)+1 vertices of the n-cube induce a vertex of degree at least sqrt(n).
+rating: strong
+
+23 | iwasawa-theory > function-field-arithmetic > integrable-systems
+1: Stickelberger elements in Carlitz towers | Iwasawa theory, modelled on curves over finite fields, carries back to the cyclotomic towers of Carlitz modules, where Stickelberger elements control class groups and interpolate L-values.
+2: Anderson's solitons | Anderson constructed, by analogy with tau functions and Krichever's theory of solitons, functions on products of curves whose specialisations give the Gauss sums and gamma values attached to these Carlitz cyclotomic extensions.
+rating: fair
+
+24 | applied-category-theory > topological-data-analysis > minimal-surfaces
+1: Persistence modules as functors | A persistence module is a functor from the ordered real line to vector spaces, and the interleaving distance and its stability are categorical statements.
+2: Morse's functional topology | Morse and Tompkins tracked the homology of the sublevel sets of the Douglas functional, a precursor of persistent homology, to obtain unstable minimal surfaces spanning a curve; Bauer, Medina-Mardones and Schmahl repaired a gap in the proof using persistence modules.
+rating: strong
+
+25 | proof-assistants > lie-algebras
+1: Formalised Lie theory | Lie algebras, Engel's theorem and root systems have been formalised in Lean's mathlib, so that part of the structure theory is checked by machine; what passes over is verification rather than a new theorem.
+rating: fair
+
+26 | operator-theory > queueing-theory
+1: Wiener–Hopf factorisation and Lindley's equation | The stationary waiting time in the GI/G/1 queue solves a Wiener–Hopf integral equation on the half-line, and factorising the symbol of the operator gives its distribution.
+rating: strong
+
+27 | gauge-theory > equivariant-topology > communication-complexity
+1: Furuta's 10/8 theorem | Finite-dimensional approximation of the Seiberg–Witten equations gives a Pin(2)-equivariant map between representation spheres, and a Borsuk–Ulam type theorem for it bounds the intersection form of a spin 4-manifold.
+2: Borsuk–Ulam bound for sign-rank (Hatami–Hosseini–Meng) | A low-dimensional sign representation of a matrix gives antipodal maps that Borsuk–Ulam forbids, and sign-rank is, up to an additive constant after taking logarithms, unbounded-error communication complexity.
+rating: strong
+
+28 | elliptic-curves > cartan-geometry
+1: Cubic curves and hexagonal webs (Graf–Sauer) | The tangent lines to the dual of a plane cubic form a 3-web that closes up into hexagons because of the group law on the cubic, and a linear 3-web is of this kind exactly when the curvature of its canonical (Blaschke–Chern) connection, found by Cartan's equivalence method, vanishes.
+rating: fair
+
+29 | projective-geometry > integral-geometry > probability-theory
+1: Invariant measure on lines | The lines of the plane form an open part of the dual projective plane, which carries a measure, unique up to scale, invariant under Euclidean motions.
+2: Crofton's formula and Buffon's needle | The measure of lines meeting a curve, counted with multiplicity, is twice its length, so the probabilities of geometric events such as a needle crossing a line are ratios of lengths.
+rating: strong
+
+30 | p-adic-hodge-theory > algebraic-k-theory > geometric-topology
+1: Bhatt–Morrow–Scholze filtration | Topological cyclic homology of p-adic rings is filtered with graded pieces the syntomic cohomology of p-adic Hodge theory, and the cyclotomic trace carries this to the p-adic K-theory.
+2: Waldhausen's parametrised h-cobordism theorem | The algebraic K-theory of spaces A(M) contains the space of stable h-cobordisms on M, and trace methods compute it by comparison with K-theory and TC of rings; its lowest case is Whitehead torsion in the s-cobordism theorem.
+rating: strong
+
+31 | enumerative-geometry > symmetric-functions > semigroup-theory
+1: Schubert calculus | Numbers of linear subspaces meeting given ones are intersection numbers on Grassmannians, that is, Littlewood–Richardson coefficients in products of Schur functions.
+2: Plactic monoid (Lascoux–Schützenberger) | Schur functions lift to sums of tableaux in the monoid of words modulo Knuth's relations, where they still commute, and this gives a proof of the Littlewood–Richardson rule.
+rating: strong
+
+32 | interacting-particles > statistical-mechanics > noncommutative-geometry
+1: Glauber dynamics and Gibbs measures | The reversible measures of a stochastic Ising model are exactly the Gibbs measures of the potential, so a phase transition appears as non-uniqueness of equilibrium.
+2: Bost–Connes system | In the operator-algebraic form, equilibrium states are KMS states; Bost and Connes built such a system from the noncommutative space of Q-lattices with partition function ζ(β), a phase transition at β = 1 and symmetry group Gal(Q^ab/Q).
+rating: fair
+
+33 | mathematical-finance > optimal-transport > lorentzian-geometry
+1: Martingale optimal transport | The model-independent price bounds of an exotic option, given the prices of vanilla options, are a transport problem with a martingale constraint, whose dual is robust hedging.
+2: Lorentzian optimal transport (McCann, Mondino–Suhr) | Transport with cost a power of the time separation, allowed only along causal curves, characterises Ricci curvature bounds such as the strong energy condition by convexity of entropy.
+rating: fair
+
+34 | p-adic-group-representations > shimura-varieties > arakelov-geometry
+1: Local Langlands in cohomology (Harris–Taylor) | The cohomology of Shimura varieties and of the Lubin–Tate and Rapoport–Zink spaces that uniformise them realises supercuspidal representations of p-adic groups together with their Galois parameters.
+2: Arithmetic Gan–Gross–Prasad and Gross–Zagier formulas | Arakelov heights of special cycles on Shimura varieties are given by derivatives of L-functions, and the local terms at p are intersection numbers on Rapoport–Zink spaces matched with derivatives of orbital integrals by the arithmetic fundamental lemma.
+rating: strong
+
+35 | descriptive-set-theory > topological-groups > galois-representations
+1: Pettis's lemma and automatic continuity | In a Polish group a non-meagre set A with the Baire property has A^(-1)A a neighbourhood of 1, so Baire measurable homomorphisms to separable groups are continuous and non-meagre subgroups with the Baire property are open.
+2: Field of definition by Baire category | A continuous representation of a Galois group over the algebraic closure of Q_p takes values in GL_n(E) for a finite extension E, because the compact group is a countable union of the closed subgroups defined over finite extensions, one of which must be open.
+rating: fair
+
+36 | asymptotic-analysis > lorentzian-geometry
+1: Geometric optics (WKB) for the wave equation | Inserting a rapidly oscillating ansatz a·e^(iφ/ε) in the wave equation of a Lorentzian metric gives g(dφ,dφ) = 0 at leading order, so high-frequency waves travel along null geodesics, with amplitudes transported along them.
+rating: strong
+
+37 | quantization > noncommutative-algebraic-geometry
+1: Quantising Poisson projective planes | A Poisson structure on P^2 is given by a cubic curve, and its deformation quantisations are the noncommutative projective planes of Artin, Tate and Van den Bergh, among them Sklyanin algebras for smooth cubics.
+rating: strong
+
+38 | symbolic-dynamics > descriptive-set-theory > inner-model-theory
+1: Clemens's theorem | Topological conjugacy of subshifts is a universal countable Borel equivalence relation, so its classification problem has an exact place in the hierarchy of definable sets.
+2: Martin–Harrington theorem | Beyond the Borel sets, regularity of definable sets depends on inner models: determinacy of all analytic games is equivalent to the existence of x^# for every real x, that is, to L[x] being far from the universe.
+rating: weak
+
+39 | toric-geometry > renormalization
+1: Toric blow-ups of Feynman integrals (Bloch–Esnault–Kreimer) | The parametric integral of a graph lives on a projective space; blowing up the coordinate subspaces of divergent subgraphs gives a toric variety whose boundary divisors, one per subgraph, separate the subdivergences that renormalisation subtracts.
+rating: strong
+
+40 | general-relativity > elementary-number-theory
+1: BKL dynamics and continued fractions | Near the singularity of a Bianchi IX (mixmaster) universe the Kasner parameter u changes by u -> u-1 within an era and u -> 1/(u-1) between eras, so the lengths of the eras are the continued fraction digits of the initial value.
+rating: strong
+
+41 | matroid-theory > approximation-theory
+1: Box splines and the Dahmen–Micchelli theorem | The polynomials locally making up a box spline lie in a space defined by differential equations indexed by the cocircuits of its direction vectors, whose dimension is the number of bases of the matroid and whose Hilbert series is a Tutte polynomial evaluation.
+rating: strong
+
+42 | four-manifolds > complex-geometry
+1: Seiberg–Witten invariants of complex surfaces | On a Kähler surface solutions of the Seiberg–Witten equations are effective divisors; for a minimal surface of general type the only basic classes are ±K, so the canonical class up to sign is a diffeomorphism invariant.
+rating: strong
+
+43 | proof-assistants > hyperbolic-dynamics > bifurcation-theory
+1: Verified Lorenz attractor (Immler) | An ODE solver verified in Isabelle/HOL certifies the numerical bounds on the Poincaré map and cone field in Tucker's proof that the classical Lorenz equations have a robust singular hyperbolic attractor.
+2: Homoclinic explosion in the Lorenz family | As the Rayleigh parameter varies the origin acquires a homoclinic loop, and this bifurcation creates the hyperbolic invariant set from which the chaotic attractor later develops.
+rating: fair
+
+44 | highest-weight-theory > nonassociative-algebras
+1: Minuscule representation of E_6 and the Albert algebra | The 27-dimensional highest weight module of E_6 carries an invariant cubic form, the determinant of the exceptional Jordan algebra of 3x3 octonionic Hermitian matrices, whose automorphism group is F_4.
+rating: strong
+
+45 | class-field-theory > quantization
+1: Weil representation | Quantising a symplectic space over local fields gives a representation of the metaplectic cover, whose cocycle is built from Hilbert symbols; Weil's splitting of the adelic cover over rational points gives the product formula for the symbol, i.e. quadratic reciprocity.
+rating: strong
+
+46 | coherent-sheaves > partitions-q-series
+1: Hilbert schemes of points | Torus-fixed ideal sheaves of n points in the plane are monomial ideals, that is, partitions of n, so the Euler numbers of Hilb^n(C^2) have generating series the Euler product ∏ 1/(1-q^n), and Göttsche's formula extends this to any surface.
+rating: strong
+
+47 | markov-chains > toric-geometry > coherent-sheaves
+1: Markov bases (Diaconis–Sturmfels) | A set of moves makes the random walk on all contingency tables with given margins connected exactly when the corresponding binomials generate the toric ideal of the model.
+2: Castelnuovo–Mumford regularity | The degrees of the generators of the ideal of a projective toric variety, hence the sizes of the moves needed, are bounded by the vanishing of cohomology of twists of its ideal sheaf.
+rating: strong
+
+48 | numerical-analysis > spectral-geometry
+1: Method of particular solutions | Fox, Henrici and Moler compute drum eigenvalues by matching exact Helmholtz solutions on the boundary, with rigorous error bounds from the boundary defect; Driscoll computed the spectrum of the Gordon–Webb–Wolpert isospectral drums by a refinement of this method.
+rating: strong
+
+49 | banach-space-geometry > coarse-geometry > index-theory
+1: Coarse embeddings into Banach spaces | Whether a metric space embeds coarsely in Hilbert space or in a uniformly convex Banach space is a large-scale invariant; expanders do not embed in Hilbert space.
+2: Coarse Baum–Connes and Novikov conjectures (Yu, Kasparov–Yu) | Such an embedding of a bounded geometry space makes the coarse index map injective (an isomorphism for Hilbert space), so higher indices of elliptic operators detect K-homology classes.
+rating: strong
+
+50 | symbolic-dynamics > commutative-algebra > d-modules
+1: Algebraic Z^d-actions (Kitchens–Schmidt) | A closed shift-invariant subgroup of T^(Z^d) is the Pontryagin dual of a module over the Laurent polynomial ring in d variables, and entropy and mixing are read off from its prime ideals.
+2: Systems of equations as modules | In the same way a linear PDE system with constant coefficients is a module M over a polynomial ring with solution space Hom(M, functions); allowing variable coefficients replaces the ring by the Weyl algebra and M by a D-module.
+rating: fair

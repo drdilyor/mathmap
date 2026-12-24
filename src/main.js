@@ -239,16 +239,30 @@ const local = (() => {
 // ---------- path finder: fewest steps, preferring named links on ties
 const names = new Map(nodes.map(n => [n.name.toLowerCase(), n.i]));
 $('fields').innerHTML = nodes.map(n => `<option value="${esc(n.name)}">`).join('');
-function shortest(a, b) {
-  const cost = e => e.t === 'pre' ? 1.15 : e.t === 'ref' || e.t === 'part' || e.t === 'need' ? 1.1 : e.l ? 1 : 1.05, D = new Array(N).fill(1e9), from = [], done = new Set(); D[a] = 0;
-  while (true) { let u = -1; for (let i = 0; i < N; i++) if (!done.has(i) && D[i] < 1e9 && (u < 0 || D[i] < D[u])) u = i; if (u < 0 || u === b) break; done.add(u); for (const [v, e] of nodes[u].adj) if (D[u] + cost(e) < D[v]) { D[v] = D[u] + cost(e); from[v] = [u, e]; } }
-  if (D[b] > 1e8) return null; const P = [b], E = []; while (P[0] !== a) { const [u, e] = from[P[0]]; P.unshift(u); E.unshift(e); } return { nodes: P, edges: E };
+// Between two fields: named links are cheap, and a stop costs extra if the fields on its two sides have little in common.
+// `used` makes links of earlier answers expensive, which gives "another path".
+const isF = nodes.map(n => !n.parent), fadj = nodes.map((n, i) => isF[i] ? n.adj.filter(([j, e]) => isF[j] && e.t !== 'ref') : []), fnb = fadj.map(l => new Set(l.map(x => x[0])));
+const turn = (a, x, b) => { if (fnb[a].has(b)) return 0; let s = 0; for (const v of fnb[a]) if (v !== x && fnb[b].has(v)) s++; return (nodes[a].c === nodes[b].c ? .25 : .7) / (1 + s); };
+function heap() { const h = []; return { get size() { return h.length; }, push(x) { let i = h.push(x) - 1; while (i) { const p = (i - 1) >> 1; if (h[p][0] <= x[0]) break; h[i] = h[p]; i = p; } h[i] = x; }, pop() { const r = h[0], x = h.pop(); if (h.length) { let i = 0; while (true) { let c = 2 * i + 1; if (c >= h.length) break; if (c + 1 < h.length && h[c + 1][0] < h[c][0]) c++; if (h[c][0] >= x[0]) break; h[i] = h[c]; i = c; } h[i] = x; } return r; } }; }
+function shortest(a, b, used) {
+  const both = isF[a] && isF[b], cost = e => (both ? e.l ? 1 : e.t === 'near' ? 1.45 : 1.7 : e.t === 'pre' ? 1.15 : e.t === 'ref' || e.t === 'part' || e.t === 'need' ? 1.1 : e.l ? 1 : 1.05) + (used.get(e.k) || 0);
+  // a state is a link walked in one direction, so that the price of a turn can depend on where one came from
+  const D = new Map(), from = new Map(), Q = heap(), key = (u, v) => u * 8192 + v, push = (c, u, v, e, p) => { const k = both ? key(u, v) : v; if (c < (D.get(k) ?? 1e9) - 1e-9) { D.set(k, c); from.set(k, [p, e, u, v]); Q.push([c, u, v]); } };
+  const out = v => both ? fadj[v] : nodes[v].adj; for (const [v, e] of out(a)) push(cost(e), a, v, e, null);
+  while (Q.size) {
+    const [c, u, v] = Q.pop(), k = both ? key(u, v) : v; if (c > D.get(k) + 1e-9) continue;
+    if (v === b) { const P = [], E = []; let q = k; while (q !== null) { const [p, e, , w] = from.get(q); P.unshift(w); E.unshift(e); q = p; } return { nodes: [a, ...P], edges: E }; }
+    for (const [z, e] of out(v)) if (z !== u && z !== a) push(c + cost(e) + (both ? turn(u, v, z) : 0), v, z, e, k);
+  }
+  return null;
 }
+let pathUsed = new Map(), pathKey = '';
 function openPath(v) { $('path').hidden = !v; $('bPath').setAttribute('aria-expanded', v); document.body.classList.toggle('path', v); if (!v) { path = null; restyle(); } }
 function runPath() {
-  const A = names.get($('pA').value.trim().toLowerCase()), B = names.get($('pB').value.trim().toLowerCase()); path = null; const o = $('pOut'); o.innerHTML = '';
+  const A = names.get($('pA').value.trim().toLowerCase()), B = names.get($('pB').value.trim().toLowerCase()); path = null; const o = $('pOut'); o.innerHTML = ''; $('pMore').hidden = true;
   if (A !== undefined && B !== undefined && A !== B) {
-    path = shortest(A, B);
+    if (pathKey !== A + ',' + B) { pathKey = A + ',' + B; pathUsed = new Map(); }
+    path = shortest(A, B, pathUsed); $('pMore').hidden = !path;
     if (!path) o.textContent = 'No chain of links joins these two fields.';
     else {
       const rel = (e, a, b) => e.l || (e.t === 'part' ? (nodes[a].par === b ? 'belongs to' : 'contains') : e.t === 'need' ? (nodes[b].needs.includes(a) ? 'is needed for' : 'needs') : e.t === 'ref' ? 'related' : '') || (nodes[b].pre.includes(a) ? 'is a prerequisite for' : nodes[a].pre.includes(b) ? 'builds on' : 'closely related');
@@ -263,6 +277,7 @@ function runPath() {
   restyle();
 }
 $('bPath').onclick = () => { const v = $('path').hidden; openPath(v); if (v) { if (sel >= 0) $('pA').value = nodes[sel].name; runPath(); $(sel >= 0 ? 'pB' : 'pA').focus(); } };
+$('pMore').onclick = () => { if (!path) return; path.edges.forEach(e => pathUsed.set(e.k, (pathUsed.get(e.k) || 0) + 1)); runPath(); };
 $('pX').onclick = () => openPath(false); $('pSwap').onclick = () => { [$('pA').value, $('pB').value] = [$('pB').value, $('pA').value]; runPath(); };
 for (const id of ['pA', 'pB']) { $(id).addEventListener('input', runPath); $(id).addEventListener('focus', e => e.target.select()); }
 $('pOut').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) select(+b.dataset.n); });

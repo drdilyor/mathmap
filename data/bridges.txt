@@ -1013,3 +1013,49 @@ tensor-categories | topological-phases | Anyons as modular tensor categories
 tensor-categories | tqft | Turaev–Viro and Reshetikhin–Turaev theories
 topological-k-theory | topological-phases | Kitaev's periodic table
 unitary-representations | von-neumann-algebras | Factor representations; type I groups
+# --- found by the path experiment, December 2026
+arithmetic-geometry | lie-groups | Sato–Tate groups
+probabilistic-combinatorics | combinatorial-game-theory | Erdős–Selfridge theorem
+symmetric-functions | category-o | BGG resolution ↔ Jacobi–Trudi identity
+algebraic-combinatorics | type-theory | Combinatorial species ↔ data types
+discrete-geometry | dimension-theory | Lebesgue's paving theorem
+teichmuller-theory | quadratic-forms | ℍ as the space of binary quadratic forms
+transcendental-number-theory | computability-theory | Macintyre–Wilkie: decidability of ℝ_exp
+p-adic-hodge-theory | deformation-theory | Beilinson: derived de Rham complex
+deformation-theory | model-categories | Quillen's cotangent complex
+modular-forms | elliptic-pde | Lin–Wang: mean field equations on tori
+mapping-class-groups | automata-theory | Mosher: mapping class groups are automatic
+statistical-mechanics | value-distribution | Lee–Yang zeros and the Laguerre–Pólya class
+geometric-topology | operads | Goodwillie–Weiss embedding calculus
+integrable-systems | minimal-surfaces | Meeks–Pérez–Ros: Riemann's examples and KdV
+operator-algebras | string-mathematics | T-duality as a crossed product
+mathematical-statistics | value-distribution | Cramér's decomposition theorem
+value-distribution | transcendental-number-theory | Schneider–Lang theorem
+fourier-analysis | cluster-algebras | Faddeev's quantum dilogarithm
+quantum-computing | boolean-functions | Polynomial method (Beals et al.)
+boolean-functions | extremal-combinatorics | Huang's sensitivity theorem
+applied-category-theory | topological-data-analysis | Persistence modules as functors
+topological-data-analysis | minimal-surfaces | Morse–Tompkins: unstable minimal surfaces
+operator-theory | queueing-theory | Wiener–Hopf factorisation; Lindley's equation
+gauge-theory | equivariant-topology | Furuta's 10/8 theorem
+equivariant-topology | communication-complexity | Hatami–Hosseini–Meng: sign-rank by Borsuk–Ulam
+integral-geometry | probability-theory | Crofton's formula; Buffon's needle
+symmetric-functions | semigroup-theory | Plactic monoid (Lascoux–Schützenberger)
+mathematical-finance | optimal-transport | Martingale optimal transport
+p-adic-group-representations | shimura-varieties | Harris–Taylor theorem
+shimura-varieties | arakelov-geometry | Arithmetic Gan–Gross–Prasad conjecture
+descriptive-set-theory | topological-groups | Pettis: automatic continuity
+quantization | noncommutative-algebraic-geometry | Noncommutative planes from Poisson structures
+symbolic-dynamics | descriptive-set-theory | Clemens: conjugacy of subshifts is universal
+descriptive-set-theory | inner-model-theory | Martin–Harrington theorem
+toric-geometry | renormalization | Bloch–Esnault–Kreimer: blow-ups of graph integrals
+general-relativity | elementary-number-theory | BKL dynamics as continued fractions
+matroid-theory | approximation-theory | Box splines (Dahmen–Micchelli)
+four-manifolds | complex-geometry | Seiberg–Witten invariants of complex surfaces
+proof-assistants | hyperbolic-dynamics | Immler: verified Lorenz attractor
+highest-weight-theory | nonassociative-algebras | E₆ and the Albert algebra
+class-field-theory | quantization | Weil representation
+coherent-sheaves | partitions-q-series | Göttsche: Hilbert schemes of points
+numerical-analysis | spectral-geometry | Method of particular solutions
+banach-space-geometry | coarse-geometry | Coarse embeddings into Banach spaces
+symbolic-dynamics | commutative-algebra | Kitchens–Schmidt: algebraic ℤᵈ-actions

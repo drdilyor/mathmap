@@ -1,6 +1,15 @@
 # Map of mathematics
 
+A 3D map of 368 fields of mathematics with 4718 definitions, theorems, algorithms and open problems.
 Open `dist/mathmap.html` in a browser. It is self-contained and works offline.
+
+- Opening a field shows its definitions and milestones in learning order, its named connections and standard references.
+- Opening an entry shows what it needs, what it is used for, and the matching Mathlib declarations where they exist.
+- *Find a path* links any two entries; *Another path* gives alternatives.
+
+**Status of the content.** The texts were written with AI assistance. The field descriptions and the entries in
+`data/concepts/01-*` to `20-*` have been fact-checked once (reports in `review/`). The entries in `data/concepts/4*` and `5*`,
+the Mathlib links and the connection labels have been reviewed by sample only and **have not been fact-checked yet**: expect errors.
 
 ## Editing the data
 - `data/clusters/*.md`: one file per area. First line: `# id | Name | colour`. Each field:
@@ -23,3 +32,9 @@ Open `dist/mathmap.html` in a browser. It is self-contained and works offline.
 
 Then run `npm run build`. It stops on unknown ids, duplicates, prerequisite cycles and invalid LaTeX.
 Positions are recomputed on each build, so adding fields can shift the map.
+
+- `WRITING.md` says how entries are written.
+- `data/links/*.txt` adds `needs:`, `lean:` and `read:` lines to existing entries.
+- `lean:` names must be in `data/lean.json`. To add new ones, download
+  [declaration-data.bmp](https://leanprover-community.github.io/mathlib4_docs/declarations/declaration-data.bmp) (JSON despite its name)
+  and run `node build/lean.mjs <file>`; it reports names that do not exist.

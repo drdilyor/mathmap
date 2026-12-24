@@ -1,0 +1,50 @@
+1. Arithmetic geometry —[Equidistribution of rational points]→ Homogeneous dynamics —[pre]→ Lie groups
+2. Concentration of measure —[Kannan–Lovász–Simonovits conjecture]→ Convex geometry —[Stanley: log-concavity for linear extensions]→ Order & lattice theory —[near]→ Combinatorial game theory
+3. Symmetric functions & Schubert calculus —[Schur functions = characters of GLₙ]→ Highest weight theory —[near]→ Category O
+4. Fourier analysis —[Fuglede's conjecture]→ Tilings & aperiodic order —[Berger: undecidability of the domino problem]→ Computability theory —[MRDP theorem]→ Diophantine equations
+5. Algebraic combinatorics —[near]→ Order & lattice theory —[Scott domains]→ Lambda calculus & semantics —[Curry–Howard correspondence]→ Type theory
+6. Discrete geometry & packing —[Flyspeck: Kepler conjecture]→ Formalised mathematics —[Liquid tensor experiment]→ Condensed mathematics —[Compact Hausdorff spaces as condensed sets]→ General topology
+7. Teichmüller theory —[Eskin–Mirzakhani–Mohammadi theorem]→ Homogeneous dynamics —[Margulis: Oppenheim conjecture]→ Quadratic forms
+8. Transcendental number theory —[near]→ Diophantine approximation —[near]→ Diophantine equations —[MRDP theorem]→ Computability theory
+9. Ergodic theory —[Birkhoff's theorem ⇒ strong law]→ Probability theory —[pre]→ Mathematical biology
+10. p-adic Hodge theory —[Crystalline comparison theorem]→ Crystalline & prismatic cohomology —[Syntomic cohomology and étale K-theory]→ Algebraic K-theory —[Waldhausen construction]→ Model categories & simplicial sets
+11. Modular forms —[Quotients of ℍ by Fuchsian groups]→ Hyperbolic geometry & Kleinian groups —[Mostow rigidity]→ Quasiconformal & univalent maps —[Beltrami equation]→ Elliptic equations
+12. Mapping class groups —[Masur–Minsky: hyperbolic curve complex]→ Geometric group theory —[Automatic groups; Muller–Schupp]→ Automata & formal languages
+13. Constraint satisfaction —[Random k-SAT and the cavity method]→ Statistical mechanics —[Thermodynamic formalism]→ Ergodic theory —[Gauss map]→ Diophantine approximation —[Vojta's dictionary]→ Entire functions & Nevanlinna theory
+14. Geometric topology —[near]→ Knot theory —[Goodwillie–Weiss calculus]→ Operads
+15. Differential algebra —[Morales–Ramis theorem]→ Integrable systems —[Sine-Gordon equation: pseudospherical surfaces]→ Curves & surfaces —[near]→ Minimal surfaces
+16. C*-algebras —[K-theory of C*-algebras]→ Topological K-theory —[D-brane charges]→ Mathematics of string theory —[Candelas–de la Ossa–Green–Parkes]→ Mirror symmetry
+17. Determinacy —[Infinite games]→ Game theory —[LP duality ⇔ minimax]→ Linear & combinatorial optimisation —[Edmonds: matroid intersection polytope]→ Matroid theory —[Representative sets]→ Parameterised complexity
+18. Mathematical statistics —[Donoho–Johnstone thresholding]→ Wavelets & time–frequency analysis —[near]→ Approximation theory —[Hermite: Padé approximants]→ Transcendental number theory
+19. Schrödinger operators —[Finite-gap potentials]→ Algebraic curves —[Verlinde formula]→ Topological quantum field theory —[Reshetikhin–Turaev construction]→ Quantum topology
+20. Fourier analysis —[Fuglede's conjecture]→ Tilings & aperiodic order —[Octahedron recurrence: Aztec diamonds]→ Cluster algebras
+21. Topological & locally compact groups —[Gromov–Milman: extreme amenability]→ Concentration of measure —[Chernoff bounds]→ Randomised algorithms —[near]→ Data structures
+22. Quantum computation —[near]→ Computational complexity —[Sunflowers and monotone circuits]→ Extremal combinatorics
+23. Iwasawa theory —[Alexander ideal ↔ Iwasawa ideal]→ Knot theory —[Colored HOMFLY, KP]→ Integrable systems
+24. Applied category theory —[Graphical linear algebra]→ Linear algebra —[pre]→ Curves & surfaces —[near]→ Minimal surfaces
+25. Proof assistants —[ref]→ Formal language —[ref]→ Combinatorics on words —[Lyndon basis of free Lie algebras]→ Lie algebras
+26. Operator theory —[near]→ Functional analysis —[Radon–Nikodym property]→ Stochastic processes & martingales —[Heavy traffic: reflected Brownian motion]→ Queueing & stochastic networks
+27. Gauge theory —[Kronheimer–Mrowka]→ Knot theory —[Hass–Lagarias–Pippenger: unknot recognition is in NP]→ Computational complexity —[near]→ Communication complexity
+28. Elliptic curves —[Poncelet's porism]→ Classical & projective geometry —[near]→ Cartan & parabolic geometry
+29. Classical & projective geometry —[Moufang planes and octonions]→ Nonassociative algebras —[Jordan–von Neumann–Wigner]→ Quantum mechanics —[Noncommutative probability]→ Probability theory
+30. p-adic Hodge theory —[Crystalline comparison theorem]→ Crystalline & prismatic cohomology —[Syntomic cohomology and étale K-theory]→ Algebraic K-theory —[Waldhausen A-theory; s-cobordism]→ Geometric topology
+31. Enumerative geometry & Gromov–Witten theory —[Virtual localisation]→ Equivariant topology —[Equivariant obstruction theory]→ Topological combinatorics —[Evasiveness (Kahn–Saks–Sturtevant)]→ Computational complexity —[Barrington's theorem]→ Semigroup theory
+32. Interacting particle systems —[Glauber dynamics]→ Statistical mechanics —[KMS states]→ C*-algebras —[Spectral triples]→ Noncommutative geometry
+33. Mathematical finance —[Black–Scholes formula]→ Stochastic calculus —[Eells–Elworthy–Malliavin construction]→ Riemannian geometry —[near]→ Lorentzian geometry
+34. Representations of p-adic groups —[near]→ Local fields & p-adic numbers —[near]→ Algebraic number theory —[Archimedean places as points at infinity]→ Arakelov geometry
+35. Descriptive set theory —[Hyperfinite equivalence relations]→ Geometric group theory —[Agol–Wise: virtual Haken theorem]→ 3-manifolds —[Deformations of holonomy ↔ Mazur]→ Galois representations
+36. Asymptotic analysis —[near]→ Microlocal & semiclassical analysis —[QFT on curved spacetime; black hole stability]→ Mathematical general relativity —[Hawking–Penrose singularity theorems]→ Lorentzian geometry
+37. Quantisation —[Geometric quantisation]→ Symplectic geometry & topology —[Fukaya category]→ DG and A∞-categories —[DG categories as noncommutative spaces]→ Noncommutative algebraic geometry
+38. Symbolic dynamics —[Sofic shifts]→ Automata & formal languages —[Vardi–Wolper: Büchi automata]→ Temporal logic & model checking —[Kamp's theorem]→ Model theory —[Silver indiscernibles and 0#]→ Inner model theory
+39. Toric geometry —[Stanley: g-theorem]→ Polytopes —[Amplituhedron]→ Axiomatic & constructive QFT —[near]→ Renormalisation
+40. Mathematical general relativity —[Witten: positive mass]→ Spin geometry —[Clifford algebras]→ Quadratic forms —[pre]→ Elementary number theory
+41. Matroid theory —[Bergman fans]→ Tropical geometry —[ReLU networks as tropical rational maps]→ Mathematics of neural networks —[Universal approximation theorem]→ Approximation theory
+42. 4-manifolds —[Donaldson: Dolgachev surfaces]→ Algebraic surfaces —[Enriques–Kodaira classification]→ Complex geometry
+43. Proof assistants —[ref]→ Interval arithmetic —[part]→ Numerical analysis —[Dahlquist equivalence theorem]→ Ordinary differential equations —[near]→ Bifurcation theory
+44. Highest weight theory —[near]→ Lie algebras —[Freudenthal–Tits magic square]→ Nonassociative algebras
+45. Class field theory —[Legendre symbol ↔ linking number]→ Knot theory —[Goodwillie–Weiss calculus]→ Operads —[Kontsevich formality]→ Quantisation
+46. Coherent sheaves & cohomology —[Cartan's theorems A and B]→ Several complex variables —[Pemantle–Wilson: multivariate generating functions]→ Analytic combinatorics —[Meinardus's theorem]→ Partitions & q-series
+47. Markov chains & mixing —[pre]→ Linear algebra —[pre]→ Quiver representations —[Beilinson's theorem]→ Coherent sheaves & cohomology
+48. Numerical analysis —[Symplectic integrators]→ Symplectic geometry & topology —[Hörmander: Fourier integral operators]→ Microlocal & semiclassical analysis —[Duistermaat–Guillemin trace formula]→ Spectral geometry
+49. Geometry of Banach spaces —[John's theorem]→ Convex geometry —[Minkowski problem]→ Elliptic equations —[Atiyah–Singer index theorem]→ Index theory
+50. Symbolic dynamics —[near]→ Hyperbolic dynamics —[Anantharaman: entropy of semiclassical measures]→ Quantum chaos —[Quantum ergodicity (Shnirelman–Zelditch–Colin de Verdière)]→ Microlocal & semiclassical analysis —[Characteristic variety is involutive (Sato–Kawai–Kashiwara)]→ D-modules & perverse sheaves
