@@ -317,7 +317,7 @@ Threshold function | def | kahn-kalai-conjecture
 $p^*(n)$ is a threshold for a graph property closed under adding edges if $P(G(n,p)\text{ has it})\to0$ for $p/p^*\to0$ and $\to1$ for $p/p^*\to\infty$. Each nontrivial monotone property has one (Bollobás–Thomason). It is sharp if $(1\pm\varepsilon)p^*$ suffices for each $\varepsilon>0$. Connectivity has a sharp threshold, containing a triangle does not.
 needs: erdos-renyi-random-graph
 Threshold for connectivity | thm | hamiltonian-cycle
-If $p=\frac{\log n+c}n$ with fixed $c\in\mathbb R$, then $P(G(n,p)\text{ is connected})\to e^{-e^{-c}}$ (Erdős–Rényi). When edges are added one at a time in random order, asymptotically almost surely the graph becomes connected with the edge that removes the last isolated vertex. Hamiltonian cycles appear when the minimal degree reaches 2, with sharp threshold $\frac{\log n}n$.
+If $p=\frac{\log n+c}n$ with fixed $c\in\mathbb R$, then $P(G(n,p)\text{ is connected})\to e^{-e^{-c}}$ (Erdős–Rényi). When edges are added one at a time in random order, asymptotically almost surely the graph becomes connected with the edge that removes the last isolated vertex. Hamiltonian cycles appear when the minimal degree reaches 2, at $p=\frac{\log n+\log\log n+O(1)}n$.
 needs: threshold-function
 Threshold for small subgraphs | thm | second-moment-method
 For a fixed graph $H$ with at least one edge the threshold for $H\subseteq G(n,p)$ is $n^{-1/m(H)}$, with $m(H)=\max e(F)/v(F)$ over nonempty subgraphs $F$ (Erdős–Rényi, Bollobás). If $e(F)/v(F)<e(H)/v(H)$ for all proper subgraphs and $p=cn^{-1/m(H)}$, the number of copies converges to a Poisson variable with mean $c^{e(H)}/|\operatorname{Aut}H|$.

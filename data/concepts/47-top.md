@@ -60,7 +60,7 @@ Arhangel'skii's theorem | thm |
 $|X|\le2^{L(X)\chi(X)}$ for every Hausdorff space $X$, where $L$ is the Lindelöf number and $\chi$ the character. In particular a compact, or only Lindelöf, first countable Hausdorff space has at most $2^{\aleph_0}$ points. This answered a question of Alexandrov and Urysohn in 1969.
 needs: cardinal-function-of-a-topological-space
 S-space and L-space | def |
-An S-space is a regular Hausdorff space that is hereditarily separable but not Lindelöf in every subspace; an L-space is hereditarily Lindelöf with a subspace that is not separable. A Suslin line yields an L-space. The proper forcing axiom implies that there are no S-spaces (Todorčević), whereas an L-space exists in ZFC (Moore 2006).
+An S-space is a regular Hausdorff space that is hereditarily separable but not hereditarily Lindelöf; an L-space is hereditarily Lindelöf with a subspace that is not separable. A Suslin line yields an L-space. The proper forcing axiom implies that there are no S-spaces (Todorčević), whereas an L-space exists in ZFC (Moore 2006).
 needs: cardinal-function-of-a-topological-space proper-forcing-axiom
 Dowker space | def |
 A normal Hausdorff space $X$ for which $X\times[0,1]$ is not normal. For normal $X$ the product is normal iff $X$ is countably paracompact, that is, each countable open cover has a locally finite open refinement (Dowker 1951). M. E. Rudin constructed a Dowker space in ZFC in 1971.

@@ -1,0 +1,47 @@
+# Names with several meanings, which the automatic links would confuse.
+# "id": link this entry only from texts of its own area.   "id | id": do not link these two entries to each other.
+linear-system
+gauss-map | diophantine-approximation
+gauss-map | ergodic-theory
+minimal-model | virasoro-vertex-algebra
+minimal-model | rational-vertex-operator-algebra
+minimal-model | rational-homotopy
+minimal-model | sullivans-equivalence
+minimal-model | formal-space
+minimal-model | conformal-bootstrap
+canonical-model | shimura-varieties
+canonical-model | finite-generation-of-the-canonical-ring
+discrete-series | friedan-qiu-shenker-theorem
+universal-bundle | moduli-space-of-stable-bundles
+height-function | index-of-a-critical-point
+height-function | totally-asymmetric-simple-exclusion-process
+height-function | kpz-universality-conjecture
+characteristic-function | turing-reducibility
+characteristic-function | posts-theorem
+stable-distribution | endoscopy
+dual-lattice | harris-kesten-theorem
+characteristic-polynomial | matroid-theory
+characteristic-polynomial | hyperplane-arrangement
+euler-system | entropy-solution
+singular-point | regular-singular-point
+singular-point | fuchsian-system
+singular-point | hilberts-twenty-first-problem
+singular-point | schlesinger-equations
+kleinian-group | limit-set
+mumfords-uniformisation-of-curves | limit-set
+geometrically-finite-kleinian-group | limit-set
+quasi-fuchsian-group | limit-set
+tameness-theorem | limit-set
+configuration-space | lagrangian-mechanics
+unimodular-lattice | mahlers-compactness-criterion
+yang-mills-mass-gap | simple-group
+classical-mechanics | maximum-principle
+boundary-condition | partition-function-and-free-energy
+jacksons-theorem | markov-chains
+comonadic-descent | becks-theorem
+queueing-theory | jacksons-theorem
+decomposition-theorem | superhedging-duality
+temporal-logic | symbolic-method
+singular-point | pringsheims-theorem
+entropy-solution | keller-segel-system
+control-theory | maximum-principle

@@ -340,7 +340,7 @@ schrodinger-operators | ergodic-theory | Ergodic operators; Lyapunov exponents
 schrodinger-operators | algebraic-curves | Finite-gap potentials
 quantum-field-theory | low-dimensional-topology | Witten: Chern–Simons
 topological-phases | coding-theory | Quantum error-correcting codes
-classical-mechanics | control-theory | Maximum principle
+classical-mechanics | control-theory | Pontryagin's maximum principle
 twistor-theory | integrable-systems | Ward: reductions of ASD equations
 quantum-mechanics | probability-theory | Noncommutative probability
 renormalization | motives | Connes–Marcolli
@@ -530,7 +530,7 @@ chromatic-homotopy-theory | elliptic-curves | Supersingular curves ↔ height 2
 circuit-complexity | finite-group-representations | Cohn–Umans: matrix multiplication
 class-field-theory | elliptic-curves | Kronecker's Jugendtraum
 class-field-theory | noncommutative-geometry | Bost–Connes system
-class-field-theory | shimura-varieties | Shimura–Taniyama reciprocity law
+class-field-theory | shimura-varieties | Shimura's reciprocity law
 classical-mechanics | integrable-systems | Liouville–Arnold theorem
 classical-mechanics | lie-groups | Noether's theorem
 classical-mechanics | microlocal-analysis | Egorov's theorem
@@ -649,7 +649,7 @@ data-structures | levy-processes | Devroye: height of random search trees
 deformation-theory | galois-representations | Mazur: universal deformation rings
 deformation-theory | operads | Deligne conjecture on Hochschild cochains
 deformation-theory | quantization | Deformation quantisation
-derived-algebraic-geometry | factorization-algebras | Costello–Gwilliam: derived critical loci
+derived-algebraic-geometry | factorization-algebras | Derived critical loci in the BV formalism
 derived-categories | mirror-symmetry | Kontsevich: homological mirror symmetry
 derived-categories | modular-representation-theory | Broué's abelian defect group conjecture
 derived-categories | motives | Voevodsky's triangulated category of motives
@@ -667,7 +667,7 @@ differential-algebra | model-theory | Differentially closed fields
 differential-algebra | ode | Picard–Vessiot theory
 differential-topology | singularity-theory | Thom–Mather: stable maps
 dimension-theory | fractal-geometry | Szpilrajn's inequality
-diophantine-approximation | ergodic-theory | Gauss map
+diophantine-approximation | ergodic-theory | Gauss map of continued fractions
 diophantine-approximation | homogeneous-dynamics | Dani correspondence; Oppenheim conjecture
 discrete-geometry | geometry-of-numbers | Lattice packings; Minkowski–Hlawka theorem
 discrete-geometry | incidence-geometry | Guth–Katz: distinct distances
@@ -876,7 +876,7 @@ malliavin-calculus | pde | Hörmander's hypoellipticity theorem
 malliavin-calculus | sub-riemannian-geometry | Hörmander's bracket condition
 mapping-class-groups | teichmuller-theory | Nielsen–Thurston classification
 markov-chains | mathematical-biology | Wright–Fisher model; Kingman's coalescent
-markov-chains | queueing-theory | Jackson's theorem
+markov-chains | jacksons-theorem-on-queueing-networks | Jackson's theorem
 markov-chains | spectral-graph-theory | Cheeger inequality and mixing times
 mathematical-biology | parabolic-pde | Fisher–KPP waves; Turing patterns
 mathematical-biology | string-algorithms | Sequence alignment

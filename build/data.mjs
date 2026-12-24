@@ -77,9 +77,12 @@ export function load(root, leanNames) {
   const rx = names.map(o => { const w = /^[A-Z][a-z]+ (of|and|the)? ?[a-z]/.test(o.s) || /^[A-Z][a-z]+ [a-z]/.test(o.s) ? '[' + o.s[0] + o.s[0].toLowerCase() + ']' + esc(o.s.slice(1)) : esc(o.s); return { i: o.i, r: new RegExp('(?<![\\p{L}-])' + w + '(?:s|es)?(?![\\p{L}-])', 'u'), n: o.s.length, w: o.s.toLowerCase().match(/[\p{L}]+/u)?.[0] || '' }; }).sort((a, b) => b.n - a.n);
   const byWord = new Map(); rx.forEach((o, k) => { o.k = k; (byWord.get(o.w) || byWord.set(o.w, []).get(o.w)).push(o); });
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  // homonyms: "id" alone is matched only in texts of its own area, "id | id" are not linked to each other
+  const own = new Set(), not = new Set(), lines = f => fs.readFileSync(path.join(root, 'data', f), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('|').map(s => s.trim()));
+  for (const l of lines('ambiguous.txt')) { const bad = l.find(x => !idx.has(x)); if (bad) errors.push(`ambiguous.txt: unknown "${bad}"`); else if (l.length > 1) not.add(idx.get(l[0]) + ',' + idx.get(l[1])).add(idx.get(l[1]) + ',' + idx.get(l[0])); else own.add(idx.get(l[0])); }
   nodes.forEach((n, i) => { n.m = []; const plain = n.text.replace(/\$[^$]*\$/g, m => ' '.repeat(m.length)); let left = plain;
     const cand = [...new Set(plain.toLowerCase().match(/[\p{L}]+/gu) || [])].flatMap(w => byWord.get(w) || []).sort((a, b) => a.k - b.k);
-    for (const o of cand) { if (o.i === i) continue; const m = left.match(o.r); if (m) { n.m.push([o.i, m[0]]); left = left.replace(m[0], ' '.repeat(m[0].length)); add(i, o.i, 'ref'); } } });
+    for (const o of cand) { if (o.i === i || not.has(o.i + ',' + i) || (own.has(o.i) && nodes[o.i].c !== n.c)) continue; const m = left.match(o.r); if (m) { n.m.push([o.i, m[0]]); left = left.replace(m[0], ' '.repeat(m[0].length)); add(i, o.i, 'ref'); } } });
   const seen = new Set();
   for (const l of fs.readFileSync(path.join(root, 'data/bridges.txt'), 'utf8').split('\n')) {
     if (!l.trim() || l.startsWith('#')) continue;
@@ -97,11 +100,16 @@ export function load(root, leanNames) {
   // a label that names an entry points to it, and the entry is tied to both fields
   for (const e of [...edges.values()]) if (e.l && !nodes[e.a].parent && !nodes[e.b].parent) {
     const found = [...new Set(e.l.toLowerCase().match(/[\p{L}]+/gu) || [])].flatMap(w => byWord.get(w) || []).sort((p, q) => p.k - q.k).filter(o => {
-      const n = nodes[o.i]; if (!n.parent || !o.r.test(e.l)) return false; if ([nodes[e.a].id, nodes[e.b].id].includes(n.parent)) return true;
+      const n = nodes[o.i]; if (!n.parent || !o.r.test(e.l) || not.has(o.i + ',' + e.a) || not.has(o.i + ',' + e.b)) return false; if ([nodes[e.a].id, nodes[e.b].id].includes(n.parent)) return true;
       // an entry of a third field counts only if the label, or a part of it, is exactly its name ("Riemann hypothesis for curves" is not the Riemann hypothesis)
       return e.l.replace(/\([^)]*\)/g, '').split(/[;:↔⇔⇒,]/).some(t => new RegExp('^(?:the )?' + o.r.source.replace(/^\(\?<![^)]*\)/, '').replace(/\(\?!\[[^\]]*\]\)$/, '') + '$', 'iu').test(t.trim()));
     });
     if (found.length) { const o = found[0]; e.via = [...new Set([...(e.via || []), o.i])]; for (const f of [e.a, e.b]) if (idx.get(nodes[o.i].parent) !== f) add(o.i, f, 'ref'); }
+  }
+  // theorems that join two entries; unlike bridges, their fields do not inherit them
+  for (const [x, y, label] of lines('entry-links.txt')) {
+    const bad = [x, y].find(id => !idx.has(id)); if (bad !== undefined || !label || x === y) { errors.push(`entry-links.txt: bad line "${x} | ${y} | ${label}"`); continue; }
+    add(idx.get(x), idx.get(y), 'ref'); const e = edges.get(key(idx.get(x), idx.get(y))); e.l ||= label; if (e.t === 'ref' && !byId.get(x).parent && !byId.get(y).parent) e.t = 'bridge';
   }
   // prerequisites must be acyclic
   const st = new Map(); const visit = (id, trail) => { if (st.get(id) === 2) return; if (st.get(id) === 1) { errors.push('prerequisite cycle: ' + [...trail.slice(trail.indexOf(id)), id].join(' → ')); return; } st.set(id, 1); for (const p of byId.get(id).pre) if (byId.has(p)) visit(p, [...trail, id]); st.set(id, 2); };
