@@ -1,0 +1,50 @@
+1. Circuit & algebraic complexity —[Geometric complexity theory]→ Symmetric functions & Schubert calculus —[Horn's problem]→ Linear algebra —[pre]→ Ordinary differential equations
+2. Enriched category theory —[near]→ DG and A∞-categories —[Fukaya category]→ Symplectic geometry & topology —[Duistermaat–Heckman theorem]→ Equivariant topology
+3. Tensor & fusion categories —[Ribbon categories]→ Knot theory —[Links of plane curve singularities]→ Singularity theory —[Thom–Mather: stable maps]→ Differential topology —[De Lellis–Székelyhidi: h-principle]→ Mathematical fluid dynamics
+4. Mathematics of string theory —[T-duality as a crossed product]→ C*-algebras —[Gelfand duality]→ General topology —[McKinsey–Tarski theorem]→ Modal logic —[Modal μ-calculus]→ Temporal logic & model checking
+5. Differential topology —[near]→ Geometric topology —[near]→ Dimension & continuum theory —[Szpilrajn's inequality]→ Fractal geometry
+6. Coxeter & reflection groups —[Affine Weyl groups]→ Kac–Moody algebras —[Kac–Peterson: modular characters]→ Modular forms —[pre]→ Complex analysis
+7. Invariant theory & GIT —[Kempf–Ness theorem]→ Symplectic geometry & topology —[Kashiwara–Schapira; Tamarkin]→ Sheaf theory —[Persistence as sheaves]→ Topological data analysis
+8. Conservation laws & shock waves —[Lax–Wendroff theorem]→ Numerical PDE & finite elements —[near]→ Numerical analysis —[Method of particular solutions]→ Spectral geometry
+9. Motives —[Connes–Marcolli]→ Renormalisation —[Connes–Kreimer Hopf algebra]→ Hopf algebras —[Tannaka–Krein reconstruction]→ Monoidal categories
+10. Mirror symmetry —[Fukaya category]→ Symplectic geometry & topology —[Symplectic capacities and Mahler's conjecture; Atiyah convexity]→ Convex geometry —[near]→ Convex & nonsmooth analysis
+11. Functional analysis —[Liquid vector spaces]→ Condensed mathematics —[pre]→ Sheaf theory —[near]→ Category theory
+12. Game theory —[Replicator dynamics]→ Ordinary differential equations —[near]→ Real analysis —[Bolzano–Weierstrass ⇔ ACA₀]→ Reverse mathematics
+13. Graph theory —[Matching theory]→ Social choice & mechanism design —[Topological social choice]→ Homology & cohomology —[near]→ Characteristic classes
+14. Homotopy theory —[pre]→ Algebraic K-theory —[Motivic spectral sequence]→ Motives —[Grothendieck's period conjecture]→ Transcendental number theory
+15. D-modules & perverse sheaves —[pre]→ Algebraic varieties —[near]→ Singularity theory
+16. Local fields & p-adic numbers —[Hasse–Minkowski theorem]→ Quadratic forms —[Wall's L-groups]→ Surgery theory & high-dimensional manifolds —[Borel conjecture for hyperbolic groups]→ Geometric group theory
+17. Ergodic theory —[Furstenberg correspondence]→ Ramsey theory —[Boolean Pythagorean triples theorem]→ Automated reasoning & SAT —[Robbins problem (McCune)]→ Order & lattice theory
+18. Stochastic calculus —[Eells–Elworthy–Malliavin construction]→ Riemannian geometry —[Myers–Steenrod theorem]→ Lie groups
+19. Central simple algebras & Brauer groups —[Albert–Brauer–Hasse–Noether theorem]→ Class field theory —[Legendre symbol ↔ linking number]→ Knot theory —[Jones polynomial from Potts model]→ Statistical mechanics
+20. Polytopes —[Amplituhedron]→ Axiomatic & constructive QFT —[Parisi–Wu stochastic quantisation]→ Stochastic PDEs —[pre]→ Stochastic calculus
+21. Riemann surfaces —[near]→ Complex geometry —[near]→ Kähler geometry
+22. Parameterised complexity —[near]→ Algorithms —[Moser–Tardos algorithm]→ Probabilistic method —[Shannon's random coding]→ Information theory —[Kolmogorov complexity and entropy]→ Algorithmic randomness
+23. Convex geometry —[John's theorem]→ Geometry of Banach spaces —[near]→ Functional analysis —[near]→ Operator theory
+24. Geometry of Banach spaces —[near]→ Functional analysis —[near]→ Sobolev & function spaces —[Besov reconstruction]→ Rough paths & regularity structures
+25. Incidence geometry & polynomial method —[Guth–Katz: distinct distances]→ Discrete geometry & packing —[Sphere packing and the modular bootstrap]→ Conformal field theory —[DOZZ formula (Kupiainen–Rhodes–Vargas)]→ Gaussian free field & multiplicative chaos
+26. Group theory —[Fundamental group]→ Homology & cohomology —[Quillen: poset topology]→ Order & lattice theory —[Scott domains]→ Lambda calculus & semantics
+27. Langlands program —[near]→ Class field theory —[Kronecker's Jugendtraum]→ Elliptic curves —[near]→ Computational number theory —[Miller–Rabin primality test]→ Randomised algorithms
+28. Spectral geometry —[Cheeger inequality]→ Spectral graph theory & expanders —[Expander mixing lemma]→ Pseudorandomness —[Gowers norms, extractors]→ Additive combinatorics
+29. Axiomatic & constructive QFT —[Euclidean field theory]→ Statistical mechanics —[Jones polynomial from Potts model]→ Knot theory —[Fáry–Milnor theorem]→ Curves & surfaces
+30. Ordinary differential equations —[pre]→ Mathematical biology —[Topology of viral evolution]→ Topological data analysis
+31. Enumerative combinatorics —[Ehrhart theory]→ Toric geometry —[near]→ Coherent sheaves & cohomology —[near]→ Abelian varieties
+32. Ramsey theory —[Furstenberg correspondence]→ Ergodic theory —[Ergodic operators; Lyapunov exponents]→ Schrödinger operators —[Gelfand–Levitan theory]→ Inverse problems —[4D-Var as Tikhonov regularisation]→ Filtering & data assimilation
+33. Rough paths & regularity structures —[Signature method]→ Mathematics of neural networks —[Double descent via Marchenko–Pastur]→ Random matrix theory —[Altland–Zirnbauer classes]→ Symmetric spaces —[Spherical functions]→ Special functions
+34. Nonassociative algebras —[Moufang planes and octonions]→ Classical & projective geometry —[Von Neumann: continuous geometry]→ Order & lattice theory —[Zorn's lemma]→ Set theory —[Parovichenko's theorem]→ Set-theoretic topology
+35. Schramm–Loewner evolution & random surfaces —[near]→ Gaussian free field & multiplicative chaos —[Fyodorov–Hiary–Keating]→ L-functions
+36. Computational number theory —[Kedlaya's point-counting algorithm]→ Crystalline & prismatic cohomology —[Deligne–Illusie theorem]→ Hodge theory —[Variation of Hodge structure on the mirror]→ Mirror symmetry
+37. Model theory —[Birkhoff's HSP theorem]→ Universal algebra —[near]→ Semigroup theory
+38. Crystalline & prismatic cohomology —[Kedlaya's point-counting algorithm]→ Computational number theory —[near]→ Elliptic curves —[near]→ Inter-universal Teichmüller theory
+39. Design theory —[Mathieu groups and Witt designs]→ Finite groups —[Glauberman's Z*-theorem]→ Modular representation theory —[Chuang–Rouquier: sl₂-categorification]→ Categorification
+40. Discrete geometry & packing —[Viazovska: sphere packing]→ Modular forms —[Lin–Wang: mean field equations on tori]→ Elliptic equations —[Hilbert's 19th problem]→ Calculus of variations —[Ball: polyconvexity]→ Elasticity & continuum mechanics
+41. Categorification —[near]→ Category O —[BGG sequences]→ Cartan & parabolic geometry
+42. Quantum computation —[MIP* = RE ⇒ ¬Connes embedding]→ Von Neumann algebras —[Voiculescu: free group factors]→ Free probability
+43. Smooth manifolds —[De Rham's theorem]→ Homology & cohomology —[Ellenberg–Venkatesh–Westerland]→ Function field arithmetic —[Gaitsgory–Lurie: Tamagawa numbers]→ Algebraic stacks
+44. Calculus of variations —[Stationary action; Noether's theorem]→ Classical mechanics —[pre]→ Quantum mechanics
+45. Numerical analysis —[Symplectic integrators]→ Symplectic geometry & topology —[Hörmander: Fourier integral operators]→ Microlocal & semiclassical analysis —[Symbol class in K-theory]→ Index theory —[Supersymmetric proof of the index theorem]→ Supergeometry & supersymmetry
+46. Representations of p-adic groups —[Bruhat–Tits trees]→ Graph theory —[Matching theory]→ Social choice & mechanism design —[Lattice of stable matchings]→ Order & lattice theory
+47. Algorithms —[Greedy algorithm]→ Matroid theory —[Matroid strata, Mnëv universality]→ Algebraic varieties —[Artin–Mumford: Brauer obstruction to rationality]→ Central simple algebras & Brauer groups
+48. Lie groups —[Cartan's classification (G/K)]→ Symmetric spaces —[near]→ Hyperbolic geometry & Kleinian groups —[Sullivan's dictionary]→ Complex dynamics
+49. Numerical analysis —[Dahlquist equivalence theorem]→ Ordinary differential equations —[Picard–Vessiot theory]→ Differential algebra
+50. Renormalisation —[Sigma-model renormalisation flow]→ Ricci flow & geometric flows —[near]→ Riemannian geometry —[near]→ Lorentzian geometry

@@ -1059,3 +1059,57 @@ coherent-sheaves | partitions-q-series | Göttsche: Hilbert schemes of points
 numerical-analysis | spectral-geometry | Method of particular solutions
 banach-space-geometry | coarse-geometry | Coarse embeddings into Banach spaces
 symbolic-dynamics | commutative-algebra | Kitchens–Schmidt: algebraic ℤᵈ-actions
+# --- second path experiment, December 2026
+enriched-categories | elmendorfs-theorem | Elmendorf's theorem
+tensor-categories | braid-groups | Braid group representations from a braiding
+braid-groups | fluid-dynamics | Boyland–Aref–Stremler: topological mixing by stirring
+string-mathematics | lorentzian-geometry | Gao–Wald: causality in AdS/CFT
+minkowski-space | temporal-logic | Goldblatt: the logic of Minkowski spacetime is S4.2
+whitney-embedding-theorem | fractal-geometry | Sauer–Yorke–Casdagli: fractal Whitney embedding
+coxeter-groups | complex-analysis | Schwarz triangle maps
+hilbert-mumford-criterion | quiver-representations | King stability
+burgerss-equation | integrable-systems | Lax–Levermore: zero-dispersion limit of KdV
+integrable-systems | spectral-geometry | KdV integrals as heat trace coefficients
+motivic-galois-group | monoidal-categories | Tannakian formalism; motivic Galois group
+syz-conjecture | convex-analysis | Hitchin; Leung–Yau–Zaslow: Legendre transform of semi-flat mirrors
+determinacy | arithmetical-transfinite-recursion | Steel: open determinacy ⇔ ATR₀
+chromatic-number | characteristic-classes | Babson–Kozlov: Lovász conjecture on chromatic numbers
+homotopy-theory | mixed-tate-motive | Deligne–Goncharov: motivic fundamental group
+bernstein-sato-polynomial | singularity-theory | Malgrange–Kashiwara: monodromy from the Bernstein–Sato polynomial
+local-fields | geometric-group-theory | Ihara–Serre: tree of SL₂
+ergodic-theory | order-theory | Choquet simplex of invariant measures
+stratonovich-integral | lie-groups | Itô; McKean: Brownian motion on Lie groups
+brauer-groups | clifford-algebra | Clifford invariant
+quadratic-forms | ising-model | Kaufman: Ising model by Clifford algebras
+polytopes | stochastic-calculus | Dai–Williams: reflecting Brownian motion in polyhedra
+uniformisation-theorem | kahler-geometry | Uniformisation as the one-dimensional Kähler–Einstein theorem
+kernelisation-lower-bound | communication-complexity | Dell–van Melkebeek: kernel lower bounds
+communication-complexity | kolmogorov-complexity | Romashchenko–Zimand: mutual information as secret key
+convex-geometry | operator-theory | Toeplitz–Hausdorff theorem
+schauder-basis | rough-paths | Ciesielski's isomorphism
+szemeredi-trotter-theorem | fractal-geometry | Furstenberg sets by incidence estimates
+fractal-geometry | thick-point | Kahane; Hu–Miller–Peres: thick points
+group-theory | lambda-calculus | Gabbay–Pitts: nominal sets
+spectral-graph-theory | randomized-algorithms | Error reduction by expander walks
+spectral-geometry | additive-energy | Dyatlov–Zahl: fractal uncertainty from additive energy
+quantum-field-theory | integrable-systems | Fröhlich; Coleman: sine-Gordon model
+dynamical-systems | topological-data-analysis | Takens's delay embedding
+matrix-tree-theorem | abelian-varieties | Raynaud: component groups count spanning trees
+ergodic-theory | stability-of-the-optimal-filter | Kunita; van Handel: stability of filters
+nonassociative-algebras | large-cardinals | Laver tables
+sle | gaussian-multiplicative-chaos | Sheffield: quantum zipper
+type | semigroup-theory | Newelski: Ellis semigroup of a type space
+p-adic-hodge-theory | mochizukis-theorem-on-hyperbolic-curves | Mochizuki: Grothendieck conjecture over p-adic fields
+anabelian-geometry | mono-anabelian-reconstruction | Mono-anabelian reconstruction
+hadamard-matrix | knot-theory | Nomura: spin models from Hadamard matrices
+knot-theory | categorification | Khovanov homology
+discrete-geometry | continuum-mechanics | Maxwell–Cremona correspondence
+categorification | translation-functor | Bernstein–Frenkel–Khovanov: translation functors
+quantum-computing | random-matrix-theory | Random circuits are approximate unitary designs
+random-matrix-theory | asymptotic-freeness-of-random-matrices | Voiculescu: asymptotic freeness
+lie-groupoid | algebraic-stacks | Orbifolds as étale groupoids
+calculus-of-variations | quantum-mechanics | Rayleigh–Ritz: ground state as a minimum
+random-matrix-theory | berezin-integral | Efetov; Zirnbauer: supersymmetry method
+bernstein-zelevinsky-classification | order-theory | Zelevinsky: order on multisegments
+lie-groups | kleinian-group | Isom⁺(ℍ³) = PSL₂(ℂ)
+renormalization | globally-hyperbolic-spacetime | Brunetti–Fredenhagen; Hollands–Wald: curved spacetimes
