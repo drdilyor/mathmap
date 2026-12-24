@@ -36,7 +36,11 @@ const mk = (vs, fs, o) => new THREE.ShaderMaterial({ uniforms: U, vertexShader: 
 const fog = new THREE.BufferGeometry(); const fa = f => new THREE.BufferAttribute(new Float32Array(FN.flatMap(f)), 3); fog.setAttribute('position', fa(n => n.p)); fog.setAttribute('color', fa(n => col[n.c].toArray()));
 const fogPts = new THREE.Points(fog, mk(`attribute vec3 color;varying vec3 c;uniform float uH;void main(){c=color;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=min(150.*uH/-p.z,900.);}`,
   `varying vec3 c;uniform float uFade;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=1.-d*d;gl_FragColor=vec4(c,a*a*.085*uFade);}`, { depthTest: false }));
-fogPts.renderOrder = -2; scene.add(fogPts);
+// the haze is blurry, so it is drawn at a quarter of the resolution and shown as the background
+const fogScene = new THREE.Scene(); fogScene.background = new THREE.Color(BG); fogScene.add(fogPts);
+const fogRT = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, depthBuffer: false });
+const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { t: { value: fogRT.texture } }, depthTest: false, depthWrite: false, vertexShader: `varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`, fragmentShader: `varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,u).rgb,1.);}` }));
+back.frustumCulled = false; back.renderOrder = -3; scene.add(back);
 // nodes
 const ng = new THREE.BufferGeometry(); ng.setAttribute('position', attr(n => n.p, 3)); ng.setAttribute('color', attr(n => col[n.c].toArray(), 3)); ng.setAttribute('rad', attr(n => [n.r], 1)); ng.setAttribute('kind', attr(n => [n.kind], 1));
 const lit = new Float32Array(N).fill(1); ng.setAttribute('lit', new THREE.BufferAttribute(lit, 1));
@@ -75,7 +79,7 @@ function restyle() {
   for (let i = 0; i < N; i++) if (HIDE.has(nodes[i].kind) && lit[i] < 2) lit[i] = 0;
   ng.attributes.lit.needsUpdate = true;
   const f = e => eOn ? eOn.has(e) ? ((e.t === 'pre' || e.t === 'ref' || e.t === 'need') && !path ? 1.45 : 1.9) : .22 : pc >= 0 ? (nodes[e.a].c === pc || nodes[e.b].c === pc ? 1 : .08) : e.t === 'pre' ? 0 : 1;
-  near.set(f); const dead = e => HIDE.has(nodes[e.a].kind) || HIDE.has(nodes[e.b].kind); part.set(e => dead(e) && !eOn?.has(e) ? 0 : f(e)); refs.set(e => eOn?.has(e) ? f(e) : 0); bridges.set(e => showBridges || eOn?.has(e) ? f(e) : 0); dirty = true;
+  relayout = true; near.set(f); const dead = e => HIDE.has(nodes[e.a].kind) || HIDE.has(nodes[e.b].kind); part.set(e => dead(e) && !eOn?.has(e) ? 0 : f(e)); refs.set(e => eOn?.has(e) ? f(e) : 0); bridges.set(e => showBridges || eOn?.has(e) ? f(e) : 0); dirty = true;
 }
 // ---------- camera
 let fly = null;
@@ -90,49 +94,81 @@ function flyTo(t, dist, dir) {
 const fitDist = r => r / Math.sin(cam.fov * Math.PI / 360) / Math.min(1, cam.aspect);
 const home = () => flyTo(new THREE.Vector3(), fitDist(R * .92), new THREE.Vector3(.25, .3, 1));
 const goCluster = k => { selC = k; hovC = -1; if (sel >= 0) select(-1); restyle(); flyTo(clusters[k].v, fitDist(clusters[k].rad * 1.5), clusters[k].v.clone().normalize().add(new THREE.Vector3(0, .15, .5))); };
-ctl.addEventListener('start', () => { fly = null; }); ctl.addEventListener('change', () => { dirty = true; });
+ctl.addEventListener('start', () => { fly = null; }); ctl.addEventListener('change', () => { camMoved = dirty = true; });
 
-// ---------- labels (2D canvas; larger fields win collisions)
-const lc = $('labels'), cx = lc.getContext('2d'), tmp = new THREE.Vector3(); let scr = [];
-const F = '"IBM Plex Sans Condensed",sans-serif';
+// ---------- labels
+// Which labels to show is decided a few times per second; in between only their positions change.
+// Every label is rasterised once and then drawn as an image: measuring and stroking text per frame is what costs time.
+const lc = $('labels'), cx = lc.getContext('2d'), F = '"IBM Plex Sans Condensed",sans-serif', DPR = () => Math.min(devicePixelRatio, 2);
+const scr = nodes.map(() => ({ x: 0, y: 0, z: -1, r: 0, v: 0 })), PV = new THREE.Matrix4();
+const proj = (v, o) => { const e = PV.elements, w = e[3] * v.x + e[7] * v.y + e[11] * v.z + e[15]; o.z = w; o.x = ((e[0] * v.x + e[4] * v.y + e[8] * v.z + e[12]) / w + 1) * W / 2; o.y = (1 - (e[1] * v.x + e[5] * v.y + e[9] * v.z + e[13]) / w) * H / 2; return o; };
 const order = nodes.map(n => n.i).sort((a, b) => nodes[b].size - nodes[a].size || nodes[b].adj.length - nodes[a].adj.length);
-function drawLabels() {
-  const dpr = Math.min(devicePixelRatio, 2); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.lineJoin = 'round'; cx.textBaseline = 'middle';
-  const k = H / 2 / Math.tan(cam.fov * Math.PI / 360), boxes = [];
-  const free = (x, y, w, h) => { for (const b of boxes) if (x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]) return false; boxes.push([x, y, w, h]); return true; };
-  scr = nodes.map(n => { tmp.copy(n.v).applyMatrix4(cam.matrixWorldInverse); const z = -tmp.z; tmp.applyMatrix4(cam.projectionMatrix); return { x: (tmp.x + 1) * W / 2, y: (1 - tmp.y) * H / 2, z, r: Math.max(n.r * k / z, 1.5), v: !n.kind || lit[n.i] > 1 ? 1 : lit[n.i] <= 0 ? 0 : 1 - Math.min(1, Math.max(0, (z / U.uRef.value - .34) / .38)) }; });
-  const text = (s, x, y, c, a, font, lw) => { cx.globalAlpha = a; cx.font = font; cx.lineWidth = lw; cx.strokeStyle = '#101216'; cx.strokeText(s, x, y); cx.fillStyle = c; cx.fillText(s, x, y); };
-  const camD = cam.position.length(), out = Math.min(1, Math.max(0, (camD - R * 1.25) / (R * .5)));
-  if (!focus) {
-    // area names, nearest first
-    cx.textAlign = 'center';
-    clusters.map((c, i) => { tmp.copy(c.v).applyMatrix4(cam.matrixWorldInverse); const z = -tmp.z; tmp.applyMatrix4(cam.projectionMatrix); return { c, i, z, x: (tmp.x + 1) * W / 2, y: (1 - tmp.y) * H / 2 }; }).filter(o => o.z > 10).sort((a, b) => a.z - b.z).forEach(o => {
-      if (out < .05 || selC >= 0) return; const px = Math.max(15, Math.min(25, 26 * R * 2.2 / o.z)); cx.font = `600 ${px}px ${F}`; const w = cx.measureText(o.c.name).width;
-      o.c.scr = null; for (const dy of [0, 26, -26, 50, -50]) if (free(o.x - w / 2 - 5, o.y + dy - px * .6, w + 10, px * 1.2)) { text(o.c.name, o.x, o.y + dy, '#fff', out * (dimC >= 0 && dimC !== o.i ? .25 : 1), cx.font, 5); o.c.scr = [o.x - w / 2, o.y + dy - px * .6, w, px * 1.2]; break; }
-    });
-  } else clusters.forEach(c => { c.scr = null; });
-  if (out < .05) clusters.forEach(c => { c.scr = null; });
-  cx.textAlign = 'left';
+const widths = new Map(), sprites = new Map(), mx = document.createElement('canvas').getContext('2d');
+const width = (t, px, wt) => { const k = wt + t; let w = widths.get(k); if (w === undefined) { mx.font = `${wt} 100px ${F}`; widths.set(k, w = mx.measureText(t).width / 100); } return w * px; };
+function sprite(t, px, wt, col, lw) {
+  const d = DPR(), k = `${px}|${wt}|${col}|${d}|${t}`; let q = sprites.get(k); if (q) { sprites.delete(k); sprites.set(k, q); return q; }
+  const w = Math.ceil(width(t, px, wt) + lw * 2 + 2), h = Math.ceil(px * 1.5 + lw), c = document.createElement('canvas'); c.width = w * d; c.height = h * d; const g = c.getContext('2d');
+  g.scale(d, d); g.font = `${wt} ${px}px ${F}`; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = '#101216'; g.strokeText(t, lw + 1, h / 2); g.fillStyle = col; g.fillText(t, lw + 1, h / 2);
+  q = { c, w, h, pad: lw + 1 }; sprites.set(k, q); if (sprites.size > 1200) sprites.delete(sprites.keys().next().value); return q;
+}
+let live = new Map(), lastLayout = 0, stale = true;
+const grid = new Map(), CELL = 64;
+const free = (x, y, w, h) => {
+  const x0 = Math.floor(x / CELL), x1 = Math.floor((x + w) / CELL), y0 = Math.floor(y / CELL), y1 = Math.floor((y + h) / CELL);
+  for (let a = x0; a <= x1; a++) for (let b = y0; b <= y1; b++) for (const o of grid.get(a * 4096 + b) || []) if (x < o[0] + o[2] && x + w > o[0] && y < o[1] + o[3] && y + h > o[1]) return false;
+  const box = [x, y, w, h]; for (let a = x0; a <= x1; a++) for (let b = y0; b <= y1; b++) { const k = a * 4096 + b, l = grid.get(k); l ? l.push(box) : grid.set(k, [box]); } return true;
+};
+function layoutLabels() {
+  const k = H / 2 / Math.tan(cam.fov * Math.PI / 360), next = new Map(), ref = U.uRef.value; grid.clear();
+  for (let i = 0; i < N; i++) { const n = nodes[i], s = proj(n.v, scr[i]); s.r = Math.max(n.r * k / s.z, 1.5); s.v = !n.kind || lit[i] > 1 ? 1 : lit[i] <= 0 ? 0 : 1 - Math.min(1, Math.max(0, (s.z / ref - .34) / .38)); }
+  const put = (key, o) => { const old = live.get(key); o.a = old ? old.a : 0; next.set(key, o); };
+  const camD = cam.position.length(), out = Math.min(1, Math.max(0, (camD - R * 1.25) / (R * .5))), tmp = {};
+  clusters.forEach(c => { c.scr = null; });
+  if (!focus && out >= .05 && selC < 0) clusters.map((c, i) => ({ c, i, ...proj(c.v, tmp) })).filter(o => o.z > 10).sort((a, b) => a.z - b.z).forEach(o => {
+    const px = Math.round(Math.max(15, Math.min(25, 26 * R * 2.2 / o.z))), w = width(o.c.name, px, 600);
+    for (const dy of [0, 26, -26, 50, -50]) if (free(o.x - w / 2 - 5, o.y + dy - px * .6, w + 10, px * 1.2)) { put('c' + o.i, { v: o.c.v, t: o.c.name, px, wt: 600, col: '#fff', lw: 5, w, dy, mid: true, ta: out * (dimC >= 0 && dimC !== o.i ? .25 : 1), cl: o.c }); break; }
+  });
   const first = focus ? [...new Set([...(path ? path.nodes : [hov >= 0 ? hov : sel]), ...order.filter(i => focus.has(i))])] : order;
+  let left = 130;
   for (const i of first) {
-    const n = nodes[i], s = scr[i]; if (s.z < 5 || s.x < -50 || s.x > W + 20 || s.y < -10 || s.y > H + 10) continue;
-    if (s.v < .3 || (onlyLean && !focus && !n.lean.length)) continue; const need = [5.2, 4.8, 4.2, 3.6][n.size]; let a = focus ? 1 : Math.min(1, (s.r - need) / 1.2);
+    const n = nodes[i], s = scr[i]; if (s.z < 5 || s.x < -50 || s.x > W + 20 || s.y < -10 || s.y > H + 10 || s.v < .3 || (onlyLean && !focus && !n.lean.length)) continue;
+    // labels already shown leave a little later than they came, so they do not flicker
+    const need = [5.2, 4.8, 4.2, 3.6][n.size] - (live.has(i) ? .5 : 0); let a = focus ? 1 : Math.min(1, (s.r - need) / 1.2);
     if (dimC >= 0 && n.c !== dimC) a = 0; if (!focus && n.c !== dimC) a *= 1 - out; if (!focus && n.c === dimC && !n.kind && s.r > 2) a = 1;
     if (a < .3) continue;
-    const big = path ? path.nodes.includes(i) : i === hov || i === sel, px = big ? 17 : n.kind ? Math.max(12, Math.min(15, 10 + s.r * .4)) : Math.max(12.5, Math.min(17, 11 + s.r * .45)); cx.font = `${n.size === 3 || big ? 600 : 400} ${px}px ${F}`;
-    const nm = n.lab ??= plain(n.name), w = cx.measureText(nm).width, x = s.x + s.r + 5; if (!free(x, s.y - px * .6, w, px * 1.2) && !big) continue;
-    text(nm, x, s.y, big ? '#fff' : n.kind ? '#bfc3c9' : '#dcdad3', a, cx.font, 3.5);
+    const big = path ? path.nodes.includes(i) : i === hov || i === sel, px = Math.round(big ? 17 : n.kind ? Math.max(12, Math.min(15, 10 + s.r * .4)) : Math.max(12.5, Math.min(17, 11 + s.r * .45))), wt = n.size === 3 || big ? 600 : 400;
+    const t = n.lab ??= plain(n.name), w = width(t, px, wt); if (!free(s.x + s.r + 3, s.y - px * .65, w + 6, px * 1.3) && !big) continue;
+    put(i, { v: n.v, rad: n.r * k, t, px, wt, col: big ? '#fff' : n.kind ? '#bfc3c9' : '#dcdad3', lw: 3.5, w, dy: 0, ta: a }); if (!--left) break;
   }
-  cx.globalAlpha = 1;
+  for (const [key, o] of live) if (!next.has(key) && o.a > .05) { o.ta = 0; next.set(key, o); }
+  live = next;
 }
-function resize() { W = innerWidth; H = innerHeight; gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); const d = Math.min(devicePixelRatio, 2); lc.width = W * d; lc.height = H * d; U.uH.value = H * d / 2 / Math.tan(cam.fov * Math.PI / 360); dirty = true; }
+function drawLabels(moving, now) {
+  PV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  if (!moving || relayout || now - lastLayout > 90) { layoutLabels(); lastLayout = now; stale = relayout = false; } else stale = true;
+  const d = DPR(), o = {}; let fading = false; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, W, H);
+  for (const [key, l] of live) {
+    const da = l.ta - l.a; l.a = calm || Math.abs(da) < .04 ? l.ta : l.a + da * .28; if (l.a !== l.ta) fading = true; if (l.a <= .02) { if (!l.ta) live.delete(key); continue; }
+    proj(l.v, o); if (o.z < 5) continue; const q = sprite(l.t, l.px, l.wt, l.col, l.lw);
+    let x = (l.mid ? o.x - l.w / 2 : o.x + Math.max(l.rad / o.z, 1.5) + 5) - q.pad, y = o.y + l.dy - q.h / 2; if (l.cl) l.cl.scr = l.ta ? [x + q.pad, y, l.w, q.h] : null;
+    if (!moving) { x = Math.round(x * d) / d; y = Math.round(y * d) / d; } cx.globalAlpha = l.a; cx.drawImage(q.c, x, y, q.w, q.h);
+  }
+  cx.globalAlpha = 1; return fading;
+}
+let relayout = true;
+function resize() { W = innerWidth; H = innerHeight; gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); const d = Math.min(devicePixelRatio, 2); lc.width = W * d; lc.height = H * d; fogRT.setSize(Math.ceil(W * d / 4), Math.ceil(H * d / 4)); relayout = true; U.uH.value = H * d / 2 / Math.tan(cam.fov * Math.PI / 360); dirty = true; }
 addEventListener('resize', resize);
+let fading = false, camMoved = false;
 function frame(t) {
   requestAnimationFrame(frame);
-  if (fly) { const u = Math.min(1, (t - fly.t0) / fly.d), e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; ctl.target.lerpVectors(fly.a, fly.b, Math.max(0, e)); cam.position.lerpVectors(fly.pa, fly.pb, Math.max(0, e)); if (u >= 1) fly = null; dirty = true; }
-  ctl.update(); if (!dirty) return; dirty = false;
-  const z = cam.position.length(); U.uFade.value = (focus || selC >= 0 ? .35 : 1) * Math.min(1, Math.max(.12, (z - R * .5) / (R * 1.1)));
-  near.u.uA.value = .16 + .2 * Math.min(1, R / z); part.u.uA.value = .4 * Math.max(0, Math.min(1, 1.5 - z / R)); gl.render(scene, cam); drawLabels();
+  if (fly) { const u = Math.min(1, (t - fly.t0) / fly.d), e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; ctl.target.lerpVectors(fly.a, fly.b, Math.max(0, e)); cam.position.lerpVectors(fly.pa, fly.pb, Math.max(0, e)); if (u >= 1) fly = null; camMoved = dirty = true; }
+  ctl.update(); if (!dirty && !stale && !fading) return; const moving = camMoved; camMoved = false;
+  if (dirty) {
+    const z = cam.position.length(); cam.updateMatrixWorld(); U.uFade.value = (focus || selC >= 0 ? .35 : 1) * Math.min(1, Math.max(.12, (z - R * .5) / (R * 1.1)));
+    near.u.uA.value = .16 + .2 * Math.min(1, R / z); part.u.uA.value = .4 * Math.max(0, Math.min(1, 1.5 - z / R));
+    const h = U.uH.value; U.uH.value = h * fogRT.height / cv.height; gl.setRenderTarget(fogRT); gl.render(fogScene, cam); gl.setRenderTarget(null); U.uH.value = h; gl.render(scene, cam);
+  }
+  dirty = false; fading = drawLabels(moving, t);
 }
 // ---------- pointer
 function pick(x, y) { let b = -1, s = 1e9; for (let i = 0; i < N; i++) { const p = scr[i]; if (!p || p.z < 5 || p.v < .3 || (focus && path && !focus.has(i)) || (selC >= 0 && nodes[i].c !== selC)) continue; const d = Math.hypot(p.x - x, p.y - y); if (d < Math.max(p.r, 5) + 5 && d + p.z * .01 < s) { s = d + p.z * .01; b = i; } } return b; }
@@ -255,5 +291,5 @@ $('bBridges').onclick = () => { showBridges = !showBridges; $('bBridges').setAtt
 const fromHash = () => { const i = byId.get(decodeURIComponent(location.hash.slice(1))); if (i !== undefined && i !== sel) select(i); }; addEventListener('hashchange', fromHash);
 
 resize(); { const d = fitDist(R * .92); cam.position.copy(new THREE.Vector3(.25, .3, 1).normalize().multiplyScalar(d)); }
-restyle(); fromHash(); document.fonts.ready.then(() => { dirty = true; }); document.fonts.load(`600 16px ${F}`).then(() => { dirty = true; }); requestAnimationFrame(frame);
+restyle(); fromHash(); document.fonts.ready.then(() => { widths.clear(); sprites.clear(); dirty = relayout = true; }); document.fonts.load(`600 16px ${F}`).then(() => { widths.clear(); sprites.clear(); dirty = relayout = true; }); requestAnimationFrame(frame);
 window.mathmap = { select: id => select(byId.get(id)), path: (a, b) => { openPath(true); $('pA').value = nodes[byId.get(a)].name; $('pB').value = nodes[byId.get(b)].name; runPath(); return path && path.nodes.map(n => nodes[n].id); }, home, cluster: goCluster };
