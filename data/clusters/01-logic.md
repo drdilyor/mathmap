@@ -79,7 +79,7 @@ thm: Friedman–Simpson equivalences; Seetapun's theorem
 Determines which set existence axioms are necessary to prove theorems of ordinary mathematics, by proving equivalences over the weak base theory $\mathsf{RCA}_0$ of second-order arithmetic. Many theorems turn out to be equivalent to one of four stronger systems. For example, Heine–Borel for $[0,1]$ is equivalent to $\mathsf{WKL}_0$, and Bolzano–Weierstrass to $\mathsf{ACA}_0$. Ramsey's theorem for pairs lies outside this classification: it does not imply $\mathsf{ACA}_0$ (Seetapun) and does not imply $\mathsf{WKL}_0$ (Liu).
 
 ## ordinal-analysis | Ordinal analysis | 1 | 03F15
-near: proof-theory
+near: proof-theory set-theory
 pre: proof-theory
 thm: Gentzen's consistency proof; Goodstein's theorem & Kirby–Paris
 Assigns to a theory $T$ its proof-theoretic ordinal, the supremum of the order types of computable well-orders that $T$ proves to be well-founded. Gentzen showed that Peano arithmetic has ordinal $\varepsilon_0=\sup\{\omega,\omega^\omega,\omega^{\omega^\omega},\dots\}$. Consequently statements that encode induction up to $\varepsilon_0$, such as the termination of Goodstein sequences, are true but unprovable in PA. Predicative analysis has ordinal $\Gamma_0$ (Feferman–Schütte). Stronger systems require ordinal notations that collapse large cardinals.

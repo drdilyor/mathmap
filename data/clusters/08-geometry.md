@@ -7,13 +7,13 @@ thm: Fundamental theorem of projective geometry; Desargues's and Pappus's theore
 Studies incidence geometry axiomatically and through coordinates. Projective space $\mathbb P(V)$ is the set of lines in a vector space $V$; its collineations for $\dim V\ge3$ are induced by semilinear maps. A projective plane is coordinatised by a division ring iff Desargues's theorem holds, and by a field iff Pappus's does. In Klein's Erlangen programme a geometry is a homogeneous space $G/H$: Euclidean, affine and hyperbolic geometry arise from subgroups of projective groups.
 
 ## smooth-manifolds | Smooth manifolds | 3 | 58A, 57R
-near: riemannian-geometry differential-topology lie-groups curves-surfaces
+near: riemannian-geometry differential-topology lie-groups curves-surfaces sub-riemannian-geometry
 pre: real-analysis general-topology linear-algebra
 thm: Stokes's theorem; De Rham's theorem; Frobenius theorem; Whitney embedding theorem
 Spaces locally modelled on $\mathbb R^n$ with smooth transition maps, on which calculus is defined without coordinates. The basic objects are the tangent bundle, vector fields, differential forms and the exterior derivative, with $\int_Md\omega=\int_{\partial M}\omega$. The cohomology of the complex $(\Omega^*(M),d)$ is isomorphic to singular cohomology with real coefficients. A distribution is tangent to a foliation iff it is closed under Lie brackets.
 
 ## curves-surfaces | Curves & surfaces | 2 | 53A
-near: riemannian-geometry smooth-manifolds minimal-surfaces
+near: riemannian-geometry smooth-manifolds minimal-surfaces ricci-flow
 pre: real-analysis linear-algebra
 thm: Gauss's Theorema Egregium; Gauss–Bonnet theorem; Bonnet's fundamental theorem; Four-vertex theorem
 Differential geometry in $\mathbb R^3$. A surface is described by its first and second fundamental forms, subject to the Gauss–Codazzi equations, and is determined by them up to rigid motion. The Gauss curvature $K=\kappa_1\kappa_2$ depends only on the first fundamental form, so it is invariant under isometric bending. For a closed oriented surface $\int_SK\,dA=2\pi\chi(S)$. By Hilbert's theorem no complete regular surface of constant negative curvature is isometrically immersed in $\mathbb R^3$.
@@ -61,7 +61,7 @@ thm: Darboux's theorem; Gromov's non-squeezing theorem; Marsden–Weinstein redu
 Studies manifolds with a closed nondegenerate 2-form $\omega$, such as cotangent bundles with $\sum dp_i\wedge dq_i$. There are no local invariants. Global rigidity was discovered by Gromov using pseudoholomorphic curves: a ball $B^{2n}(r)$ embeds symplectically in $B^2(R)\times\mathbb R^{2n-2}$ only if $r\le R$. The moment map image of a Hamiltonian torus action on a compact connected manifold is a convex polytope. Lagrangian submanifolds and their intersections are organised by the Fukaya category.
 
 ## contact-geometry | Contact geometry | 1 | 53D10
-near: symplectic-geometry low-dimensional-topology sub-riemannian-geometry
+near: symplectic-geometry low-dimensional-topology sub-riemannian-geometry smooth-manifolds
 pre: symplectic-geometry
 thm: Gray's stability theorem; Giroux correspondence; Eliashberg's classification of overtwisted structures; Weinstein conjecture in dimension 3 (Taubes)
 Odd-dimensional counterpart of symplectic geometry: a contact structure on $M^{2n+1}$ is a hyperplane field $\xi=\ker\alpha$ with $\alpha\wedge(d\alpha)^n\ne0$, i.e. maximally non-integrable. Every closed oriented 3-manifold admits one (Martinet). Overtwisted structures are classified by homotopy data, tight ones are rigid. On closed 3-manifolds contact structures up to isotopy correspond to open book decompositions up to positive stabilisation. Taubes proved that each Reeb vector field on a closed 3-manifold has a closed orbit.
@@ -97,13 +97,13 @@ thm: Berger's classification; Joyce's compact $G_2$ and Spin(7) manifolds; Beauv
 The holonomy group of a Riemannian manifold consists of parallel transports around loops. For simply connected, irreducible, non-symmetric manifolds it is one of $SO(n)$, $U(m)$, $SU(m)$, $Sp(m)$, $Sp(m)Sp(1)$, $G_2$, $\mathrm{Spin}(7)$. Those with holonomy in $SU(m),Sp(m),G_2,\mathrm{Spin}(7)$ are Ricci-flat and carry parallel spinors. Compact examples with holonomy $G_2$ were first constructed by Joyce. Calibrated submanifolds, such as special Lagrangians, minimise volume in their homology class.
 
 ## geometric-analysis | Geometric analysis | 3 | 58J, 53C21
-near: riemannian-geometry elliptic-pde ricci-flow minimal-surfaces
+near: riemannian-geometry elliptic-pde ricci-flow minimal-surfaces spectral-geometry
 pre: riemannian-geometry elliptic-pde
 thm: Solution of the Yamabe problem; Positive mass theorem (Schoen–Yau); Eells–Sampson theorem; Li–Yau estimates
 Uses partial differential equations to study geometric structures, and conversely. The Yamabe problem, whether each conformal class on a closed manifold contains a metric of constant scalar curvature, was solved by Trudinger, Aubin and Schoen, the last step using the positive mass theorem. A map from a closed manifold to one of nonpositive curvature is homotopic to a harmonic map. Bubbling, monotonicity formulas and compactness modulo singularities are recurring themes.
 
 ## ricci-flow | Ricci flow & geometric flows | 2 | 53E
-near: geometric-analysis low-dimensional-topology parabolic-pde
+near: geometric-analysis low-dimensional-topology parabolic-pde riemannian-geometry
 pre: geometric-analysis parabolic-pde
 thm: Perelman's no local collapsing and canonical neighbourhoods; Hamilton's theorem for positive Ricci curvature; Huisken's theorem; Grayson's theorem
 Deforms a metric by $\partial_tg=-2\,\mathrm{Ric}(g)$, a weakly parabolic system that behaves like a nonlinear heat equation. A closed 3-manifold with positive Ricci curvature flows, after rescaling, to constant curvature. Perelman introduced monotone entropy functionals, classified singularity models and continued the flow through surgery, proving geometrisation. Mean curvature flow evolves hypersurfaces with normal velocity equal to mean curvature; closed convex ones shrink to round points, and in the plane all embedded closed curves do.
@@ -145,7 +145,7 @@ thm: Crofton's formula; Hadwiger's theorem; Radon inversion formula; Chern–Fed
 Studies measures on spaces of geometric objects such as lines, and transforms defined by integration over them. The length of a plane curve is half the measure of the lines meeting it, counted with multiplicity. Continuous rigid-motion invariant valuations on convex bodies in $\mathbb R^n$ are spanned by the $n+1$ intrinsic volumes (Hadwiger). The Radon transform $Rf(\xi)=\int_\xi f$ over hyperplanes is injective on Schwartz functions with an explicit inverse, the mathematical basis of tomography.
 
 ## lorentzian-geometry | Lorentzian geometry | 1 | 53C50
-near: riemannian-geometry general-relativity hyperbolic-pde
+near: riemannian-geometry general-relativity hyperbolic-pde twistor-theory
 pre: riemannian-geometry
 thm: Penrose and Hawking singularity theorems; Geroch's splitting theorem; Bernal–Sánchez theorem
 Geometry of metrics of signature $(n,1)$, in which tangent vectors are timelike, null or spacelike. Unlike in the Riemannian case, compact Lorentzian manifolds may be geodesically incomplete, and there is no Hopf–Rinow theorem. The causal structure replaces distance: a globally hyperbolic spacetime is diffeomorphic to $\mathbb R\times S$ with $S$ a Cauchy hypersurface. Energy conditions together with trapped surfaces imply incomplete causal geodesics.

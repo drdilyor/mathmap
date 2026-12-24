@@ -13,7 +13,7 @@ thm: Doob's martingale convergence theorem; Optional stopping theorem; Kolmogoro
 Studies families $(X_t)_{t\in T}$ of random variables. A martingale with respect to a filtration satisfies $E[X_t\mid\mathcal F_s]=X_s$ for $s\le t$. A martingale bounded in $L^1$ converges almost surely, and in $L^1$ iff it is uniformly integrable. Under suitable integrability no stopping rule changes the expected value. If $E|X_t-X_s|^\alpha\le C|t-s|^{1+\beta}$ on an interval, $X$ has a modification with Hölder continuous paths of every exponent $<\beta/\alpha$. Stationary, Gaussian and point processes are other main classes.
 
 ## brownian-motion | Brownian motion | 2 | 60J65
-near: stochastic-processes stochastic-calculus potential-theory sle levy-processes
+near: stochastic-processes stochastic-calculus potential-theory sle levy-processes probability-theory
 pre: stochastic-processes
 thm: Wiener's existence theorem; Donsker's invariance principle; Lévy's characterisation; Law of the iterated logarithm
 The Gaussian process with $B_0=0$, independent increments $B_t-B_s\sim N(0,t-s)$ and continuous paths. It is the scaling limit of every random walk with centred steps of finite variance. Paths are almost surely nowhere differentiable, Hölder continuous of each exponent below $1/2$, and have quadratic variation $t$. It is recurrent in dimension 1, neighbourhood recurrent in dimension 2, and transient from dimension 3 on. The solution of the Dirichlet problem is $u(x)=E_x[f(B_\tau)]$, with $\tau$ the exit time.
@@ -37,7 +37,7 @@ thm: Malliavin's proof of Hörmander's theorem; Clark–Ocone formula; Nualart�
 Differential calculus on Wiener space. The derivative $D$ in directions of the Cameron–Martin space is a closed operator on $L^2$; its adjoint $\delta$ extends the Itô integral. If the Malliavin matrix of a smooth functional $F$ is invertible with inverse in all $L^p$, then $F$ has a smooth density; this gives a probabilistic proof of hypoellipticity. $L^2$ of Wiener space is the orthogonal sum of chaoses, and in a fixed chaos of order $\geq 2$, normalised convergence in law to $N(0,1)$ is equivalent to $E[F_n^4]\to3$.
 
 ## levy-processes | Lévy & branching processes | 1 | 60G51, 60J80
-near: stochastic-processes brownian-motion analytic-combinatorics
+near: stochastic-processes brownian-motion analytic-combinatorics probability-theory
 pre: stochastic-processes
 thm: Lévy–Khinchin formula; Lévy–Itô decomposition; Kesten–Stigum theorem; Aldous's continuum random tree
 A Lévy process has stationary independent increments and right-continuous paths with left limits. Its law is determined by $E[e^{i\theta X_1}]=\exp\big(ib\theta-\frac{\sigma^2\theta^2}2+\int(e^{i\theta x}-1-i\theta x1_{|x|<1})\nu(dx)\big)$, and it is a sum of drift, Brownian motion and jumps. Stable processes are the self-similar ones. A Galton–Watson process, excluding the case of exactly one child, dies out almost surely iff the mean offspring number is at most 1. Rescaled critical trees of finite variance converge to the continuum random tree.
@@ -85,7 +85,7 @@ thm: Kahane's theory of multiplicative chaos; KPZ formula (Duplantier–Sheffiel
 The Gaussian random distribution $h$ on a domain $D$ with covariance the Green function of the Laplacian; in one dimension it is the Brownian bridge. In the plane it is conformally invariant and is not a function but a distribution of every negative regularity. Measures $e^{\gamma h}dz$, $0<\gamma<2$, are defined by renormalisation and are random area measures of Liouville quantum gravity. Characteristic polynomials of random matrices and the zeta function on the critical line show the same logarithmically correlated behaviour.
 
 ## interacting-particles | Interacting particle systems | 1 | 60K35, 82C22
-near: percolation markov-chains kpz-universality statistical-mechanics
+near: percolation markov-chains kpz-universality statistical-mechanics stochastic-processes
 pre: markov-chains
 thm: Liggett's theorem; Hydrodynamic limits (Kipnis–Landim, Varadhan); Harris's contact process theorem
 Studies Markov processes with infinitely many locally interacting components, such as the voter model, the contact process and exclusion processes. In the simple exclusion process particles on $\mathbb Z^d$ perform random walks and jumps to occupied sites are suppressed; the extremal translation-invariant stationary laws are product Bernoulli measures. Under rescaling the empirical density converges to a deterministic solution of a PDE: the heat equation in the symmetric case and Burgers's equation in the asymmetric one.
@@ -139,7 +139,7 @@ thm: Glivenko–Cantelli theorem; Vapnik–Chervonenkis theorem; Dudley's entrop
 Studies the deviations $\sup_{f\in\mathcal F}\left|\frac1n\sum f(X_i)-Ef(X)\right|$ uniformly over a class of functions. For a class of sets uniform convergence over all distributions holds, under measurability conditions, iff the Vapnik–Chervonenkis dimension is finite. Equivalently, a binary class is PAC learnable iff its VC dimension $d$ is finite, with sample size of order $(d+\log\frac1\delta)/\varepsilon^2$ in the agnostic case. Rademacher complexity and chaining give sharper bounds. Donsker classes satisfy a uniform central limit theorem.
 
 ## causal-inference | Causal inference & graphical models | 1 | 62D20, 62H22
-near: mathematical-statistics graph-theory
+near: mathematical-statistics graph-theory probability-theory
 pre: mathematical-statistics
 thm: Hammersley–Clifford theorem; Completeness of the do-calculus; Rosenbaum–Rubin propensity score theorem; Verma–Pearl Markov equivalence
 Graphical models express conditional independence by separation in a graph: a positive density is Markov with respect to an undirected graph iff it factors over cliques. In a structural causal model on a directed acyclic graph, an intervention $do(X=x)$ replaces the equation of $X$, and in general $P(y\mid do(x))\ne P(y\mid x)$. Pearl's rules decide whether interventional laws can be computed from observational ones; they are complete (Huang–Valtorta, Shpitser–Pearl). Two such graphs imply the same independences iff they share skeleton and v-structures.

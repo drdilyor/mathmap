@@ -49,7 +49,7 @@ thm: Nevanlinna's main theorems; Hadamard factorisation theorem; Ahlfors's theor
 Studies the growth and value distribution of entire and meromorphic functions. An entire function of finite order is determined up to $e^{P(z)}$, $P$ a polynomial, by its zeros. The second main theorem bounds, for a nonconstant meromorphic $f$ and distinct $a_j$, $\sum_j m(r,a_j)\le2T(r,f)+S(r,f)$ outside an exceptional set, so the sum of defects is at most 2, which refines Picard's theorem. Vojta's dictionary compares this with Roth's theorem and conjectures on rational points.
 
 ## functional-analysis | Functional analysis | 3 | 46
-near: operator-theory banach-space-geometry measure-theory distribution-theory
+near: operator-theory banach-space-geometry measure-theory distribution-theory noncommutative-geometry
 pre: real-analysis linear-algebra measure-theory
 thm: Hahn–Banach theorem; Open mapping theorem; Banach–Steinhaus theorem; Banach–Alaoglu theorem; Krein–Milman theorem
 Studies infinite-dimensional topological vector spaces, in particular Banach and Hilbert spaces, and continuous linear maps between them. Bounded functionals on a subspace extend with the same norm. A bijective bounded operator between Banach spaces has bounded inverse. The closed unit ball of a dual space is weak-* compact, although the norm-closed ball is compact only in finite dimension. A Hilbert space is isometric to its dual, conjugate-linearly, and is determined by the cardinality of an orthonormal basis.
@@ -61,7 +61,7 @@ thm: Dvoretzky's theorem; Enflo's counterexample to approximation; Gowers's dich
 Studies the isomorphic and isometric structure of Banach spaces and their finite-dimensional subspaces. For each $k$ and $\varepsilon$, normed spaces of sufficiently large dimension contain a $k$-dimensional subspace $(1+\varepsilon)$-isomorphic to Euclidean space. Not every separable Banach space has a Schauder basis. Gowers and Maurey constructed a space without unconditional basic sequence, and Gowers solved Banach's hyperplane problem. A space isomorphic to all its infinite-dimensional closed subspaces is a Hilbert space.
 
 ## function-spaces | Sobolev & function spaces | 2 | 46E
-near: functional-analysis elliptic-pde harmonic-analysis distribution-theory
+near: functional-analysis elliptic-pde harmonic-analysis distribution-theory pde
 pre: functional-analysis measure-theory
 thm: Sobolev embedding theorem; Rellich–Kondrachov theorem; Trace theorem; Meyers–Serre theorem
 The Sobolev space $W^{k,p}(\Omega)$ consists of functions whose weak derivatives up to order $k$ lie in $L^p$. For $kp<n$ it embeds in $L^q(\mathbb R^n)$ with $\frac1q=\frac1p-\frac kn$, and for $kp>n$ in Hölder continuous functions, $k - n/p$ being the effective smoothness. On bounded Lipschitz domains subcritical embeddings are compact, which gives existence of solutions of variational problems. Besov and Triebel–Lizorkin spaces refine the scale through Littlewood–Paley decomposition.
@@ -73,13 +73,13 @@ thm: Schwartz kernel theorem; Malgrange–Ehrenpreis theorem; Paley–Wiener–S
 A distribution on $\Omega\subset\mathbb R^n$ is a continuous linear functional on test functions $C_c^\infty(\Omega)$. Each locally integrable function defines one, and each has derivatives of all orders by $\langle\partial u,\varphi\rangle=-\langle u,\partial\varphi\rangle$. Every nonzero linear differential operator with constant coefficients has a fundamental solution $P(D)E=\delta$. The Fourier transform extends to tempered distributions. Products of distributions are not defined in general, as Schwartz showed.
 
 ## fourier-analysis | Fourier analysis | 3 | 42A
-near: harmonic-analysis real-analysis abstract-harmonic-analysis distribution-theory
+near: harmonic-analysis real-analysis abstract-harmonic-analysis distribution-theory functional-analysis
 pre: measure-theory
 thm: Plancherel theorem; Carleson's theorem; Fejér's theorem; Poisson summation formula; Fefferman's ball multiplier theorem
 Decomposes functions into frequencies through $\hat f(\xi)=\int f(x)e^{-2\pi ix\cdot\xi}dx$. The transform is unitary on $L^2(\mathbb R^n)$, exchanges differentiation with multiplication, and convolution with product. Fourier series of $L^2$ functions converge almost everywhere (Carleson), extended to $L^p$, $p>1$, by Hunt; there are $L^1$ functions whose series diverge everywhere (Kolmogorov). In dimension $n\ge2$ the ball is not an $L^p$ multiplier for $p\ne2$. Poisson summation, $\sum_nf(n)=\sum_n\hat f(n)$, links analysis and arithmetic.
 
 ## harmonic-analysis | Harmonic analysis | 3 | 42B
-near: fourier-analysis function-spaces dispersive-pde wavelets
+near: fourier-analysis function-spaces dispersive-pde wavelets measure-theory
 pre: fourier-analysis functional-analysis
 thm: Calderón–Zygmund theorem; Hardy–Littlewood maximal theorem; $T(1)$ theorem; Bourgain–Demeter decoupling; Stein–Tomas restriction theorem
 Studies quantitative bounds for operators such as maximal functions, singular integrals and oscillatory integrals. A Calderón–Zygmund operator bounded on $L^2$ is bounded on $L^p$ for $1<p<\infty$. The restriction conjecture asks for which exponents the Fourier transform of an $L^p$ function restricts to a curved hypersurface; it implies the Kakeya conjecture. Decoupling inequalities compare a function with its frequency-localised pieces and imply the main conjecture in Vinogradov's mean value theorem.
@@ -163,7 +163,7 @@ thm: Favard's theorem; Szegő's theorem; Askey scheme classification; Riemann–
 For a positive measure $\mu$ on $\mathbb R$ with finite moments, Gram–Schmidt applied to $1,x,x^2,\dots$ gives polynomials with a three-term recurrence $xp_n=a_{n+1}p_{n+1}+b_np_n+a_np_{n-1}$; conversely such recurrences come from measures. Thus they are the spectral theory of Jacobi matrices. Zeros are real, simple and interlace. The polynomials of the Askey scheme, which includes those of Hermite, Laguerre and Jacobi, are eigenfunctions of second-order operators. Asymptotics yield universality in random matrix theory.
 
 ## approximation-theory | Approximation theory | 1 | 41
-near: numerical-analysis orthogonal-polynomials wavelets function-spaces
+near: numerical-analysis orthogonal-polynomials wavelets function-spaces functional-analysis
 pre: real-analysis
 thm: Stone–Weierstrass theorem; Chebyshev's alternation theorem; Jackson and Bernstein theorems; Mergelyan's theorem; Kolmogorov superposition theorem
 Studies how well functions can be approximated by simpler ones. A subalgebra of $C(X,\mathbb R)$, $X$ compact, that separates points and contains constants is dense. The best uniform approximation of $f\in C[a,b]$ by polynomials of degree $\le n$ is unique, characterised by an error that attains its maximum with alternating sign at $n+2$ points. The rate of approximation is equivalent to smoothness: for periodic $f$ and $0<\alpha<1$ the error is $O(n^{-\alpha})$ iff $f$ is $\alpha$-Hölder. Widths and entropy numbers measure optimal rates.

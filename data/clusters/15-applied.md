@@ -13,7 +13,7 @@ thm: Backward stability of Householder QR (Wilkinson); Eckart–Young theorem; C
 Studies algorithms for linear systems, least squares, eigenvalues and singular values in finite precision. The relative error in $Ax=b$ is controlled by the condition number $\kappa(A)=\|A\|\|A^{-1}\|$. For symmetric positive definite $A$ the error of conjugate gradients decreases at least like $2\left(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\right)^k$ in the energy norm. The best rank $k$ approximation is obtained by truncating the singular value decomposition; randomised projections compute it nearly optimally. For nonnormal matrices pseudospectra are more informative than eigenvalues.
 
 ## numerical-pde | Numerical PDE & finite elements | 2 | 65M, 65N
-near: numerical-analysis elliptic-pde conservation-laws function-spaces
+near: numerical-analysis elliptic-pde conservation-laws function-spaces pde
 pre: numerical-analysis elliptic-pde
 thm: Céa's lemma; Bramble–Hilbert lemma; Babuška–Brezzi condition; Courant–Friedrichs–Lewy condition; Godunov's theorem; Finite element exterior calculus
 Approximates solutions of partial differential equations by finite-dimensional problems. The finite element method solves the weak formulation in a space $V_h$ of piecewise polynomials; for coercive problems the error is at most a constant times the best approximation error in $V_h$. Saddle point problems need an inf–sup condition, for which discretisations of the de Rham complex (Arnold–Falk–Winther) give a systematic explanation. Linear monotone schemes for conservation laws are at most first order accurate. Multigrid solves elliptic systems in linear time.

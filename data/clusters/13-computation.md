@@ -19,7 +19,7 @@ thm: Håstad's switching lemma; Razborov's monotone lower bound; Valiant's VP vs
 Studies the size of circuits computing Boolean functions or polynomials. Most functions on $n$ bits need circuits of size about $2^n/n$ (Shannon), but for explicit functions in NP only linear lower bounds are known. Parity requires exponential size at constant depth. In Valiant's algebraic model the permanent is complete for VNP and the determinant captures nearly VP; geometric complexity theory attacks the separation through orbit closures and representation theory, and proofs of $\mathrm{VP}\ne\mathrm{VNP}$ by other methods were announced in November 2026 (Anthropic; OpenAI), both with Lean formalisations. The exponent of matrix multiplication satisfies $2\le\omega<2.372$ by the laser method; $\omega\le\frac94$ was announced in 2026 (OpenAI, with a Lean formalisation and independent expositions), and later also equality.
 
 ## algorithms | Algorithms | 3 | 68W
-near: complexity-theory linear-integer-programming graph-theory approximation-hardness
+near: complexity-theory linear-integer-programming approximation-hardness
 pre:
 thm: Max-flow min-cut theorem; Fast Fourier transform (Cooley–Tukey); Edmonds's blossom algorithm; Babai's quasipolynomial graph isomorphism; Almost-linear-time max flow
 Designs procedures with provable correctness and resource bounds. The maximal flow in a network equals the minimal capacity of a cut, and Chen, Kyng, Liu, Peng, Probst Gutenberg and Sachdeva compute it in almost linear time. Multiplication of $n$-bit integers takes $O(n\log n)$ operations (Harvey–van der Hoeven); faster algorithms were announced in 2026 (OpenAI, with a Lean formalisation). Graph isomorphism is decidable in quasipolynomial time. Randomisation, amortisation, dynamic programming and convex relaxation are among the general techniques. Fine-grained complexity shows conditional optimality of known exponents.
@@ -109,7 +109,7 @@ thm: Cook–Reckhow theorem; Haken's resolution lower bound; Ajtai's theorem; Fe
 Studies the lengths of proofs of propositional tautologies. There is a proof system in which all tautologies have polynomial-size proofs iff $\mathrm{NP}=\mathrm{coNP}$. Resolution proofs of the pigeonhole principle need exponential size (Haken), as do bounded-depth Frege proofs (Krajíček–Pudlák–Woods and Pitassi–Beame–Impagliazzo, improving Ajtai's superpolynomial bound); for full Frege systems no superpolynomial lower bounds are known. Algebraic systems such as Nullstellensatz, polynomial calculus and sum-of-squares relate to optimisation hierarchies. Bounded arithmetic theories are the uniform counterparts.
 
 ## formal-verification | Formalised mathematics | 1 | 68V
-near: type-theory proof-theory
+near: type-theory
 pre: type-theory
 thm: Gonthier's Four colour and Feit–Thompson proofs; Flyspeck (Kepler conjecture); Liquid tensor experiment
 Expresses definitions and proofs in a formal language so that a small trusted kernel can check them. Systems include Lean, Rocq, Agda (dependent types), Isabelle and HOL Light (simple type theory) and Mizar (set theory). By the De Bruijn criterion only the kernel must be trusted. Verified results include the four colour theorem, the odd order theorem, the Kepler conjecture and a main theorem on liquid vector spaces. Automated methods combine satisfiability solvers, decision procedures, rewriting and learned search.

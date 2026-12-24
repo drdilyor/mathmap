@@ -1,7 +1,7 @@
 # cat | Categories & Homological Algebra | #dd7dff
 
 ## category-theory | Category theory | 3 | 18A
-near: monoidal-categories abelian-categories monads
+near: monoidal-categories abelian-categories monads enriched-categories sheaf-theory derived-categories
 pre:
 thm: Yoneda lemma; Adjoint functor theorem; Right adjoints preserve limits
 Studies objects through the morphisms between them. The Yoneda lemma, $\mathrm{Nat}(\mathrm{Hom}(-,X),F)\cong F(X)$, implies that an object is determined up to unique isomorphism by its functor of points. Limits, colimits and free constructions are all instances of adjunctions $\mathrm{Hom}(LX,Y)\cong\mathrm{Hom}(X,RY)$. Eilenberg and Mac Lane introduced the language in 1945 to make precise the naturality of constructions in algebraic topology.
@@ -13,7 +13,7 @@ thm: Snake lemma; Long exact sequence; Hilbert's syzygy theorem; Grothendieck sp
 Studies chain complexes, sequences of maps with $d^2=0$, and their homology $\ker d/\operatorname{im}d$. Functors that fail to be exact have derived functors, computed by projective or injective resolutions: $\mathrm{Tor}$ from the tensor product and $\mathrm{Ext}$ from $\mathrm{Hom}$. The group $\mathrm{Ext}^1(A,B)$ classifies extensions $0\to B\to E\to A\to0$. Hilbert's syzygy theorem states that finitely generated modules over $k[x_1,\dots,x_n]$ have free resolutions of length at most $n$.
 
 ## abelian-categories | Abelian categories | 2 | 18E10
-near: homological-algebra category-theory sheaf-theory
+near: homological-algebra category-theory sheaf-theory categorification condensed-mathematics tensor-categories category-o
 pre: category-theory ring-theory
 thm: Freyd–Mitchell embedding theorem; Grothendieck's existence of enough injectives; Gabriel–Popescu theorem
 Additive categories in which every morphism has a kernel and cokernel, and each monomorphism is a kernel and each epimorphism a cokernel. They are the setting for exact sequences: modules, sheaves of abelian groups and finite-dimensional representations are examples. A small abelian category has a full exact embedding into modules over some ring, so diagram lemmas can be proved with elements. Grothendieck categories, with exact filtered colimits and a generator, have enough injectives.
@@ -25,7 +25,7 @@ thm: Beilinson's theorem on $D^b(\mathbb P^n)$; Bondal–Orlov reconstruction; B
 The derived category $D(\mathcal A)$ is obtained from complexes in an abelian category by inverting quasi-isomorphisms. Exact sequences are replaced by distinguished triangles $X\to Y\to Z\to X[1]$, axiomatised by Verdier. Total derived functors compose without spectral sequences. A smooth projective variety with ample or anti-ample canonical bundle is determined by $D^b(\mathrm{Coh}\,X)$ (Bondal–Orlov), while distinct Calabi–Yau varieties may share theirs. Bridgeland stability conditions form a complex manifold attached to a triangulated category.
 
 ## dg-categories | DG and A∞-categories | 1 | 18G70, 18G35
-near: derived-categories operads symplectic-geometry noncommutative-algebraic-geometry
+near: derived-categories operads symplectic-geometry noncommutative-algebraic-geometry homological-algebra
 pre: derived-categories
 thm: Kadeishvili's theorem; Keller's derived Morita theory; Toën's internal Hom
 Enhancements of triangulated categories in which morphisms form chain complexes. In an $A_\infty$-category composition is associative up to a coherent system of higher operations $m_n$, starting with $m_1$ a differential and $m_2$ the product. The homology of an $A_\infty$-algebra over a field carries a minimal $A_\infty$-structure quasi-isomorphic to the original. The Fukaya category of a symplectic manifold is the main geometric example. The enhancement repairs the non-functoriality of cones.
@@ -115,7 +115,7 @@ thm: Clausen–Scholze liquid vector spaces theorem; Six functors for solid modu
 Replaces topological spaces by condensed sets: sheaves on the site of profinite sets with finite jointly surjective families as covers (up to set-theoretic care). Unlike topological abelian groups, condensed abelian groups form an abelian category with good exactness properties. Completeness is encoded by analytic ring structures, with solid modules in the nonarchimedean case and liquid modules over $\mathbb R$. The main theorem on liquid vector spaces was formally verified in Lean in 2022. The equivalent approach of pyknotic sets is due to Barwick and Haine.
 
 ## applied-category-theory | Applied category theory | 1 | 18M35
-near: monoidal-categories quantum-information
+near: monoidal-categories quantum-information category-theory
 pre: monoidal-categories
 thm: Completeness of the ZX-calculus; Fong's decorated cospans; Markov categories (Fritz)
 Uses categorical composition to describe open systems, where the parts are morphisms and wiring is tensor product and composition. Categorical quantum mechanics (Abramsky–Coecke) formulates protocols in dagger compact categories; the ZX-calculus is a complete graphical language for linear maps between qubits. Markov categories axiomatise probabilistic maps and give abstract versions of results on sufficient statistics and de Finetti's theorem. Decorated and structured cospans model circuits, Petri nets and Markov processes.

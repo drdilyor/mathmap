@@ -109,7 +109,7 @@ thm: Selberg trace formula; Arthur's trace formula; Langlands's theory of Eisens
 Functions on $G(\mathbb Q)\backslash G(\mathbb A)$ for a reductive group $G$, with conditions of finiteness and moderate growth; modular forms and Maass forms are the case $G=GL_2$. Automorphic representations are irreducible constituents of the space of automorphic forms and factor as restricted tensor products over places. The spectral decomposition of $L^2$ consists of cusp forms, residual spectrum and Eisenstein series. The trace formula equates spectral with geometric data given by conjugacy classes.
 
 ## langlands-program | Langlands program | 3 | 11R39, 22E57
-near: automorphic-forms galois-representations class-field-theory geometric-representation-theory shimura-varieties
+near: automorphic-forms galois-representations class-field-theory geometric-representation-theory shimura-varieties local-fields
 pre: automorphic-forms class-field-theory galois-representations
 thm: Lafforgue's theorem for $GL_n$ over function fields; Ngô's fundamental lemma; Arthur's endoscopic classification; Geometric Langlands (Gaitsgory–Raskin et al.)
 A system of conjectures relating automorphic representations of a reductive group $G$ to homomorphisms from Galois-type groups to the $L$-group of $G$. For $GL_1$ it is class field theory; for $GL_2$ over $\mathbb Q$ it contains the modularity of elliptic curves. Functoriality predicts that a homomorphism of $L$-groups induces a transfer of automorphic representations. The geometric version replaces functions by sheaves on the stack of $G$-bundles on a curve. Fargues and Scholze gave a geometric form of the local correspondence.

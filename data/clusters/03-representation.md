@@ -25,7 +25,7 @@ thm: Cartan–Killing classification; Poincaré–Birkhoff–Witt theorem; Ado's
 Vector spaces with an alternating bracket satisfying the Jacobi identity $[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0$. Finite-dimensional simple Lie algebras over $\mathbb C$ are classified by connected Dynkin diagrams: $A_n,B_n,C_n,D_n$ and $E_6,E_7,E_8,F_4,G_2$. In characteristic 0 a Lie algebra is the semidirect product of its solvable radical and a semisimple subalgebra. The enveloping algebra $U(\mathfrak g)$ has as basis the ordered monomials in a basis of $\mathfrak g$, so $\mathfrak g$ embeds in it.
 
 ## highest-weight-theory | Highest weight theory | 2 | 17B10, 22E46
-near: lie-algebras category-o symmetric-functions algebraic-groups
+near: lie-algebras category-o symmetric-functions algebraic-groups lie-superalgebras
 pre: lie-algebras
 thm: Theorem of the highest weight; Weyl character formula; Borel–Weil–Bott theorem; Littlewood–Richardson rule
 Finite-dimensional irreducible representations of a complex semisimple Lie algebra $\mathfrak g$ correspond bijectively to dominant integral weights $\lambda$. Weyl's formula gives the character $\operatorname{ch}V(\lambda)=\sum_{w}\varepsilon(w)e^{w(\lambda+\rho)}\big/\sum_w\varepsilon(w)e^{w\rho}$. Borel–Weil realises $V(\lambda)$, up to duality conventions, as the sections of a line bundle on the flag variety $G/B$. Tensor product multiplicities are computed by Littlewood–Richardson coefficients, crystals or Littelmann paths.

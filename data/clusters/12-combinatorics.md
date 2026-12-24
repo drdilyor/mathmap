@@ -67,7 +67,7 @@ thm: Erdős–Rényi phase transition; Threshold for connectivity; Friedgut's sh
 In $G(n,p)$ each of the $\binom n2$ edges is present independently with probability $p$. For $p=c/n$ the largest component has size $O(\log n)$ if $c<1$, order $n^{2/3}$ at $c=1$, and linear size if $c>1$. Connectivity appears at $p=\frac{\log n}n$, exactly when isolated vertices disappear. Every nontrivial monotone property has a threshold function. Random regular graphs are almost Ramanujan (Friedman). Random constraint satisfaction problems have satisfiability thresholds, known exactly for large clause size.
 
 ## graph-limits | Graph limits | 1 | 05C60, 05C99
-near: extremal-combinatorics random-graphs ergodic-theory
+near: extremal-combinatorics random-graphs ergodic-theory graph-theory
 pre: extremal-combinatorics measure-theory
 thm: Lovász–Szegedy theorem; Aldous–Hoover theorem; Benjamini–Schramm convergence; Razborov's flag algebras
 Studies sequences of graphs through limit objects. A sequence of dense graphs converges if the density of each fixed subgraph converges, and the limit is a graphon, a symmetric measurable function $W:[0,1]^2\to[0,1]$, unique up to measure-preserving rearrangement. The space of graphons is compact in the cut metric, which contains the regularity lemma. Sparse graphs of bounded degree have unimodular random rooted graphs as limits; whether each of these is a limit of finite graphs, the Aldous–Lyons conjecture, was answered negatively in a 2024 preprint.

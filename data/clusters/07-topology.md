@@ -19,7 +19,7 @@ thm: Brouwer's invariance of domain; Menger–Nöbeling embedding theorem; Lebes
 Defines dimension topologically: a normal space has covering dimension at most $n$ if each finite open cover has a refinement in which no point lies in more than $n+1$ sets. $\mathbb R^n$ has dimension $n$, so $\mathbb R^m\cong\mathbb R^n$ only if $m=n$. An $n$-dimensional separable metric space embeds in $\mathbb R^{2n+1}$. Continua are compact connected metric spaces; those that are locally connected are the continuous images of $[0,1]$. The pseudo-arc is a hereditarily indecomposable, homogeneous continuum.
 
 ## algebraic-topology | Homology & cohomology | 3 | 55N
-near: homotopy-theory homological-algebra sheaf-theory characteristic-classes
+near: homotopy-theory homological-algebra sheaf-theory characteristic-classes model-categories low-dimensional-topology stable-homotopy-theory surgery-theory rational-homotopy
 pre: general-topology group-theory
 thm: Poincaré duality; Lefschetz fixed point theorem; Universal coefficient theorem; Seifert–van Kampen theorem; Eilenberg–Steenrod uniqueness
 Assigns algebraic invariants to spaces so that continuous maps induce homomorphisms, depending only on homotopy class. Homology groups $H_n(X)$ are computed from simplicial, singular or cellular chains, and cohomology carries a graded commutative cup product. For a closed oriented $n$-manifold $H^k(M)\cong H_{n-k}(M)$. The fundamental group $\pi_1$ classifies covering spaces. Homology theories on CW complexes satisfying the Eilenberg–Steenrod axioms are determined by their value at a point.
@@ -61,7 +61,7 @@ thm: Bott periodicity; Atiyah–Hirzebruch spectral sequence; Adams's vector fie
 For compact Hausdorff $X$, $K^0(X)$ is the Grothendieck group of complex vector bundles. Bott periodicity $K^{n+2}(X)\cong K^n(X)$ extends it to a generalised cohomology theory; the real version has period 8. The Chern character gives $K^*(X)\otimes\mathbb Q\cong H^*(X;\mathbb Q)$ for finite complexes. Using Adams operations $\psi^k$, Adams determined the maximal number of linearly independent vector fields on $S^{n-1}$. By Serre–Swan, vector bundles are projective modules over $C(X)$.
 
 ## fiber-bundles | Fibre bundles | 2 | 55R
-near: characteristic-classes homotopy-theory smooth-manifolds gauge-theory
+near: characteristic-classes homotopy-theory smooth-manifolds gauge-theory topological-groups
 pre: general-topology algebraic-topology
 thm: Classification by maps to $BG$; Long exact sequence of a fibration; Leray–Hirsch theorem
 A map $E\to B$ that is locally a projection $U\times F\to U$, glued by transition functions in a structure group $G$. Principal $G$-bundles over a paracompact space $B$ correspond to homotopy classes $[B,BG]$, where $BG$ is the classifying space; for $G=U(n)$ it is the infinite complex Grassmannian. The Hopf fibration $S^1\to S^3\to S^2$ is a nontrivial example. Fibrations abstract the homotopy lifting property and give long exact sequences of homotopy groups.
@@ -109,7 +109,7 @@ thm: Geometrisation theorem (Perelman); Poincaré conjecture; Prime decompositio
 Each closed oriented 3-manifold is a unique connected sum of prime ones, and prime ones are cut along tori into pieces. Thurston conjectured, and Perelman proved, that each piece carries one of eight homogeneous geometries, of which hyperbolic geometry is the generic one. Hence a closed simply connected 3-manifold is $S^3$. By Mostow rigidity, hyperbolic volume is a topological invariant. Agol proved that every closed hyperbolic 3-manifold has a finite cover that fibres over the circle.
 
 ## four-manifolds | 4-manifolds | 2 | 57K40
-near: low-dimensional-topology gauge-theory algebraic-surfaces symplectic-geometry
+near: low-dimensional-topology gauge-theory algebraic-surfaces symplectic-geometry morse-theory
 pre: differential-topology gauge-theory
 thm: Freedman's classification; Donaldson's diagonalisation theorem; Existence of exotic $\mathbb R^4$; Furuta's 10/8 theorem; Rokhlin's theorem
 Dimension 4 is the only one in which topological and smooth classification differ so drastically. Closed simply connected topological 4-manifolds are determined by the intersection form and the Kirby–Siebenmann invariant (Freedman). Donaldson showed by gauge theory that a definite intersection form of a smooth closed 4-manifold is diagonalisable over $\mathbb Z$. $\mathbb R^4$ has uncountably many smooth structures, whereas $\mathbb R^n$ for $n\ne4$ has only one. A disproof of the smooth Poincaré conjecture in dimension 4 was announced in 2026 (OpenAI, with a Lean formalisation) and is not yet refereed.
@@ -151,7 +151,7 @@ thm: Smith theory; Atiyah–Bott–Berline–Vergne localisation; Sullivan conje
 Studies spaces with an action of a group $G$. Borel cohomology is $H^*_G(X)=H^*(EG\times_GX)$, a module over $H^*(BG)$. For a torus acting on a compact manifold, an integral of an equivariant class reduces to the fixed locus: $\int_M\omega=\sum_F\int_F\omega|_F/e(\nu_F)$. For a $p$-group acting on a finite-dimensional mod $p$ acyclic complex, the fixed set is mod $p$ acyclic (Smith). Genuine equivariant spectra are graded by representations.
 
 ## topological-groups | Topological & locally compact groups | 2 | 22A, 22D
-near: lie-groups abstract-harmonic-analysis profinite-groups general-topology
+near: lie-groups abstract-harmonic-analysis profinite-groups general-topology unitary-representations
 pre: general-topology group-theory
 thm: Existence of Haar measure; Gleason–Montgomery–Zippin theorem; Pontryagin duality; Birkhoff–Kakutani theorem
 Groups with a topology for which multiplication and inversion are continuous. A locally compact group has a left Haar measure, unique up to scaling. A locally Euclidean topological group is a Lie group, which solves Hilbert's fifth problem. Every connected locally compact group is an inverse limit of Lie groups. For locally compact abelian groups the double dual is the original group. Totally disconnected locally compact groups have a base of compact open subgroups (van Dantzig).

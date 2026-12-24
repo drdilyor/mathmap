@@ -1,7 +1,7 @@
 # ag | Algebraic Geometry | #ffd84d
 
 ## algebraic-varieties | Algebraic varieties | 3 | 14A
-near: commutative-algebra scheme-theory algebraic-curves projective-geometry
+near: commutative-algebra scheme-theory algebraic-curves projective-geometry birational-geometry coherent-sheaves arithmetic-geometry enumerative-geometry hodge-theory
 pre: commutative-algebra
 thm: Hilbert's Nullstellensatz; Bézout's theorem; Zariski's main theorem; Chow's theorem
 Studies solution sets of polynomial equations. Over an algebraically closed field $k$, affine varieties correspond contravariantly to finitely generated reduced $k$-algebras, so geometric statements translate into commutative algebra. Projective varieties are the closed subvarieties of $\mathbb P^n$, where two plane curves of degrees $d$ and $e$ without common component meet in $de$ points with multiplicity. Every closed analytic subset of $\mathbb P^n(\mathbb C)$ is algebraic (Chow).
@@ -13,13 +13,13 @@ thm: Valuative criteria; Grothendieck's existence theorem; Generic flatness; Rep
 A scheme is a locally ringed space locally isomorphic to $\mathrm{Spec}\,A$ for commutative rings $A$. This extends geometry to arbitrary rings, permits nilpotents, which encode infinitesimal information, and treats a family as a morphism $X\to S$ whose fibres vary. Properties such as smoothness, properness and flatness are defined for morphisms and are stable under base change. $\mathrm{Spec}\,\mathbb Z$ becomes a one-dimensional space, and so number theory and geometry have a common language.
 
 ## coherent-sheaves | Coherent sheaves & cohomology | 2 | 14F06
-near: scheme-theory derived-categories vector-bundles-moduli complex-geometry
+near: scheme-theory derived-categories vector-bundles-moduli complex-geometry toric-geometry moduli-spaces
 pre: scheme-theory homological-algebra
 thm: Serre duality; Riemann–Roch (Hirzebruch, Grothendieck); GAGA; Kodaira vanishing
 Coherent sheaves are the geometric form of finitely generated modules. On a projective scheme over a field their cohomology is finite-dimensional, and the Euler characteristic of $\mathcal F(n)$ is a polynomial in $n$. Hirzebruch–Riemann–Roch computes $\chi(X,E)=\int_X\mathrm{ch}(E)\,\mathrm{td}(X)$, and Grothendieck's version applies to proper morphisms. By GAGA, algebraic and analytic coherent sheaves on a complex projective variety are equivalent. Kodaira vanishing: $H^i(X,K_X\otimes L)=0$ for $i>0$ and $L$ ample in characteristic 0.
 
 ## algebraic-curves | Algebraic curves | 3 | 14H
-near: riemann-surfaces moduli-spaces abelian-varieties algebraic-varieties
+near: riemann-surfaces moduli-spaces abelian-varieties algebraic-varieties coherent-sheaves
 pre: algebraic-varieties
 thm: Riemann–Roch theorem; Riemann–Hurwitz formula; Torelli theorem; Brill–Noether theorem
 One-dimensional varieties. The category of smooth projective curves over $k$ is antiequivalent to that of function fields of transcendence degree 1. The basic invariant is the genus $g=\dim H^0(C,\Omega^1)$. For a divisor $D$, $\ell(D)-\ell(K-D)=\deg D+1-g$. A curve is determined by its principally polarised Jacobian. On a general curve of genus $g$, a linear system of degree $d$ and dimension $r$ exists iff $\rho=g-(r+1)(g-d+r)\ge0$.
@@ -61,7 +61,7 @@ thm: Schlessinger's criterion; Kodaira–Spencer theory; Bogomolov–Tian–Todo
 Studies how a structure varies over infinitesimal bases such as $k[\varepsilon]/(\varepsilon^2)$. For a smooth proper variety $X$, first-order deformations are $H^1(X,T_X)$, automorphisms $H^0(X,T_X)$, and obstructions lie in $H^2(X,T_X)$. Calabi–Yau manifolds have unobstructed deformations. In characteristic 0 each formal moduli problem is governed by a differential graded Lie algebra through the Maurer–Cartan equation $dx+\frac12[x,x]=0$; this was made into an equivalence by Lurie and Pridham.
 
 ## intersection-theory | Intersection theory | 2 | 14C17
-near: algebraic-varieties enumerative-geometry characteristic-classes algebraic-cycles
+near: algebraic-varieties enumerative-geometry characteristic-classes algebraic-cycles motives
 pre: scheme-theory
 thm: Grothendieck–Riemann–Roch; Fulton–MacPherson construction; Moving lemma; Virtual fundamental class
 Defines products of subvarieties up to rational equivalence. For smooth $X$ the Chow groups $CH^i(X)$ of codimension $i$ cycles form a ring, generalising Bézout's theorem. Fulton and MacPherson define intersections without moving cycles, by deformation to the normal cone; the self-intersection of $Y\subset X$ is the top Chern class of the normal bundle. Chern classes $c_i(E)\in CH^i(X)$ relate it to vector bundles. Virtual classes extend it to moduli spaces with excess dimension.
@@ -103,7 +103,7 @@ thm: Milnor conjecture (Voevodsky); Bloch–Kato/Norm residue theorem (Voevodsky
 Homotopy theory of smooth schemes in which the affine line $\mathbb A^1$ replaces the unit interval, due to Morel and Voevodsky. There are two kinds of circles, the simplicial one and $\mathbb G_m$, so spheres and cohomology are bigraded. Algebraic K-theory, motivic cohomology and algebraic cobordism are representable. The endomorphism ring of the motivic sphere over a field $k$ is the Grothendieck–Witt ring $GW(k)$. The norm residue theorem identifies $K^M_n(k)/m$ with $H^n(k,\mu_m^{\otimes n})$ for $m$ invertible in $k$.
 
 ## abelian-varieties | Abelian varieties | 2 | 14K
-near: elliptic-curves algebraic-curves hodge-theory shimura-varieties
+near: elliptic-curves algebraic-curves hodge-theory shimura-varieties coherent-sheaves
 pre: algebraic-varieties algebraic-curves
 thm: Mordell–Weil theorem; Poincaré reducibility; Honda–Tate theorem; Theorem of the cube
 Projective group varieties; the group law is automatically commutative. Over $\mathbb C$ they are the tori $\mathbb C^g/\Lambda$ that admit a positive definite Hermitian form integral on $\Lambda$ in its imaginary part (Riemann). In dimension 1 they are elliptic curves. Each is isogenous to a product of simple ones. Over a finite field $\mathbb F_q$ isogeny classes of simple abelian varieties correspond to conjugacy classes of Weil $q$-numbers (Honda–Tate). The Fourier–Mukai transform gives an equivalence $D^b(A)\cong D^b(\hat A)$ with the dual.
