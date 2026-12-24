@@ -1,0 +1,268 @@
+@ algebraic-varieties
+read: R. Hartshorne, Algebraic Geometry, ch. I; I. R. Shafarevich, Basic Algebraic Geometry 1; J. Harris, Algebraic Geometry: A First Course
+@ affine-variety
+needs: hilberts-nullstellensatz polynomial-ring
+lean: MvPolynomial.zeroLocus
+@ projective-space
+needs: vector-space
+lean: Projectivization
+@ zariski-topology
+needs: affine-variety topological-space
+@ bezouts-theorem
+needs: projective-variety intersection-multiplicity
+@ grassmannian
+needs: projective-variety exterior-algebra
+lean: Module.Grassmannian
+@ rational-map
+needs: function-field-of-a-variety morphism-of-varieties
+lean: AlgebraicGeometry.Scheme.RationalMap
+@ jacobian-conjecture
+needs: polynomial-ring determinant
+@ trichotomy-of-curves
+needs: genus canonical-bundle
+@ dual-variety
+needs: projective-variety singular-point
+@ secant-variety
+needs: projective-variety
+@ scheme-theory
+read: R. Hartshorne, Algebraic Geometry, ch. II; U. Görtz and T. Wedhorn, Algebraic Geometry I: Schemes; The Stacks Project
+@ spectrum-of-a-ring
+needs: ideal localisation topological-space
+lean: AlgebraicGeometry.Spec, PrimeSpectrum
+@ fibre-product-of-schemes
+needs: scheme tensor-product universal-property
+@ smooth-and-etale-morphisms
+needs: scheme flat-morphism
+lean: AlgebraicGeometry.Smooth, AlgebraicGeometry.Etale
+@ flat-morphism
+needs: scheme flat-module
+lean: AlgebraicGeometry.Flat
+@ proper-morphism
+needs: separated-morphism fibre-product-of-schemes
+lean: AlgebraicGeometry.IsProper
+@ hilbert-scheme
+needs: hilbert-polynomial closed-subscheme flat-morphism functor-of-points
+@ functor-of-points
+needs: scheme yoneda-lemma
+@ descent
+needs: fibre-product-of-schemes coherent-sheaf flat-morphism
+lean: CategoryTheory.Pseudofunctor.DescentData
+@ group-scheme
+needs: functor-of-points group
+@ coherent-sheaves
+read: R. Hartshorne, Algebraic Geometry, ch. III; R. Vakil, The Rising Sea: Foundations of Algebraic Geometry
+@ serre-duality
+needs: canonical-bundle coherent-sheaf
+@ line-bundle
+needs: scheme sheaf-theory
+@ canonical-bundle
+needs: line-bundle sheaf-of-differentials exterior-algebra
+@ ample-line-bundle
+needs: line-bundle projective-variety
+@ kodaira-vanishing-theorem
+needs: ample-line-bundle canonical-bundle
+@ gaga
+needs: coherent-sheaf projective-variety complex-geometry
+@ hirzebruch-riemann-roch-theorem
+needs: chern-class coherent-sheaf
+@ algebraic-curves
+read: E. Arbarello, M. Cornalba, P. A. Griffiths and J. Harris, Geometry of Algebraic Curves, vol. I; W. Fulton, Algebraic Curves; R. Hartshorne, Algebraic Geometry, ch. IV
+@ genus
+needs: projective-variety sheaf-of-differentials
+@ riemann-roch-theorem
+needs: divisor genus canonical-bundle
+@ jacobian-variety
+needs: line-bundle abelian-variety genus
+@ hurwitzs-automorphism-theorem
+needs: genus riemann-surfaces
+@ hyperelliptic-curve
+needs: genus morphism-of-varieties
+@ weierstrass-point
+needs: genus divisor
+@ belyis-theorem
+needs: riemann-surfaces ramification
+@ algebraic-surfaces
+read: A. Beauville, Complex Algebraic Surfaces; W. Barth, K. Hulek, C. Peters and A. Van de Ven, Compact Complex Surfaces; D. Huybrechts, Lectures on K3 Surfaces
+@ k3-surface
+needs: canonical-bundle coherent-sheaf
+@ cubic-surface
+needs: projective-variety blow-up
+@ blow-up
+needs: proj-construction closed-subscheme
+@ hodge-index-theorem
+needs: intersection-pairing-on-a-surface ample-line-bundle sylvesters-law-of-inertia
+@ elliptic-surface
+needs: genus morphism-of-varieties
+@ birational-geometry
+read: J. Kollár and S. Mori, Birational Geometry of Algebraic Varieties; R. Lazarsfeld, Positivity in Algebraic Geometry I; O. Debarre, Higher-Dimensional Algebraic Geometry
+@ resolution-of-singularities
+needs: singular-point blow-up proper-morphism
+@ kodaira-dimension
+needs: canonical-bundle
+@ flip
+needs: canonical-bundle rational-map discrepancy
+@ cone-theorem
+needs: canonical-bundle nef-line-bundle
+@ fano-variety
+needs: canonical-bundle ample-line-bundle
+@ rational-variety
+needs: rational-map projective-space
+@ cremona-group
+needs: rational-map projective-space
+@ singularity-theory
+read: J. Milnor, Singular Points of Complex Hypersurfaces; V. I. Arnold, S. M. Gusein-Zade and A. N. Varchenko, Singularities of Differentiable Maps; M. Golubitsky and V. Guillemin, Stable Mappings and Their Singularities
+@ milnor-number
+needs: holomorphic-function
+@ du-val-singularities
+needs: dynkin-diagram resolution-of-singularities intersection-pairing-on-a-surface
+@ versal-deformation
+needs: flat-morphism singular-point
+@ whitney-stratification
+needs: smooth-manifolds
+@ moduli-spaces
+read: J. Harris and I. Morrison, Moduli of Curves; D. Mumford, J. Fogarty and F. Kirwan, Geometric Invariant Theory; E. Arbarello, M. Cornalba and P. A. Griffiths, Geometry of Algebraic Curves, vol. II
+@ moduli-space-of-curves
+needs: genus coarse-moduli-space
+@ stable-curve
+needs: genus singular-point
+@ witten-kontsevich-theorem
+needs: psi-class kp-hierarchy
+@ tautological-ring
+needs: stable-curve chow-ring
+@ quot-scheme
+needs: hilbert-polynomial flat-morphism functor-of-points
+@ algebraic-stacks
+read: M. Olsson, Algebraic Spaces and Stacks; J. Alper, Stacks and Moduli; G. Laumon and L. Moret-Bailly, Champs algébriques
+@ quotient-stack
+needs: stack group-scheme
+@ gerbe
+needs: stack sheaf-theory
+@ deformation-theory
+read: R. Hartshorne, Deformation Theory; E. Sernesi, Deformations of Algebraic Schemes
+@ kodaira-spencer-map
+needs: first-order-deformation smooth-and-etale-morphisms
+@ cotangent-complex
+needs: sheaf-of-differentials simplicial-commutative-ring
+@ intersection-theory
+read: W. Fulton, Intersection Theory; D. Eisenbud and J. Harris, 3264 and All That: A Second Course in Algebraic Geometry
+@ chow-ring
+needs: chow-group
+@ chern-class
+needs: chow-ring vector-bundle divisor
+@ grothendieck-riemann-roch-theorem
+needs: chern-class proper-morphism grothendieck-group
+@ algebraic-cycles
+read: C. Voisin, Hodge Theory and Complex Algebraic Geometry II; J. P. Murre, J. Nagel and C. Peters, Lectures on the Theory of Pure Motives; S. Bloch, Lectures on Algebraic Cycles
+@ hodge-conjecture
+needs: cycle-class-map hodge-decomposition
+@ standard-conjectures
+needs: weil-cohomology-theory hard-lefschetz-theorem
+@ tate-conjecture
+needs: cycle-class-map ell-adic-cohomology
+@ hodge-theory
+read: C. Voisin, Hodge Theory and Complex Algebraic Geometry I; C. Peters and J. Steenbrink, Mixed Hodge Structures; J. Carlson, S. Müller-Stach and C. Peters, Period Mappings and Period Domains
+@ hodge-decomposition
+needs: harmonic-form kahler-geometry de-rham-theorem
+@ hard-lefschetz-theorem
+needs: kahler-geometry cup-product
+@ mixed-hodge-structure
+needs: hodge-structure
+@ period-domain
+needs: polarised-hodge-structure
+@ intermediate-jacobian
+needs: hodge-structure complex-torus
+@ etale-cohomology
+read: J. S. Milne, Étale Cohomology; E. Freitag and R. Kiehl, Étale Cohomology and the Weil Conjecture; P. Deligne et al., Cohomologie étale (SGA 4½)
+@ etale-fundamental-group
+needs: smooth-and-etale-morphisms finite-morphism profinite-groups
+@ lefschetz-trace-formula
+needs: ell-adic-cohomology cohomology-with-compact-support finite-field
+@ weights
+needs: ell-adic-cohomology constructible-etale-sheaf
+@ crystalline-cohomology
+read: P. Berthelot and A. Ogus, Notes on Crystalline Cohomology; B. Bhatt and P. Scholze, Prisms and Prismatic Cohomology
+@ witt-vectors
+needs: p-adic-numbers
+lean: WittVector
+@ prism
+needs: witt-vectors completion
+@ motives
+read: Y. André, Une introduction aux motifs; C. Mazza, V. Voevodsky and C. Weibel, Lecture Notes on Motivic Cohomology; J. P. Murre, J. Nagel and C. Peters, Lectures on the Theory of Pure Motives
+@ pure-motive
+needs: correspondence adequate-equivalence-relation
+@ motivic-cohomology
+needs: finite-correspondence nisnevich-topology
+@ motivic-homotopy
+read: F. Morel and V. Voevodsky, A¹-homotopy theory of schemes; B. I. Dundas, M. Levine, P. A. Østvær, O. Röndigs and V. Voevodsky, Motivic Homotopy Theory
+@ a1-enumerative-geometry
+needs: morels-theorem-on-the-motivic-sphere-spectrum quadratic-forms
+@ abelian-varieties
+read: D. Mumford, Abelian Varieties; C. Birkenhake and H. Lange, Complex Abelian Varieties
+@ complex-torus
+needs: complex-geometry lattice
+@ riemann-theta-function
+needs: holomorphic-function siegel-upper-half-space
+@ isogeny
+needs: abelian-variety finite-morphism
+@ invariant-theory
+read: D. Mumford, J. Fogarty and F. Kirwan, Geometric Invariant Theory; I. Dolgachev, Lectures on Invariant Theory; H. Derksen and G. Kemper, Computational Invariant Theory
+@ hilbert-mumford-criterion
+needs: reductive-group semistable-point
+@ kempf-ness-theorem
+needs: reductive-group moment-map
+@ vector-bundles-moduli
+read: D. Huybrechts and M. Lehn, The Geometry of Moduli Spaces of Sheaves; J. Le Potier, Lectures on Vector Bundles
+@ higgs-bundle
+needs: canonical-bundle slope-stability
+@ slope-stability
+needs: degree-of-a-vector-bundle
+@ toric-geometry
+read: D. A. Cox, J. B. Little and H. K. Schenck, Toric Varieties; W. Fulton, Introduction to Toric Varieties
+@ fan
+needs: lattice convex-geometry
+@ bkk-theorem
+needs: convex-geometry polynomial-ring
+@ tropical-geometry
+read: D. Maclagan and B. Sturmfels, Introduction to Tropical Geometry; I. Itenberg, G. Mikhalkin and E. Shustin, Tropical Algebraic Geometry
+@ tropical-curve
+needs: tropical-hypersurface graph
+@ tropical-linear-algebra
+needs: tropical-semiring eigenvalue
+@ enumerative-geometry
+read: D. Eisenbud and J. Harris, 3264 and All That: A Second Course in Algebraic Geometry; D. A. Cox and S. Katz, Mirror Symmetry and Algebraic Geometry; R. Pandharipande and R. P. Thomas, 13/2 ways of counting curves
+@ gromov-witten-invariant
+needs: moduli-space-of-stable-maps virtual-fundamental-class
+@ quantum-cohomology
+needs: gromov-witten-invariant cup-product
+@ donaldson-thomas-invariant
+needs: virtual-fundamental-class calabi-yau-manifold hilbert-scheme gieseker-stability
+@ steiners-conic-problem
+needs: projective-space blow-up
+@ mirror-symmetry
+read: K. Hori et al., Mirror Symmetry; D. A. Cox and S. Katz, Mirror Symmetry and Algebraic Geometry; P. Aspinwall et al., Dirichlet Branes and Mirror Symmetry
+@ calabi-yau-manifold
+needs: canonical-bundle kahler-geometry
+@ syz-conjecture
+needs: calabi-yau-manifold lagrangian-submanifold large-complex-structure-limit
+@ k-stability
+read: C. Xu, K-stability of Fano Varieties; G. Székelyhidi, An Introduction to Extremal Kähler Metrics
+@ kahler-einstein-metric
+needs: kahler-geometry ricci-curvature
+@ real-algebraic-geometry
+read: J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry; S. Basu, R. Pollack and M.-F. Roy, Algorithms in Real Algebraic Geometry
+@ hilberts-17th-problem
+needs: polynomial-ring
+@ tarski-seidenberg-theorem
+needs: semialgebraic-set
+@ rigid-analytic-geometry
+read: S. Bosch, Lectures on Formal and Rigid Geometry; V. G. Berkovich, Spectral Theory and Analytic Geometry over Non-Archimedean Fields; R. Huber, Étale Cohomology of Rigid Analytic Varieties and Adic Spaces
+@ berkovich-space
+needs: affinoid-algebra valuation-theory
+@ adic-space
+needs: huber-pair
+@ derived-algebraic-geometry
+read: B. Toën, Derived algebraic geometry; J. Lurie, Spectral Algebraic Geometry; D. Gaitsgory and N. Rozenblyum, A Study in Derived Algebraic Geometry
+@ noncommutative-algebraic-geometry
+read: G. Bellamy, D. Rogalski, T. Schedler, J. T. Stafford and M. Wemyss, Noncommutative Algebraic Geometry; D. Rogalski, An introduction to noncommutative projective algebraic geometry
+@ hilbert-scheme-of-points-and-calogero-moser-space
+needs: hilbert-scheme weyl-algebra

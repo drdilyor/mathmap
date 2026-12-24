@@ -74,10 +74,12 @@ export function load(root, leanNames) {
     n.read.forEach(r => checkTex(r, n.id)); }
   // mentions: a multi-word entry name occurring in another entry's text becomes a link
   const names = nodes.filter(n => /[ –-]/.test(n.name) && !/[&$()]/.test(n.name) && n.name.length > 7).map(n => ({ i: idx.get(n.id), s: n.name.replace(/^The /, ''), }));
-  const rx = names.map(o => { const w = /^[A-Z][a-z]+ (of|and|the)? ?[a-z]/.test(o.s) || /^[A-Z][a-z]+ [a-z]/.test(o.s) ? '[' + o.s[0] + o.s[0].toLowerCase() + ']' + esc(o.s.slice(1)) : esc(o.s); return { i: o.i, r: new RegExp('(?<![\\p{L}-])' + w + '(?:s|es)?(?![\\p{L}-])', 'u'), n: o.s.length }; }).sort((a, b) => b.n - a.n);
+  const rx = names.map(o => { const w = /^[A-Z][a-z]+ (of|and|the)? ?[a-z]/.test(o.s) || /^[A-Z][a-z]+ [a-z]/.test(o.s) ? '[' + o.s[0] + o.s[0].toLowerCase() + ']' + esc(o.s.slice(1)) : esc(o.s); return { i: o.i, r: new RegExp('(?<![\\p{L}-])' + w + '(?:s|es)?(?![\\p{L}-])', 'u'), n: o.s.length, w: o.s.toLowerCase().match(/[\p{L}]+/u)?.[0] || '' }; }).sort((a, b) => b.n - a.n);
+  const byWord = new Map(); rx.forEach((o, k) => { o.k = k; (byWord.get(o.w) || byWord.set(o.w, []).get(o.w)).push(o); });
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   nodes.forEach((n, i) => { n.m = []; const plain = n.text.replace(/\$[^$]*\$/g, m => ' '.repeat(m.length)); let left = plain;
-    for (const o of rx) { if (o.i === i) continue; const m = left.match(o.r); if (m) { n.m.push([o.i, m[0]]); left = left.replace(m[0], ' '.repeat(m[0].length)); add(i, o.i, 'ref'); } } });
+    const cand = [...new Set(plain.toLowerCase().match(/[\p{L}]+/gu) || [])].flatMap(w => byWord.get(w) || []).sort((a, b) => a.k - b.k);
+    for (const o of cand) { if (o.i === i) continue; const m = left.match(o.r); if (m) { n.m.push([o.i, m[0]]); left = left.replace(m[0], ' '.repeat(m[0].length)); add(i, o.i, 'ref'); } } });
   const seen = new Set();
   for (const l of fs.readFileSync(path.join(root, 'data/bridges.txt'), 'utf8').split('\n')) {
     if (!l.trim() || l.startsWith('#')) continue;
@@ -94,7 +96,11 @@ export function load(root, leanNames) {
   nodes.forEach(n => visit(n.id, []));
   const s2 = new Map(), walk = (n, trail) => { if (s2.get(n) === 2) return; if (s2.get(n) === 1) { errors.push(`${n.file}: needs cycle: ` + [...trail.slice(trail.indexOf(n)), n].map(x => x.id).join(' → ')); return; } s2.set(n, 1); for (const r of n.needs) walk(byId.get(r), [...trail, n]); s2.set(n, 2); };
   nodes.forEach(n => walk(n, []));
-  // learning order inside a field: file order, but whatever an entry needs comes first
-  for (const f of nodes) if (!f.parent) { const kids = nodes.filter(n => n.parent === f.id), out = [], seen = new Set(), put = n => { if (seen.has(n)) return; seen.add(n); n.needs.map(r => byId.get(r)).filter(r => r.parent === f.id).forEach(put); out.push(idx.get(n.id)); }; kids.forEach(put); f.order = out; }
+  // learning order inside a field: by the length of the longest chain of needs below an entry, so basics come first;
+  // among equals definitions precede theorems, and file order decides the rest
+  const dep = new Map(), depth = n => { if (dep.has(n)) return dep.get(n); dep.set(n, 0); const v = n.needs.length ? 1 + Math.max(...n.needs.map(r => byId.get(r) ? depth(byId.get(r)) : 0)) : 0; dep.set(n, v); return v; };
+  // a theorem nothing else in the field builds on is a milestone, not a step: it moves back a little
+  const inner = new Set(); nodes.forEach(n => n.needs.forEach(r => { if (byId.get(r)?.parent === n.parent) inner.add(r); }));
+  for (const f of nodes) if (!f.parent) f.order = nodes.filter(n => n.parent === f.id).map((n, i) => [depth(n) + (n.kind > 1 && !inner.has(n.id) ? 1.5 : 0), n.kind === 1 ? 0 : n.kind === 3 ? 2 : 1, i, idx.get(n.id)]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[3]);
   return { clusters, nodes, edges: [...edges.values()], errors };
 }

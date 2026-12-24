@@ -1,0 +1,241 @@
+@ set-theory
+read: T. Jech, Set Theory; K. Kunen, Set Theory: An Introduction to Independence Proofs
+@ axiom-of-choice
+lean: Classical.choice, Classical.axiomOfChoice
+@ zermelo-fraenkel-axioms
+needs: first-order-logic
+@ continuum-hypothesis
+needs: cardinal-number
+@ ordinal-number
+needs: well-founded-relation
+lean: Ordinal
+@ cardinal-arithmetic
+needs: cardinal-number cofinality
+lean: Cardinal.mul_eq_max, Cardinal.lt_cof_ord_power
+@ cumulative-hierarchy
+needs: ordinal-number zermelo-fraenkel-axioms
+lean: ZFSet.vonNeumann
+@ zorns-lemma
+needs: partially-ordered-set
+lean: zorn_le_nonempty
+@ cantor-bernstein-theorem
+lean: Function.Embedding.schroeder_bernstein
+@ martins-axiom
+needs: ccc-forcing
+@ reflection-principle
+needs: cumulative-hierarchy absoluteness
+@ transfinite-induction
+needs: ordinal-number
+lean: Ordinal.limitRecOn
+@ ultrafilter
+lean: Ultrafilter
+@ singular-cardinals-hypothesis
+needs: cofinality cardinal-arithmetic
+@ model-theory
+read: D. Marker, Model Theory: An Introduction; K. Tent and M. Ziegler, A Course in Model Theory; W. Hodges, Model Theory
+@ compactness-theorem
+needs: first-order-theory
+lean: FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable
+@ lowenheim-skolem-theorem
+needs: first-order-theory cardinal-number
+lean: FirstOrder.Language.exists_elementaryEmbedding_card_eq
+@ lindstroms-theorem
+needs: compactness-theorem lowenheim-skolem-theorem
+@ quantifier-elimination
+needs: first-order-theory
+@ ultraproduct
+needs: ultrafilter first-order-structure
+lean: FirstOrder.Language.Ultraproduct.sentence_realize
+@ type
+needs: first-order-theory
+lean: FirstOrder.Language.Theory.CompleteType
+@ ax-grothendieck-theorem
+needs: compactness-theorem finite-field
+lean: ax_grothendieck_univ
+@ omitting-types-theorem
+needs: type
+@ fraisse-limit
+needs: first-order-structure
+lean: FirstOrder.Language.IsFraisseLimit, FirstOrder.Language.IsFraisse
+@ elementary-embedding
+needs: first-order-structure
+lean: FirstOrder.Language.ElementaryEmbedding, FirstOrder.Language.Substructure.isElementary_of_exists
+@ hrushovski-construction
+needs: strongly-minimal-set fraisse-limit
+@ pseudofinite-field
+needs: first-order-theory finite-field
+@ computability-theory
+read: R. I. Soare, Turing Computability: Theory and Applications; H. Rogers, Theory of Recursive Functions and Effective Computability
+@ turing-machine
+lean: Turing.TM0.Machine
+@ halting-problem
+needs: universal-turing-machine computably-enumerable-set
+lean: ComputablePred.halting_problem, ComputablePred.halting_problem_re
+@ rices-theorem
+needs: universal-turing-machine
+lean: ComputablePred.rice₂
+@ recursion-theorem
+needs: universal-turing-machine
+lean: Nat.Partrec.Code.fixed_point
+@ posts-problem
+needs: turing-degree computably-enumerable-set
+@ arithmetical-hierarchy
+needs: computably-enumerable-set
+@ entscheidungsproblem
+needs: first-order-logic partial-recursive-function
+@ busy-beaver-function
+needs: turing-machine
+@ primitive-recursive-function
+lean: Nat.Primrec, Primrec
+@ turing-degree
+needs: turing-reducibility
+@ proof-theory
+read: A. S. Troelstra and H. Schwichtenberg, Basic Proof Theory; S. R. Buss (ed.), Handbook of Proof Theory
+@ godels-incompleteness-theorems
+needs: robinson-arithmetic provability-predicate
+@ godels-completeness-theorem
+needs: natural-deduction first-order-theory
+@ cut-elimination
+needs: sequent-calculus
+@ curry-howard-correspondence
+needs: natural-deduction lambda-calculus
+@ peano-arithmetic
+needs: first-order-theory
+@ lobs-theorem
+needs: provability-predicate
+@ linear-logic
+needs: sequent-calculus
+@ craig-interpolation
+needs: first-order-logic
+@ dialectica-interpretation
+needs: heyting-arithmetic godels-system-t
+@ natural-deduction
+needs: first-order-logic
+@ provably-recursive-function
+needs: partial-recursive-function first-order-theory
+@ large-cardinals
+read: A. Kanamori, The Higher Infinite
+@ inaccessible-cardinal
+needs: cofinality cumulative-hierarchy
+lean: Cardinal.IsInaccessible
+@ measurable-cardinal
+needs: ultrafilter cardinal-number elementary-embedding
+@ woodin-cardinal
+needs: critical-point-of-an-elementary-embedding cumulative-hierarchy
+@ forcing
+read: K. Kunen, Set Theory: An Introduction to Independence Proofs; S. Shelah, Proper and Improper Forcing
+@ suslins-problem
+needs: partially-ordered-set
+@ proper-forcing-axiom
+needs: proper-forcing
+@ boolean-valued-model
+needs: boolean-algebra zermelo-fraenkel-axioms
+@ descriptive-set-theory
+read: A. S. Kechris, Classical Descriptive Set Theory; Y. N. Moschovakis, Descriptive Set Theory; S. Gao, Invariant Descriptive Set Theory
+@ polish-space
+needs: metric-space
+lean: PolishSpace
+@ borel-hierarchy
+needs: polish-space ordinal-number
+@ borel-reducibility
+needs: standard-borel-space
+@ baire-property
+needs: topological-space
+lean: BaireMeasurableSet
+@ type-theory
+read: P. Martin-Löf, Intuitionistic Type Theory; R. Nederpelt and H. Geuvers, Type Theory and Formal Proof; B. Nordström, K. Petersson and J. M. Smith, Programming in Martin-Löf's Type Theory
+@ martin-lof-type-theory
+needs: dependent-type inductive-type identity-type universe
+@ calculus-of-constructions
+needs: system-f dependent-type
+@ system-f
+needs: typing-judgement
+@ inductive-type
+needs: typing-judgement
+@ identity-type
+needs: dependent-type
+@ girards-paradox
+needs: universe
+lean: Counterexample.girard
+@ dependent-type
+needs: typing-judgement
+@ universe
+needs: dependent-type
+@ bidirectional-type-checking
+needs: typing-judgement
+@ homotopy-type-theory
+read: The Univalent Foundations Program, Homotopy Type Theory: Univalent Foundations of Mathematics; E. Rijke, Introduction to Homotopy Type Theory
+@ univalence-axiom
+needs: equivalence-of-types universe identity-type
+@ higher-inductive-type
+needs: inductive-type identity-type
+@ cubical-type-theory
+needs: univalence-axiom
+@ constructive-mathematics
+read: E. Bishop and D. Bridges, Constructive Analysis; A. S. Troelstra and D. van Dalen, Constructivism in Mathematics
+@ heyting-algebra
+needs: lattice-order
+lean: HeytingAlgebra
+@ realizability
+needs: heyting-arithmetic partial-recursive-function
+@ modal-logic
+read: P. Blackburn, M. de Rijke and Y. Venema, Modal Logic; G. Boolos, The Logic of Provability
+@ bisimulation
+needs: kripke-semantics
+@ finite-model-theory
+read: H.-D. Ebbinghaus and J. Flum, Finite Model Theory; L. Libkin, Elements of Finite Model Theory; N. Immerman, Descriptive Complexity
+@ fagins-theorem
+needs: first-order-structure p-versus-np
+@ ehrenfeucht-fraisse-game
+needs: elementary-equivalence
+@ nonstandard-analysis
+read: R. Goldblatt, Lectures on the Hyperreals; A. Robinson, Non-standard Analysis
+@ hyperreal-numbers
+needs: elementary-embedding ultraproduct
+lean: Hyperreal
+@ algorithmic-randomness
+read: R. G. Downey and D. R. Hirschfeldt, Algorithmic Randomness and Complexity; A. Nies, Computability and Randomness; M. Li and P. Vitányi, An Introduction to Kolmogorov Complexity and Its Applications
+@ kolmogorov-complexity
+needs: prefix-free-machine
+@ martin-lof-randomness
+needs: computably-enumerable-set lebesgue-measure
+@ stability-theory
+read: A. Pillay, Geometric Stability Theory; K. Tent and M. Ziegler, A Course in Model Theory; S. Shelah, Classification Theory and the Number of Non-Isomorphic Models
+@ morleys-theorem
+needs: first-order-theory cardinal-number
+@ morley-rank
+needs: definable-set ordinal-number
+@ vapnik-chervonenkis-dimension
+lean: Finset.vcDim, Finset.card_shatterer_le_sum_vcDim
+@ o-minimality
+read: L. van den Dries, Tame Topology and O-minimal Structures
+@ pila-wilkie-theorem
+needs: o-minimal-structure height-function
+@ reverse-mathematics
+read: S. G. Simpson, Subsystems of Second Order Arithmetic; D. R. Hirschfeldt, Slicing the Truth: On the Computable and Reverse Mathematics of Combinatorial Principles
+@ second-order-arithmetic
+needs: peano-arithmetic
+@ weak-konigs-lemma
+needs: recursive-comprehension-axiom
+@ ordinal-analysis
+read: W. Pohlers, Proof Theory: The First Step into Impredicativity; G. Takeuti, Proof Theory
+@ goodsteins-theorem
+needs: cantor-normal-form peano-arithmetic
+@ fast-growing-hierarchy
+needs: cantor-normal-form
+lean: ONote.fastGrowing
+@ infinitary-combinatorics
+read: T. Jech, Set Theory; M. Foreman and A. Kanamori (eds.), Handbook of Set Theory; S. Todorcevic, Walks on Ordinals and Their Characteristics
+@ stationary-set
+needs: closed-unbounded-set
+lean: IsStationary
+@ diamond-principle
+needs: stationary-set
+@ inner-model-theory
+read: K. J. Devlin, Constructibility; J. R. Steel, An Outline of Inner Model Theory
+@ constructible-universe
+needs: ordinal-number definable-set
+@ determinacy
+read: Y. N. Moschovakis, Descriptive Set Theory; A. Kanamori, The Higher Infinite
+@ axiom-of-determinacy
+needs: gale-stewart-game

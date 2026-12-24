@@ -1,0 +1,411 @@
+@ automata-theory
+read: M. Sipser, Introduction to the Theory of Computation; J.-É. Pin (ed.), Handbook of Automata Theory; W. Thomas, Languages, Automata, and Logic
+@ finite-automaton
+needs: formal-language
+lean: DFA, NFA
+@ myhill-nerode-theorem
+needs: finite-automaton formal-language
+lean: Language.isRegular_iff_finite_range_leftQuotient
+@ context-free-language
+needs: formal-language
+lean: Language.IsContextFree, ContextFreeGrammar
+@ buchi-automaton
+needs: finite-automaton
+@ pumping-lemma
+needs: finite-automaton
+lean: DFA.pumping_lemma
+@ star-height-problem
+needs: regular-expression
+
+@ complexity-theory
+read: S. Arora and B. Barak, Computational Complexity: A Modern Approach; O. Goldreich, Computational Complexity: A Conceptual Perspective
+@ p-versus-np
+needs: complexity-classes-p-and-np
+@ cook-levin-theorem
+needs: np-completeness turing-machine
+@ np-completeness
+needs: complexity-classes-p-and-np reduction
+@ time-hierarchy-theorem
+needs: complexity-classes-p-and-np
+@ ip-pspace
+needs: interactive-proof pspace-completeness
+@ polynomial-hierarchy
+needs: complexity-classes-p-and-np
+@ counting-complexity
+needs: complexity-classes-p-and-np reduction
+@ savitchs-theorem
+needs: turing-machine
+@ natural-proofs-barrier
+needs: boolean-circuit pseudorandom-function
+@ blum-shub-smale-machine
+needs: np-completeness turing-machine
+@ reduction
+needs: turing-machine
+@ oracle-separation
+needs: complexity-classes-p-and-np
+@ logarithmic-space
+needs: turing-machine reduction
+
+@ circuit-complexity
+read: S. Jukna, Boolean Function Complexity: Advances and Frontiers; P. Bürgisser, M. Clausen and M. A. Shokrollahi, Algebraic Complexity Theory; A. Shpilka and A. Yehudayoff, Arithmetic Circuits: A Survey of Recent Results and Open Questions
+@ hastads-switching-lemma
+needs: boolean-circuit
+@ vp-versus-vnp
+needs: arithmetic-circuit determinant
+@ barringtons-theorem
+needs: classes-nc-and-ac solvable-group
+
+@ algorithms
+read: T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, Introduction to Algorithms; J. Kleinberg and É. Tardos, Algorithm Design
+@ fast-fourier-transform
+needs: fourier-transform
+@ integer-multiplication
+needs: fast-fourier-transform
+@ euclidean-algorithm
+lean: EuclideanDomain.gcd, Nat.gcd, Nat.xgcd
+@ gaussian-elimination
+needs: determinant
+@ graph-isomorphism-problem
+needs: graph complexity-classes-p-and-np
+@ lll-algorithm
+needs: lattice
+@ gradient-descent
+needs: derivative
+@ newtons-method
+needs: derivative
+@ exchange-argument
+needs: greedy-algorithm
+@ backtracking
+needs: depth-first-search
+@ matching-and-assignment
+needs: graph
+@ simulated-annealing
+needs: metropolis-hastings-algorithm
+
+@ approximation-hardness
+read: V. V. Vazirani, Approximation Algorithms; D. P. Williamson and D. B. Shmoys, The Design of Approximation Algorithms
+@ pcp-theorem
+needs: complexity-classes-p-and-np probability-space
+@ unique-games-conjecture
+needs: np-completeness label-cover-problem
+@ max-cut-algorithm
+needs: approximation-algorithm semidefinite-programming
+@ christofides-algorithm
+needs: approximation-algorithm minimum-spanning-tree travelling-salesman-problem
+
+@ constraint-satisfaction
+read: L. Barto, A. Krokhin and R. Willard, Polymorphisms, and How to Use Them; M. Bodirsky, Complexity of Infinite-Domain Constraint Satisfaction
+@ schaefers-dichotomy-theorem
+needs: constraint-satisfaction-problem np-completeness
+@ polymorphism
+needs: constraint-satisfaction-problem
+
+@ parameterized-complexity
+read: M. Cygan et al., Parameterized Algorithms; R. G. Downey and M. R. Fellows, Fundamentals of Parameterized Complexity; J. Flum and M. Grohe, Parameterized Complexity Theory
+@ tree-decomposition
+needs: tree
+@ kernelisation
+needs: fixed-parameter-tractability
+
+@ boolean-functions
+read: R. O'Donnell, Analysis of Boolean Functions
+@ kkl-theorem
+needs: influence-of-a-variable
+@ sensitivity-theorem
+needs: fourier-walsh-expansion
+@ hypercontractivity
+needs: noise-stability lp-space
+
+@ pseudorandomness
+read: S. P. Vadhan, Pseudorandomness; S. Hoory, N. Linial and A. Wigderson, Expander Graphs and Their Applications
+@ expander-graph
+needs: graph eigenvalue
+@ randomness-extractor
+needs: min-entropy
+@ p-versus-bpp
+needs: randomised-complexity-classes boolean-circuit
+
+@ communication-complexity
+read: E. Kushilevitz and N. Nisan, Communication Complexity; A. Rao and A. Yehudayoff, Communication Complexity and Applications
+@ log-rank-conjecture
+needs: communication-protocol
+@ set-disjointness
+needs: randomised-communication-complexity
+
+@ cryptography
+read: J. Katz and Y. Lindell, Introduction to Modern Cryptography; O. Goldreich, Foundations of Cryptography
+@ one-way-function
+needs: randomised-complexity-classes
+@ rsa
+needs: fermats-little-theorem
+@ diffie-hellman-key-exchange
+needs: discrete-logarithm-problem
+@ zero-knowledge-proof
+needs: interactive-proof
+@ fully-homomorphic-encryption
+needs: semantic-security boolean-circuit
+@ secure-multiparty-computation
+needs: secret-sharing
+
+@ information-theory
+read: T. M. Cover and J. A. Thomas, Elements of Information Theory; I. Csiszár and J. Körner, Information Theory: Coding Theorems for Discrete Memoryless Systems; Y. Polyanskiy and Y. Wu, Information Theory: From Coding to Learning
+@ shannon-entropy
+needs: probability-space
+@ channel-coding-theorem
+needs: channel-capacity
+@ relative-entropy
+needs: radon-nikodym-theorem
+lean: InformationTheory.klDiv
+@ huffman-coding
+needs: shannon-entropy
+
+@ coding-theory
+read: F. J. MacWilliams and N. J. A. Sloane, The Theory of Error-Correcting Codes; J. H. van Lint, Introduction to Coding Theory; V. Guruswami, A. Rudra and M. Sudan, Essential Coding Theory
+@ hamming-code
+needs: linear-code
+@ reed-solomon-code
+needs: linear-code singleton-bound
+@ golay-code
+needs: linear-code
+@ ldpc-code
+needs: linear-code channel-capacity
+
+@ quantum-information
+read: M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information; J. Watrous, The Theory of Quantum Information; M. M. Wilde, Quantum Information Theory
+@ quantum-entanglement
+needs: tensor-product density-operator
+@ bells-theorem
+needs: quantum-entanglement quantum-measurement
+lean: CHSH_inequality_of_comm, tsirelson_inequality
+@ no-cloning-theorem
+needs: tensor-product
+@ quantum-channel
+needs: density-operator partial-trace
+
+@ quantum-computing
+read: M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information; A. Yu. Kitaev, A. H. Shen and M. N. Vyalyi, Classical and Quantum Computation
+@ shors-algorithm
+needs: quantum-fourier-transform
+@ grovers-algorithm
+needs: quantum-circuit
+@ quantum-error-correction
+needs: quantum-channel qubit
+@ hidden-subgroup-problem
+needs: normal-subgroup quantum-circuit
+@ solovay-kitaev-theorem
+needs: quantum-circuit unitary-group
+
+@ computational-geometry
+read: M. de Berg, O. Cheong, M. van Kreveld and M. Overmars, Computational Geometry: Algorithms and Applications; H. Edelsbrunner, Algorithms in Combinatorial Geometry
+@ convex-hull-algorithms
+needs: orientation-predicate
+@ voronoi-diagram
+needs: metric-space
+
+@ lambda-calculus
+read: H. P. Barendregt, The Lambda Calculus: Its Syntax and Semantics; J. R. Hindley and J. P. Seldin, Lambda-Calculus and Combinators: An Introduction
+@ church-rosser-theorem
+needs: beta-reduction
+@ fixed-point-combinator
+needs: beta-reduction
+@ combinatory-logic
+needs: beta-reduction
+@ domain-theory
+needs: partially-ordered-set
+lean: CompletePartialOrder, ScottContinuous
+
+@ proof-complexity
+read: J. Krajíček, Proof Complexity; S. Cook and P. Nguyen, Logical Foundations of Proof Complexity
+@ resolution
+needs: conjunctive-normal-form
+@ frege-system
+needs: propositional-proof-system
+
+@ formal-verification
+read: J. Avigad and J. Harrison, Formally Verified Mathematics; T. C. Hales, Formal Proof
+@ four-colour-theorem
+needs: planar-graph chromatic-number
+@ mathlib
+needs: lean
+@ kepler-conjecture
+needs: sphere-packing-problem
+@ odd-order-theorem
+needs: solvable-group
+@ homotopy-groups-in-cubical-agda
+needs: homotopy-groups-of-spheres cubical-type-theory
+
+@ proof-assistants
+read: R. Nederpelt and H. Geuvers, Type Theory and Formal Proof: An Introduction; J. Avigad, L. de Moura, S. Kong and S. Ullrich, Theorem Proving in Lean; Y. Bertot and P. Castéran, Interactive Theorem Proving and Program Development
+@ lean
+needs: calculus-of-constructions inductive-type proof-irrelevance quotient-type
+@ rocq-prover
+needs: calculus-of-constructions inductive-type
+@ isabelle-hol
+needs: lcf-architecture
+@ agda
+needs: martin-lof-type-theory dependent-pattern-matching
+@ tactic
+needs: formal-proof
+@ lcf-architecture
+needs: formal-proof
+@ type-class
+needs: definitional-equality
+@ definitional-equality
+needs: dependent-type beta-reduction
+@ setoid
+lean: Setoid
+@ proof-by-reflection
+needs: definitional-equality
+@ metamath
+needs: formal-proof
+@ machine-learned-theorem-proving
+needs: formal-proof
+@ extraction-of-programs
+needs: curry-howard-correspondence
+
+@ automated-reasoning
+read: A. Biere, M. Heule, H. van Maaren and T. Walsh (eds.), Handbook of Satisfiability; J. Harrison, Handbook of Practical Logic and Automated Reasoning; F. Baader and T. Nipkow, Term Rewriting and All That
+@ conflict-driven-clause-learning
+needs: conjunctive-normal-form resolution
+@ satisfiability-modulo-theories
+needs: conflict-driven-clause-learning
+@ knuth-bendix-completion
+needs: term-rewriting unification
+@ presburger-arithmetic
+needs: first-order-theory decidable-theory
+lean: FirstOrder.Language.presburger, FirstOrder.Language.presburger.definable_iff_isSemilinearSet
+@ superposition-calculus
+needs: resolution unification term-rewriting
+@ boolean-pythagorean-triples-problem
+needs: conflict-driven-clause-learning
+
+@ program-verification
+read: T. Nipkow and G. Klein, Concrete Semantics; K. R. Apt, F. S. de Boer and E.-R. Olderog, Verification of Sequential and Concurrent Programs; P. O'Hearn, Separation Logic
+@ hoare-logic
+needs: operational-semantics
+lean: Std.Do.Triple
+@ separation-logic
+needs: hoare-logic
+@ abstract-interpretation
+needs: lattice-order knaster-tarski-theorem
+@ compcert
+needs: refinement-of-programs
+@ weakest-precondition
+needs: hoare-logic
+lean: Std.Do.WP
+
+@ programming-languages
+read: B. C. Pierce, Types and Programming Languages; R. Harper, Practical Foundations for Programming Languages; G. Winskel, The Formal Semantics of Programming Languages
+@ hindley-milner-type-system
+needs: simply-typed-lambda-calculus unification
+@ parametricity
+needs: system-f logical-relation
+@ algebraic-effects
+needs: operational-semantics
+@ process-calculus
+needs: transition-system bisimulation
+@ halting-and-total-functional-languages
+needs: halting-problem primitive-recursive-function
+
+@ temporal-logic
+read: C. Baier and J.-P. Katoen, Principles of Model Checking; E. M. Clarke, O. Grumberg, D. Kroening, D. Peled and H. Veith, Model Checking
+@ linear-temporal-logic
+needs: transition-system
+@ modal-mu-calculus
+needs: kripke-semantics knaster-tarski-theorem
+@ parity-games
+needs: graph
+@ binary-decision-diagram
+needs: boolean-algebra
+
+@ data-structures
+read: T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, Introduction to Algorithms; R. E. Tarjan, Data Structures and Network Algorithms
+@ balanced-search-tree
+needs: binary-search
+lean: Std.TreeMap
+@ hash-table
+needs: universal-hash-family
+lean: Std.HashMap
+@ union-find
+needs: amortised-analysis
+lean: Batteries.UnionFind
+@ splay-tree
+needs: balanced-search-tree amortised-analysis
+@ heap
+needs: tree
+lean: Batteries.BinaryHeap, Batteries.BinomialHeap
+@ bloom-filter
+needs: hash-table
+@ b-tree
+needs: balanced-search-tree
+@ skip-list
+needs: balanced-search-tree
+@ segment-tree
+needs: monoid
+@ merkle-tree
+needs: cryptographic-hash-function
+
+@ graph-algorithms
+read: R. E. Tarjan, Data Structures and Network Algorithms; A. Schrijver, Combinatorial Optimization: Polyhedra and Efficiency; R. K. Ahuja, T. L. Magnanti and J. B. Orlin, Network Flows
+@ dijkstras-algorithm
+needs: graph heap
+@ max-flow-min-cut-theorem
+needs: graph
+@ minimum-spanning-tree
+needs: tree greedy-algorithm
+@ depth-first-search
+needs: graph
+@ edmondss-blossom-algorithm
+needs: graph
+@ all-pairs-shortest-paths
+needs: graph dynamic-programming
+@ kargers-algorithm
+needs: graph las-vegas-and-monte-carlo-algorithms
+@ pagerank
+needs: stationary-distribution perron-frobenius-theorem
+@ laplacian-solver
+needs: graph-laplacian
+@ a-search
+needs: dijkstras-algorithm
+
+@ randomized-algorithms
+read: R. Motwani and P. Raghavan, Randomized Algorithms; M. Mitzenmacher and E. Upfal, Probability and Computing
+@ schwartz-zippel-lemma
+needs: polynomial-ring
+lean: MvPolynomial.schwartz_zippel_totalDegree
+@ chernoff-bound
+needs: independence
+@ miller-rabin-test
+needs: fermats-little-theorem
+@ quicksort
+needs: comparison-sorting
+@ locality-sensitive-hashing
+needs: hash-table metric-space
+
+@ online-streaming
+read: A. Borodin and R. El-Yaniv, Online Computation and Competitive Analysis; S. Muthukrishnan, Data Streams: Algorithms and Applications
+@ count-distinct-sketch
+needs: data-stream-model
+
+@ string-algorithms
+read: D. Gusfield, Algorithms on Strings, Trees, and Sequences; M. Crochemore, C. Hancart and T. Lecroq, Algorithms on Strings
+@ suffix-tree
+needs: trie
+@ edit-distance
+needs: dynamic-programming
+
+@ fine-grained-complexity
+read: V. Vassilevska Williams, On Some Fine-Grained Questions in Algorithms and Complexity
+@ exponential-time-hypothesis
+needs: conjunctive-normal-form np-completeness
+
+@ distributed-computing
+read: N. A. Lynch, Distributed Algorithms; H. Attiya and J. Welch, Distributed Computing: Fundamentals, Simulations, and Advanced Topics; M. Herlihy, D. Kozlov and S. Rajsbaum, Distributed Computing Through Combinatorial Topology
+@ flp-impossibility
+needs: consensus-problem
+@ byzantine-generals-problem
+needs: consensus-problem
+@ paxos
+needs: consensus-problem
+@ lamport-clock
+needs: partially-ordered-set

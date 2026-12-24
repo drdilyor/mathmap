@@ -1,0 +1,275 @@
+@ general-topology
+read: J. R. Munkres, Topology; R. Engelking, General Topology; N. Bourbaki, General Topology
+@ topological-space
+lean: TopologicalSpace, Continuous
+@ compact-space
+needs: topological-space
+lean: IsCompact, CompactSpace
+@ hausdorff-space
+needs: topological-space
+lean: T2Space
+@ connected-space
+needs: topological-space
+lean: ConnectedSpace
+@ metric-space
+needs: topological-space
+lean: MetricSpace
+@ tychonoffs-theorem
+needs: compact-space product-topology
+lean: isCompact_univ_pi
+@ baire-category-theorem
+needs: metric-space locally-compact-space
+lean: BaireSpace.of_completelyPseudoMetrizable, BaireSpace.of_t2Space_locallyCompactSpace
+@ urysohns-lemma
+needs: normal-space
+lean: exists_continuous_zero_one_of_isClosed
+@ cantor-set
+needs: compact-space product-topology
+lean: cantorSet
+@ banach-fixed-point-theorem
+needs: metric-space
+lean: ContractingWith.exists_fixedPoint
+@ set-theoretic-topology
+read: K. Kunen and J. E. Vaughan (eds.), Handbook of Set-Theoretic Topology; I. Juhász, Cardinal Functions in Topology
+@ dimension-theory
+read: W. Hurewicz and H. Wallman, Dimension Theory; R. Engelking, Theory of Dimensions, Finite and Infinite; S. B. Nadler, Continuum Theory: An Introduction
+@ invariance-of-domain
+needs: topological-space
+@ algebraic-topology
+read: A. Hatcher, Algebraic Topology; J. P. May, A Concise Course in Algebraic Topology; T. tom Dieck, Algebraic Topology
+@ fundamental-group
+needs: homotopy-equivalence group
+lean: FundamentalGroup
+@ covering-space
+needs: fundamental-group group-action
+lean: IsCoveringMap
+@ homology-group
+needs: topological-space chain-complex
+lean: AlgebraicTopology.singularHomologyFunctor
+@ cup-product
+needs: singular-cohomology
+@ euler-characteristic
+needs: homology-group cw-complex
+@ brouwer-fixed-point-theorem
+needs: compact-space
+@ lefschetz-fixed-point-theorem
+needs: homology-group cw-complex
+@ borsuk-ulam-theorem
+needs: topological-space
+@ poincare-duality
+needs: fundamental-class singular-cohomology
+@ kunneth-theorem
+needs: homology-group tor-functor tensor-product
+@ hairy-ball-theorem
+needs: euler-characteristic tangent-bundle
+@ classification-of-surfaces
+needs: connected-sum euler-characteristic
+@ cw-complex
+needs: quotient-topology
+lean: Topology.CWComplex, TopCat.CWComplex
+@ alexander-duality
+needs: homology-group cech-cohomology
+@ transfer-map
+needs: covering-space homology-group
+@ steenrod-squares
+needs: cup-product
+@ massey-product
+needs: cup-product
+@ homotopy-theory
+read: G. W. Whitehead, Elements of Homotopy Theory; J. Strom, Modern Classical Homotopy Theory; H. Toda, Composition Methods in Homotopy Groups of Spheres
+@ homotopy-groups
+needs: fundamental-group
+lean: HomotopyGroup, HomotopyGroup.Pi
+@ homotopy-groups-of-spheres
+needs: homotopy-groups freudenthal-suspension-theorem
+@ hopf-fibration
+needs: fibre-bundle homotopy-groups
+@ whiteheads-theorem
+needs: weak-homotopy-equivalence cw-complex
+@ hurewicz-theorem
+needs: homotopy-groups homology-group
+@ freudenthal-suspension-theorem
+needs: homotopy-groups
+@ eilenberg-maclane-space
+needs: homotopy-groups singular-cohomology
+@ bott-periodicity
+needs: loop-space universal-bundle unitary-group
+@ loop-space
+needs: homotopy-groups compact-open-topology
+lean: LoopSpace
+@ hopf-invariant-one
+needs: homotopy-groups-of-spheres cup-product
+@ postnikov-tower
+needs: eilenberg-maclane-space fibration
+@ fibration
+needs: homotopy-groups exact-sequence
+@ goodwillie-calculus
+needs: homotopy-pullback spectrum functor
+@ rational-homotopy
+read: Y. Félix, S. Halperin and J.-C. Thomas, Rational Homotopy Theory; P. Griffiths and J. Morgan, Rational Homotopy Theory and Differential Forms
+@ stable-homotopy-theory
+read: J. F. Adams, Stable Homotopy and Generalised Homology; D. Barnes and C. Roitzheim, Foundations of Stable Homotopy Theory; D. C. Ravenel, Complex Cobordism and Stable Homotopy Groups of Spheres
+@ spectrum
+needs: loop-space cw-complex
+@ adams-spectral-sequence
+needs: spectrum steenrod-algebra ext-functor convergence-of-a-spectral-sequence
+@ image-of-j
+needs: homotopy-groups-of-spheres orthogonal-group bott-periodicity
+@ topological-modular-forms
+needs: spectrum e-infinity-ring elliptic-curves generalised-cohomology-theory
+@ chromatic-homotopy-theory
+read: D. C. Ravenel, Nilpotence and Periodicity in Stable Homotopy Theory; J. Lurie, Chromatic Homotopy Theory (lecture notes, Harvard 2010)
+@ formal-group-law
+needs: power-series commutative-algebra
+lean: FormalGroup, FormalGroup.IsComm
+@ morava-k-theory
+needs: spectrum formal-group-law
+@ topological-k-theory
+read: M. F. Atiyah, K-Theory; M. Karoubi, K-Theory: An Introduction; A. Hatcher, Vector Bundles and K-Theory
+@ vector-bundle
+needs: vector-space fibre-bundle
+lean: VectorBundle
+@ serre-swan-theorem
+needs: vector-bundle projective-module equivalence-of-categories
+@ fiber-bundles
+read: D. Husemoller, Fibre Bundles; N. Steenrod, The Topology of Fibre Bundles
+@ characteristic-classes
+read: J. W. Milnor and J. D. Stasheff, Characteristic Classes; R. Bott and L. W. Tu, Differential Forms in Algebraic Topology
+@ stiefel-whitney-class
+needs: vector-bundle singular-cohomology characteristic-class
+@ pontryagin-class
+needs: vector-bundle cohomology-of-bu-n
+@ euler-class
+needs: thom-isomorphism
+@ cobordism
+read: R. E. Stong, Notes on Cobordism Theory; Yu. B. Rudyak, On Thom Spectra, Orientability, and Cobordism
+@ pontryagin-thom-construction
+needs: cobordism-of-manifolds homotopy-groups-of-spheres thom-space tubular-neighbourhood-theorem
+@ h-cobordism-theorem
+needs: cobordism-of-manifolds homotopy-equivalence
+@ differential-topology
+read: M. W. Hirsch, Differential Topology; V. Guillemin and A. Pollack, Differential Topology; J. W. Milnor, Topology from the Differentiable Viewpoint
+@ transversality
+needs: embedded-submanifold
+@ sards-theorem
+needs: smooth-manifold lebesgue-measure
+@ exotic-sphere
+needs: smooth-manifold h-cobordism-theorem
+@ degree-of-a-map
+needs: fundamental-class
+@ h-principle
+needs: immersion-and-submersion
+@ whitney-embedding-theorem
+needs: immersion-and-submersion embedded-submanifold
+@ morse-theory
+read: J. Milnor, Morse Theory; J. Milnor, Lectures on the h-Cobordism Theorem; M. Audin and M. Damian, Morse Theory and Floer Homology
+@ morse-function
+needs: index-of-a-critical-point
+@ handle-decomposition
+needs: smooth-manifold
+@ surgery-theory
+read: C. T. C. Wall, Surgery on Compact Manifolds; W. Lück and T. Macko, Surgery Theory: Foundations; A. Ranicki, Algebraic and Geometric Surgery
+@ borel-conjecture
+needs: homotopy-equivalence homotopy-groups topological-manifold
+@ novikov-conjecture
+needs: hirzebruch-signature-theorem classifying-space-of-a-group homotopy-equivalence
+@ geometric-topology
+read: C. P. Rourke and B. J. Sanderson, Introduction to Piecewise-Linear Topology; R. C. Kirby and L. C. Siebenmann, Foundational Essays on Topological Manifolds, Smoothings, and Triangulations; R. J. Daverman, Decompositions of Manifolds
+@ generalised-poincare-conjecture
+needs: homotopy-equivalence topological-manifold
+@ alexander-horned-sphere
+needs: fundamental-group topological-manifold
+@ jordan-curve-theorem
+needs: connected-space
+@ low-dimensional-topology
+read: J. Hempel, 3-Manifolds; W. P. Thurston, Three-Dimensional Geometry and Topology; B. Martelli, An Introduction to Geometric Topology
+@ poincare-conjecture
+needs: fundamental-group topological-manifold
+@ geometrisation-theorem
+needs: incompressible-surface prime-decomposition-of-3-manifolds hyperbolic-geometry
+@ dehn-surgery
+needs: knot
+@ heegaard-splitting
+needs: handle-decomposition topological-manifold
+@ lens-space
+needs: covering-space topological-manifold
+@ poincare-homology-sphere
+needs: homology-sphere
+@ incompressible-surface
+needs: fundamental-group topological-manifold
+@ loop-theorem-and-sphere-theorem
+needs: homotopy-groups topological-manifold
+@ four-manifolds
+read: R. E. Gompf and A. I. Stipsicz, 4-Manifolds and Kirby Calculus; S. K. Donaldson and P. B. Kronheimer, The Geometry of Four-Manifolds; A. Scorpan, The Wild World of 4-Manifolds
+@ intersection-form
+needs: poincare-duality quadratic-forms
+@ exotic-r4
+needs: smooth-manifold
+@ seiberg-witten-invariants
+needs: spin-c-structure dirac-operator connection-on-a-principal-bundle
+@ knot-theory
+read: D. Rolfsen, Knots and Links; W. B. R. Lickorish, An Introduction to Knot Theory; G. Burde and H. Zieschang, Knots
+@ jones-polynomial
+needs: knot
+@ alexander-polynomial
+needs: covering-space homology-group knot
+@ reidemeister-moves
+needs: knot
+@ seifert-surface
+needs: knot classification-of-surfaces
+@ slice-knot
+needs: knot
+@ hyperbolic-knot
+needs: knot hyperbolic-manifold satellite-knot torus-knot
+@ unknotting-problem
+needs: knot np-completeness
+@ linking-number
+needs: knot degree-of-a-map
+@ primes-and-knots
+needs: linking-number quadratic-reciprocity etale-cohomology
+@ knot-group
+needs: knot fundamental-group
+@ braid-groups
+read: J. S. Birman, Braids, Links, and Mapping Class Groups; C. Kassel and V. Turaev, Braid Groups; P. Dehornoy, Ordering Braids
+@ configuration-space
+needs: fundamental-group
+@ mapping-class-groups
+read: B. Farb and D. Margalit, A Primer on Mapping Class Groups; A. Fathi, F. Laudenbach and V. Poénaru, Thurston's Work on Surfaces
+@ dehn-twist
+needs: mapping-class-group
+@ curve-complex
+needs: mapping-class-group hyperbolic-group
+@ pseudo-anosov-map
+needs: measured-foliation
+@ floer-homology
+read: M. Audin and M. Damian, Morse Theory and Floer Homology; P. Kronheimer and T. Mrowka, Monopoles and Three-Manifolds; P. Ozsváth, A. Stipsicz and Z. Szabó, Grid Homology for Knots and Links
+@ heegaard-floer-homology
+needs: heegaard-splitting lagrangian-floer-homology
+@ pseudoholomorphic-curve
+needs: almost-complex-structure symplectic-manifold riemann-surface
+@ quantum-topology
+read: V. G. Turaev, Quantum Invariants of Knots and 3-Manifolds; T. Ohtsuki, Quantum Invariants; S. Chmutov, S. Duzhin and J. Mostovoy, Introduction to Vassiliev Knot Invariants
+@ khovanov-homology
+needs: jones-polynomial chain-complex
+@ vassiliev-invariant
+needs: knot
+@ volume-conjecture
+needs: coloured-jones-polynomial hyperbolic-knot hyperbolic-volume
+@ equivariant-topology
+read: G. E. Bredon, Introduction to Compact Transformation Groups; T. tom Dieck, Transformation Groups; J. P. May et al., Equivariant Homotopy and Cohomology Theory
+@ equivariant-cohomology
+needs: universal-bundle group-action singular-cohomology
+@ topological-groups
+read: E. Hewitt and K. A. Ross, Abstract Harmonic Analysis I; T. Tao, Hilbert's Fifth Problem and Related Topics; S. A. Morris, Pontryagin Duality and the Structure of Locally Compact Abelian Groups
+@ pontryagin-duality
+needs: dual-group-of-a-locally-compact-abelian-group
+@ hilberts-fifth-problem
+needs: topological-group topological-manifold lie-group
+@ coarse-geometry
+read: J. Roe, Lectures on Coarse Geometry; P. W. Nowak and G. Yu, Large Scale Geometry
+@ baum-connes-conjecture
+needs: k-homology k-theory-of-operator-algebras proper-action
+@ topological-data-analysis
+read: H. Edelsbrunner and J. L. Harer, Computational Topology: An Introduction; S. Y. Oudot, Persistence Theory: From Quiver Representations to Data Analysis; G. Carlsson, Topology and Data
+@ persistent-homology
+needs: persistence-module structure-theorem-for-persistence-modules

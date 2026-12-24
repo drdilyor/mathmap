@@ -1,0 +1,228 @@
+# finite-group-representations
+@ finite-group-representations
+read: J.-P. Serre, Linear Representations of Finite Groups; I. M. Isaacs, Character Theory of Finite Groups; W. Fulton and J. Harris, Representation Theory: A First Course
+@ character
+needs: group-representation conjugacy-class
+lean: FDRep.character, Representation.character
+@ maschkes-theorem
+needs: group-representation
+lean: MonoidAlgebra.Submodule.exists_isCompl
+@ schurs-lemma
+needs: irreducible-representation
+lean: Representation.IsIrreducible.bijective_or_eq_zero, Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed
+@ induced-representation
+needs: group-representation group-ring tensor-product
+lean: Representation.ind, Rep.ind
+@ specht-module
+needs: irreducible-representation symmetric-group young-tableau
+@ schur-weyl-duality
+needs: specht-module schurs-lemma tensor-product
+@ burnsides-p-a-q-b-theorem
+needs: solvable-group
+@ character-table
+needs: character schur-orthogonality-relations
+@ mckay-correspondence
+needs: irreducible-representation dynkin-diagram
+@ artins-induction-theorem
+needs: induced-representation character
+# modular-representation-theory
+@ modular-representation-theory
+read: J. L. Alperin, Local Representation Theory; G. Navarro, Characters and Blocks of Finite Groups; M. Linckelmann, The Block Theory of Finite Group Algebras
+@ block
+needs: group-ring
+@ mckay-conjecture
+needs: character sylow-theorems
+# lie-groups
+@ lie-groups
+read: A. W. Knapp, Lie Groups Beyond an Introduction; T. Bröcker and T. tom Dieck, Representations of Compact Lie Groups; B. C. Hall, Lie Groups, Lie Algebras, and Representations
+@ exponential-map
+needs: lie-algebra-of-a-lie-group
+@ haar-measure
+needs: topological-groups measure-theory
+lean: MeasureTheory.Measure.IsHaarMeasure, MeasureTheory.Measure.haarMeasure
+@ orthogonal-group
+needs: lie-group
+lean: Matrix.orthogonalGroup
+@ unitary-group
+needs: lie-group
+lean: Matrix.unitaryGroup
+@ maximal-torus
+needs: lie-group compact-space
+@ peter-weyl-theorem
+needs: irreducible-representation haar-measure hilbert-space
+@ iwasawa-decomposition
+needs: maximal-compact-subgroup semisimple-lie-algebra
+@ baker-campbell-hausdorff-formula
+needs: exponential-map
+@ homogeneous-space
+needs: lie-group group-action
+@ representations-of-su-2
+needs: irreducible-representation unitary-group
+# lie-algebras
+@ lie-algebras
+read: J. E. Humphreys, Introduction to Lie Algebras and Representation Theory; J.-P. Serre, Complex Semisimple Lie Algebras; N. Bourbaki, Lie Groups and Lie Algebras
+@ killing-form
+needs: semisimple-lie-algebra
+lean: killingForm
+@ universal-enveloping-algebra
+needs: lie-algebra tensor-algebra
+lean: UniversalEnvelopingAlgebra
+@ sl2
+needs: lie-algebra
+lean: IsSl2Triple
+@ cartan-subalgebra
+needs: semisimple-lie-algebra
+lean: LieSubalgebra.IsCartanSubalgebra
+@ weyls-complete-reducibility-theorem
+needs: semisimple-lie-algebra
+@ exceptional-lie-algebras
+needs: classification-of-simple-lie-algebras
+lean: LieAlgebra.g₂, LieAlgebra.f₄, LieAlgebra.e₈
+@ lie-algebra-cohomology
+needs: universal-enveloping-algebra ext-functor
+@ engels-theorem
+needs: solvable-lie-algebra
+lean: LieAlgebra.isNilpotent_iff_forall, LieModule.exists_nontrivial_weightSpace_of_isSolvable
+@ casimir-element
+needs: universal-enveloping-algebra killing-form
+@ nilpotent-orbit
+needs: semisimple-lie-algebra adjoint-representation sl2
+@ lie-bialgebra
+needs: lie-algebra lie-algebra-cohomology
+# highest-weight-theory
+@ highest-weight-theory
+read: J. E. Humphreys, Introduction to Lie Algebras and Representation Theory; W. Fulton and J. Harris, Representation Theory: A First Course; R. Goodman and N. R. Wallach, Symmetry, Representations, and Invariants
+@ weyl-character-formula
+needs: theorem-of-the-highest-weight weyl-group weight-space
+@ borel-weil-bott-theorem
+needs: theorem-of-the-highest-weight flag-variety line-bundle weyl-group
+@ crystal-basis
+needs: quantum-groups theorem-of-the-highest-weight
+@ verma-module
+needs: highest-weight-module dominant-integral-weight universal-enveloping-algebra
+# algebraic-groups
+@ algebraic-groups
+read: A. Borel, Linear Algebraic Groups; T. A. Springer, Linear Algebraic Groups; J. S. Milne, Algebraic Groups
+@ borel-subgroup
+needs: linear-algebraic-group solvable-group
+@ flag-variety
+needs: borel-subgroup
+@ reductive-group
+needs: linear-algebraic-group
+@ langlands-dual-group
+needs: reductive-group root-datum
+@ arithmetic-group
+needs: linear-algebraic-group
+# finite-groups-of-lie-type
+@ finite-groups-of-lie-type
+read: F. Digne and J. Michel, Representations of Finite Groups of Lie Type; R. W. Carter, Finite Groups of Lie Type: Conjugacy Classes and Complex Characters; M. Geck and G. Malle, The Character Theory of Finite Groups of Lie Type
+# kac-moody-algebras
+@ kac-moody-algebras
+read: V. G. Kac, Infinite Dimensional Lie Algebras
+@ affine-lie-algebra
+needs: semisimple-lie-algebra
+@ virasoro-algebra
+needs: lie-algebra
+@ macdonald-identities
+needs: affine-lie-algebra weyl-kac-character-formula
+# vertex-algebras
+@ vertex-algebras
+read: V. G. Kac, Vertex Algebras for Beginners; E. Frenkel and D. Ben-Zvi, Vertex Algebras and Algebraic Curves; J. Lepowsky and H. Li, Introduction to Vertex Operator Algebras and Their Representations
+@ heisenberg-vertex-algebra
+needs: vertex-algebra operator-product-expansion-in-a-vertex-algebra
+# moonshine
+@ moonshine
+read: T. Gannon, Moonshine beyond the Monster; J. F. R. Duncan, M. J. Griffin and K. Ono, Moonshine
+@ monstrous-moonshine
+needs: mckay-thompson-series hauptmodul
+# quantum-groups
+@ quantum-groups
+read: V. Chari and A. Pressley, A Guide to Quantum Groups; C. Kassel, Quantum Groups; G. Lusztig, Introduction to Quantum Groups
+@ yang-baxter-equation
+needs: tensor-product
+@ quantum-sl2
+needs: sl2 hopf-algebra
+# hecke-algebras
+@ hecke-algebras
+read: J. E. Humphreys, Reflection Groups and Coxeter Groups; M. Geck and G. Pfeiffer, Characters of Finite Coxeter Groups and Iwahori–Hecke Algebras; G. Lusztig, Hecke Algebras with Unequal Parameters
+@ kazhdan-lusztig-polynomial
+needs: kazhdan-lusztig-basis
+@ temperley-lieb-algebra
+needs: associative-algebra
+# category-o
+@ category-o
+read: J. E. Humphreys, Representations of Semisimple Lie Algebras in the BGG Category $\mathcal O$
+# geometric-representation-theory
+@ geometric-representation-theory
+read: N. Chriss and V. Ginzburg, Representation Theory and Complex Geometry; P. N. Achar, Perverse Sheaves and Applications to Representation Theory
+@ springer-resolution
+needs: flag-variety nilpotent-orbit
+@ affine-grassmannian
+needs: reductive-group
+@ geometric-satake-equivalence
+needs: affine-grassmannian perverse-sheaf langlands-dual-group
+@ intersection-cohomology
+needs: homology-group whitney-stratification
+@ nakajima-quiver-variety
+needs: quiver-representation moment-map kac-moody-algebra
+@ beilinson-bernstein-localisation
+needs: d-module flag-variety harish-chandra-isomorphism
+@ character-sheaf
+needs: perverse-sheaf reductive-group
+# d-modules
+@ d-modules
+read: R. Hotta, K. Takeuchi and T. Tanisaki, D-Modules, Perverse Sheaves, and Representation Theory; M. Kashiwara, D-Modules and Microlocal Calculus
+@ riemann-hilbert-correspondence
+needs: regular-holonomic-d-module perverse-sheaf
+@ perverse-sheaf
+needs: constructible-complex verdier-duality t-structure
+@ bernstein-sato-polynomial
+needs: weyl-algebra
+# quiver-representations
+@ quiver-representations
+read: I. Assem, D. Simson and A. Skowroński, Elements of the Representation Theory of Associative Algebras; M. Auslander, I. Reiten and S. O. Smalø, Representation Theory of Artin Algebras; A. Kirillov Jr., Quiver Representations and Quiver Varieties
+@ gabriels-theorem
+needs: quiver-representation dynkin-diagram root-system
+@ kacs-theorem
+needs: quiver-representation real-and-imaginary-roots
+# unitary-representations
+@ unitary-representations
+read: A. W. Knapp, Representation Theory of Semisimple Groups; B. Bekka and P. de la Harpe, Unitary Representations of Groups, Duals, and Characters; G. B. Folland, A Course in Abstract Harmonic Analysis
+@ discrete-series
+needs: unitary-representation haar-measure
+@ representations-of-the-lorentz-and-poincare-groups
+needs: unitary-representation minkowski-space
+@ heisenberg-group
+needs: unitary-representation nilpotent-group
+# p-adic-group-representations
+@ p-adic-group-representations
+read: C. J. Bushnell and G. Henniart, The Local Langlands Conjecture for GL(2); W. Casselman, Introduction to the Theory of Admissible Representations of p-adic Reductive Groups
+@ supercuspidal-representation
+needs: parabolic-induction jacquet-module
+# orbit-method
+@ orbit-method
+read: A. A. Kirillov, Lectures on the Orbit Method; L. J. Corwin and F. P. Greenleaf, Representations of Nilpotent Lie Groups and Their Applications
+@ coadjoint-orbit
+needs: adjoint-representation symplectic-geometry
+# tensor-categories
+@ tensor-categories
+read: P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, Tensor Categories; B. Bakalov and A. Kirillov Jr., Lectures on Tensor Categories and Modular Functors
+@ modular-tensor-category
+needs: fusion-category spherical-fusion-category braided-monoidal-category
+@ tannakian-category
+needs: tensor-category affine-group-scheme
+@ drinfeld-centre
+needs: braided-monoidal-category
+lean: CategoryTheory.Center
+@ fibonacci-category
+needs: fusion-ring
+# lie-superalgebras
+@ lie-superalgebras
+read: S.-J. Cheng and W. Wang, Dualities and Representations of Lie Superalgebras; I. M. Musson, Lie Superalgebras and Enveloping Algebras
+@ general-linear-lie-superalgebra
+needs: lie-superalgebra
+# categorification
+@ categorification
+read: B. Elias, S. Makisumi, U. Thiel and G. Williamson, Introduction to Soergel Bimodules; V. Mazorchuk, Lectures on Algebraic Categorification
+@ soergel-bimodule
+needs: geometric-representation-of-a-coxeter-group split-grothendieck-group iwahori-hecke-algebra

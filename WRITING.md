@@ -8,6 +8,7 @@ The map is for people who want to find their way in mathematics: curious explore
 
 - Every field gets a core: the definitions without which its literature cannot be read, the main tools, the milestone theorems, the central examples, and open problems if they really are central. A person who has learned these entries should be able to follow a survey talk.
 - Targets, counting existing entries: at least 8 for fields of size 1, about 11 for size 2, about 15 for size 3. The core matters, not the number. Stop when the next entry would be a detail; do not pad.
+- Milestones: the theorems, algorithms and open problems that mark the way through the field. Most fields have at least 4, but this is not a quota: **fewer is better than filler**. The theorems on the `thm:` line of the field should have entries of their own, here or elsewhere on the map, unless one is too minor or too vague to state precisely. These are what someone learning or formalising the field works towards.
 - Basics first. In thin fields the basic definitions are usually what is missing. Prefer the definition everyone needs to a recent specialised theorem.
 - Prefer entries other entries will need. Do not write an entry for something that already exists anywhere on the map: link to it.
 

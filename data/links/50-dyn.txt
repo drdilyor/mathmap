@@ -1,0 +1,213 @@
+@ ode
+read: P. Hartman, Ordinary Differential Equations; V. I. Arnold, Ordinary Differential Equations; G. Teschl, Ordinary Differential Equations and Dynamical Systems
+@ isomonodromy
+read: A. S. Fokas, A. R. Its, A. A. Kapaev and V. Yu. Novokshenov, Painlevé Transcendents: The Riemann–Hilbert Approach; K. Iwasaki, H. Kimura, S. Shimomura and M. Yoshida, From Gauss to Painlevé
+@ pde
+read: L. C. Evans, Partial Differential Equations; L. Hörmander, The Analysis of Linear Partial Differential Operators
+@ elliptic-pde
+read: D. Gilbarg and N. S. Trudinger, Elliptic Partial Differential Equations of Second Order; Q. Han and F. Lin, Elliptic Partial Differential Equations; L. A. Caffarelli and X. Cabré, Fully Nonlinear Elliptic Equations
+@ parabolic-pde
+read: A. Friedman, Partial Differential Equations of Parabolic Type; A. Lunardi, Analytic Semigroups and Optimal Regularity in Parabolic Problems; P. Quittner and P. Souplet, Superlinear Parabolic Problems
+@ hyperbolic-pde
+read: L. Hörmander, Lectures on Nonlinear Hyperbolic Differential Equations; C. D. Sogge, Lectures on Non-Linear Wave Equations
+@ conservation-laws
+read: C. M. Dafermos, Hyperbolic Conservation Laws in Continuum Physics; A. Bressan, Hyperbolic Systems of Conservation Laws: The One-Dimensional Cauchy Problem
+@ dispersive-pde
+read: T. Tao, Nonlinear Dispersive Equations: Local and Global Analysis; T. Cazenave, Semilinear Schrödinger Equations; F. Linares and G. Ponce, Introduction to Nonlinear Dispersive Equations
+@ fluid-dynamics
+read: A. J. Majda and A. L. Bertozzi, Vorticity and Incompressible Flow; R. Temam, Navier–Stokes Equations: Theory and Numerical Analysis; P. G. Lemarié-Rieusset, The Navier–Stokes Problem in the 21st Century
+@ kinetic-theory
+read: C. Cercignani, R. Illner and M. Pulvirenti, The Mathematical Theory of Dilute Gases; C. Villani, A Review of Mathematical Topics in Collisional Kinetic Theory; R. T. Glassey, The Cauchy Problem in Kinetic Theory
+@ viscosity-solutions
+read: M. G. Crandall, H. Ishii and P.-L. Lions, User's Guide to Viscosity Solutions of Second Order Partial Differential Equations; M. Bardi and I. Capuzzo-Dolcetta, Optimal Control and Viscosity Solutions of Hamilton–Jacobi–Bellman Equations
+@ homogenization
+read: V. V. Jikov, S. M. Kozlov and O. A. Oleinik, Homogenization of Differential Operators and Integral Functionals; G. Allaire, Shape Optimization by the Homogenization Method; S. Armstrong, T. Kuusi and J.-C. Mourrat, Quantitative Stochastic Homogenization and Large-Scale Regularity
+@ inverse-problems
+read: H. W. Engl, M. Hanke and A. Neubauer, Regularization of Inverse Problems; V. Isakov, Inverse Problems for Partial Differential Equations; A. Kirsch, An Introduction to the Mathematical Theory of Inverse Problems
+@ dynamical-systems
+read: A. Katok and B. Hasselblatt, Introduction to the Modern Theory of Dynamical Systems; M. Brin and G. Stuck, Introduction to Dynamical Systems
+@ ergodic-theory
+read: P. Walters, An Introduction to Ergodic Theory; M. Einsiedler and T. Ward, Ergodic Theory with a View towards Number Theory; E. Glasner, Ergodic Theory via Joinings
+@ hyperbolic-dynamics
+read: R. Bowen, Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms; M. Shub, Global Stability of Dynamical Systems; L. Barreira and Ya. Pesin, Nonuniform Hyperbolicity
+@ complex-dynamics
+read: J. Milnor, Dynamics in One Complex Variable; L. Carleson and T. W. Gamelin, Complex Dynamics; C. T. McMullen, Complex Dynamics and Renormalization
+@ symbolic-dynamics
+read: D. Lind and B. Marcus, An Introduction to Symbolic Dynamics and Coding; B. P. Kitchens, Symbolic Dynamics
+@ bifurcation-theory
+read: Yu. A. Kuznetsov, Elements of Applied Bifurcation Theory; J. Guckenheimer and P. Holmes, Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields
+@ hamiltonian-systems
+read: V. I. Arnold, Mathematical Methods of Classical Mechanics; V. I. Arnold, V. V. Kozlov and A. I. Neishtadt, Mathematical Aspects of Classical and Celestial Mechanics
+@ integrable-systems
+read: O. Babelon, D. Bernard and M. Talon, Introduction to Classical Integrable Systems; L. D. Faddeev and L. A. Takhtajan, Hamiltonian Methods in the Theory of Solitons
+@ homogeneous-dynamics
+read: D. W. Morris, Ratner's Theorems on Unipotent Flows; M. B. Bekka and M. Mayer, Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces; M. Einsiedler and T. Ward, Ergodic Theory with a View towards Number Theory
+@ optimal-transport
+read: C. Villani, Optimal Transport: Old and New; C. Villani, Topics in Optimal Transportation; F. Santambrogio, Optimal Transport for Applied Mathematicians
+@ picard-lindelof-theorem
+needs: initial-value-problem banach-fixed-point-theorem
+lean: IsPicardLindelof, IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt, ODE_solution_unique
+@ matrix-exponential
+needs: eigenvalue power-series
+lean: NormedSpace.exp, hasDerivAt_exp_smul_const
+@ lyapunov-function
+needs: stability-of-an-equilibrium
+@ poincare-bendixson-theorem
+needs: initial-value-problem limit-set
+@ floquet-theory
+needs: linear-system-of-differential-equations matrix-exponential
+@ hilberts-sixteenth-problem
+needs: limit-cycle
+@ gronwalls-inequality
+needs: exponential-function
+@ greens-function
+needs: dirac-delta boundary-condition
+@ painleve-property
+needs: analytic-continuation isolated-singularity
+@ frobenius-manifold
+needs: riemannian-metric tangent-bundle
+@ heat-equation
+needs: laplace-equation
+@ wave-equation
+needs: laplace-equation
+@ laplace-equation
+needs: derivative
+lean: InnerProductSpace.HarmonicOnNhd, InnerProductSpace.HarmonicAt
+@ weak-solution
+needs: weak-derivative sobolev-space
+@ lax-milgram-theorem
+needs: hilbert-space bounded-operator
+lean: IsCoercive.continuousLinearEquivOfBilin
+@ cauchy-kovalevskaya-theorem
+needs: characteristics power-series
+@ maximum-principle
+needs: uniformly-elliptic-operator
+@ method-of-separation-of-variables
+needs: boundary-condition eigenvalue
+@ semigroup-methods-for-evolution-equations
+needs: analytic-semigroup variation-of-constants banach-fixed-point-theorem
+@ concentration-compactness
+needs: sobolev-space weak-topology
+@ elliptic-regularity
+needs: uniformly-elliptic-operator fractional-sobolev-space
+@ de-giorgi-nash-moser-theorem
+needs: uniformly-elliptic-operator weak-solution holder-continuity
+@ monge-ampere-equation
+needs: convex-function determinant
+@ allen-cahn-equation-and-de-giorgis-conjecture
+needs: laplace-equation
+@ obstacle-problem
+needs: sobolev-space laplace-equation
+@ reaction-diffusion-equation
+needs: heat-equation
+@ porous-medium-equation
+needs: heat-equation weak-solution
+@ nonlinear-wave-equations-and-the-null-condition
+needs: wave-equation
+@ characteristics
+needs: principal-symbol initial-value-problem
+@ burgerss-equation
+needs: heat-equation characteristics
+@ entropy-solution
+needs: system-of-conservation-laws convex-function
+@ nonlinear-schrodinger-equation
+needs: dispersion-relation
+@ korteweg-de-vries-equation
+needs: dispersion-relation well-posed-problem fractional-sobolev-space
+@ strichartz-estimate
+needs: dispersion-relation lp-space
+@ soliton
+needs: korteweg-de-vries-equation
+@ navier-stokes-equations
+needs: weak-solution lp-space
+@ navier-stokes-regularity-problem
+needs: navier-stokes-equations
+@ euler-equations
+needs: holder-continuity
+@ onsagers-conjecture
+needs: euler-equations weak-solution holder-continuity
+@ boltzmann-equation
+needs: transport-equation
+@ calderon-problem
+needs: dirichlet-to-neumann-map
+@ tikhonov-regularisation
+needs: ill-posed-linear-inverse-problem adjoint-operator
+@ lyapunov-exponent
+needs: ergodicity derivative
+@ topological-entropy
+needs: topological-dynamical-system metric-space
+lean: Dynamics.coverEntropy
+@ attractor
+needs: topological-dynamical-system compact-space
+@ period-three-theorem
+needs: topological-dynamical-system
+@ hartman-grobman-theorem
+needs: hyperbolic-periodic-point topological-conjugacy
+@ rotation-number
+needs: topological-conjugacy
+lean: CircleDeg1Lift.translationNumber
+@ conley-index
+needs: topological-dynamical-system cw-complex
+@ billiards
+needs: ergodicity
+@ limit-cycle
+needs: initial-value-problem
+@ poincare-map
+needs: topological-dynamical-system hyperbolic-periodic-point
+@ topological-mixing-and-chaos
+needs: topological-dynamical-system
+@ birkhoffs-ergodic-theorem
+needs: measure-preserving-transformation conditional-expectation
+@ ergodicity
+needs: measure-preserving-transformation
+lean: Ergodic
+@ kolmogorov-sinai-entropy
+needs: measure-preserving-transformation shannon-entropy
+@ furstenberg-correspondence-principle
+needs: measure-preserving-transformation
+@ orbit-equivalence
+needs: ergodicity amenable-group
+@ furstenbergs-x2-x3-conjecture
+needs: ergodicity kolmogorov-sinai-entropy
+@ anosov-diffeomorphism
+needs: hyperbolic-set
+@ smale-horseshoe
+needs: topological-conjugacy shift-space cantor-set
+@ srb-measure
+needs: smales-spectral-decomposition-theorem stable-manifold-theorem topological-pressure
+@ mandelbrot-set
+needs: julia-set connected-space
+@ julia-set
+needs: multiplier-of-a-periodic-point
+@ subshift-of-finite-type
+needs: shift-space topological-entropy eigenvalue
+@ cellular-automaton
+needs: shift-space
+@ hopf-bifurcation
+needs: bifurcation-point eigenvalue
+@ logistic-map
+needs: bifurcation-point ergodicity
+@ kam-theorem
+needs: liouville-integrability diophantine-frequency-vector action-angle-variables
+@ arnold-liouville-theorem
+needs: liouville-integrability symplectic-manifold
+@ three-body-problem
+needs: hamiltons-equations
+@ action-angle-variables
+needs: arnold-liouville-theorem
+@ lax-pair
+needs: eigenvalue
+@ toda-lattice
+needs: lax-pair hamiltons-equations
+@ kp-hierarchy
+needs: lax-pair
+@ ratners-theorems
+needs: unipotent-flow lattice-in-a-lie-group ergodicity equidistribution
+@ oppenheim-conjecture
+needs: quadratic-forms sylvesters-law-of-inertia
+@ wasserstein-distance
+needs: monge-kantorovich-problem metric-space
+@ breniers-theorem
+needs: monge-kantorovich-problem convex-function
+@ sinkhorn-algorithm
+needs: monge-kantorovich-problem

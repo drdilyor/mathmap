@@ -1,0 +1,171 @@
+# classical-mechanics
+@ classical-mechanics
+read: V. I. Arnold, Mathematical Methods of Classical Mechanics; R. Abraham, J. E. Marsden, Foundations of Mechanics; V. I. Arnold, V. V. Kozlov, A. I. Neishtadt, Mathematical Aspects of Classical and Celestial Mechanics
+@ noethers-theorem
+needs: lagrangian-mechanics
+@ lagrangian-mechanics
+needs: euler-lagrange-equation newtons-equations-of-motion
+@ hamiltons-equations
+needs: lagrangian-mechanics legendre-transform
+@ poisson-bracket
+needs: hamiltons-equations
+@ kepler-problem
+needs: newtons-equations-of-motion
+# quantum-mechanics
+@ quantum-mechanics
+read: L. A. Takhtajan, Quantum Mechanics for Mathematicians; B. C. Hall, Quantum Theory for Mathematicians; M. Reed, B. Simon, Methods of Modern Mathematical Physics
+@ schrodinger-equation
+needs: hilbert-space quantum-observable stones-theorem-on-one-parameter-unitary-groups
+@ canonical-commutation-relations
+needs: quantum-observable
+@ harmonic-oscillator
+needs: canonical-commutation-relations schrodinger-equation
+@ spin
+needs: representations-of-su-2 quantum-observable
+@ density-operator
+needs: trace-class-operator quantum-observable
+@ path-integral
+needs: schrodinger-equation lagrangian-mechanics
+@ hydrogen-atom
+needs: schrodinger-equation
+@ geometric-phase
+needs: adiabatic-theorem connection-on-a-vector-bundle
+@ adiabatic-theorem
+needs: schrodinger-equation spectrum-of-an-operator
+# schrodinger-operators
+@ schrodinger-operators
+read: H. L. Cycon, R. G. Froese, W. Kirsch, B. Simon, Schrödinger Operators; E. H. Lieb, R. Seiringer, The Stability of Matter in Quantum Mechanics; M. Aizenman, S. Warzel, Random Operators: Disorder Effects on Quantum Spectra and Dynamics
+@ anderson-localisation
+needs: schrodinger-operator spectrum-of-an-operator independence
+@ hofstadter-butterfly
+needs: schrodinger-operator cantor-set
+@ stability-of-matter
+needs: schrodinger-operator pauli-exclusion-principle
+@ scattering-theory
+needs: schrodinger-operator absolutely-continuous-spectrum
+# quantization
+@ quantization
+read: N. M. J. Woodhouse, Geometric Quantization; S. Bates, A. Weinstein, Lectures on the Geometry of Quantization; B. Fedosov, Deformation Quantization and Index Theory
+@ deformation-quantisation
+needs: poisson-manifold
+# statistical-mechanics
+@ statistical-mechanics
+read: S. Friedli, Y. Velenik, Statistical Mechanics of Lattice Systems; H.-O. Georgii, Gibbs Measures and Phase Transitions; D. Ruelle, Statistical Mechanics: Rigorous Results
+@ ising-model
+needs: partition-function-and-free-energy
+@ gibbs-measure
+needs: partition-function-and-free-energy conditional-expectation
+@ phase-transition
+needs: partition-function-and-free-energy
+@ spin-glass
+needs: partition-function-and-free-energy normal-distribution
+@ mermin-wagner-theorem
+needs: gibbs-measure
+@ transfer-matrix
+needs: partition-function-and-free-energy eigenvalue
+@ cluster-expansion
+needs: partition-function-and-free-energy
+@ self-organised-criticality
+needs: graph markov-chains
+# exactly-solved-models
+@ exactly-solved-models
+read: R. J. Baxter, Exactly Solved Models in Statistical Mechanics; M. Jimbo, T. Miwa, Algebraic Analysis of Solvable Lattice Models; R. Kenyon, Lectures on Dimers
+@ dimer-model
+needs: planar-graph partition-function-and-free-energy
+@ bethe-ansatz
+needs: xxz-spin-chain
+@ six-vertex-model
+needs: partition-function-and-free-energy
+# renormalization
+@ renormalization
+read: K. Costello, Renormalization and Effective Field Theory; M. Salmhofer, Renormalization: An Introduction; V. Rivasseau, From Perturbative to Constructive Renormalization
+@ renormalisation-group
+needs: block-spin-transformation critical-exponent
+@ feynman-diagram
+needs: wicks-theorem graph
+# quantum-field-theory
+@ quantum-field-theory
+read: R. F. Streater, A. S. Wightman, PCT, Spin and Statistics, and All That; J. Glimm, A. Jaffe, Quantum Physics: A Functional Integral Point of View; R. Haag, Local Quantum Physics
+@ wightman-axioms
+needs: tempered-distribution minkowski-space representations-of-the-lorentz-and-poincare-groups
+@ yang-mills-mass-gap
+needs: wightman-axioms yang-mills-equations
+@ osterwalder-schrader-theorem
+needs: wightman-axioms reflection-positivity
+@ haag-kastler-axioms
+needs: c-algebra von-neumann-algebra minkowski-space
+@ free-field
+needs: fock-space distribution
+@ phi-four-model
+needs: free-field
+@ anomaly
+needs: dirac-operator gauge-transformation
+# conformal-field-theory
+@ conformal-field-theory
+read: P. Di Francesco, P. Mathieu, D. Sénéchal, Conformal Field Theory; M. Schottenloher, A Mathematical Introduction to Conformal Field Theory; B. Bakalov, A. Kirillov, Lectures on Tensor Categories and Modular Functors
+@ verlinde-formula
+needs: conformal-block modular-tensor-category
+@ knizhnik-zamolodchikov-equations
+needs: flat-connection configuration-space casimir-element
+@ conformal-bootstrap
+needs: operator-product-expansion-in-conformal-field-theory
+# tqft
+@ tqft
+read: J. Kock, Frobenius Algebras and 2D Topological Quantum Field Theories; M. Atiyah, Topological quantum field theories; V. G. Turaev, Quantum Invariants of Knots and 3-Manifolds
+@ cobordism-hypothesis
+needs: extended-topological-field-theory
+@ frobenius-algebra
+needs: tensor-product ring-theory
+@ chern-simons-theory
+needs: chern-simons-functional
+# topological-phases
+@ topological-phases
+read: E. Prodan, H. Schulz-Baldes, Bulk and Boundary Invariants for Complex Topological Insulators; B. Zeng, X. Chen, D.-L. Zhou, X.-G. Wen, Quantum Information Meets Quantum Matter; H. Tasaki, Physics and Mathematics of Quantum Many-Body Systems
+@ quantum-hall-effect
+needs: bloch-bundle chern-class
+@ toric-code
+needs: gapped-quantum-spin-system
+@ lieb-robinson-bound
+needs: heisenberg-picture tensor-product
+# string-mathematics
+@ string-mathematics
+read: K. Hori et al., Mirror Symmetry; P. Deligne et al. (eds.), Quantum Fields and Strings: A Course for Mathematicians; P. S. Aspinwall et al., Dirichlet Branes and Mirror Symmetry
+@ topological-recursion
+needs: riemann-surface residue-theorem
+# general-relativity
+@ general-relativity
+read: R. M. Wald, General Relativity; S. W. Hawking, G. F. R. Ellis, The Large Scale Structure of Space-Time; Y. Choquet-Bruhat, General Relativity and the Einstein Equations
+@ einstein-field-equations
+needs: lorentzian-manifold ricci-curvature
+@ schwarzschild-and-kerr-metrics
+needs: einstein-field-equations
+@ positive-mass-theorem
+needs: adm-mass scalar-curvature
+@ cosmic-censorship
+needs: cauchy-problem-for-einsteins-equations null-infinity
+@ black-hole
+needs: null-infinity causal-structure-of-a-spacetime
+@ cauchy-problem-for-einsteins-equations
+needs: einstein-constraint-equations globally-hyperbolic-spacetime
+# twistor-theory
+@ twistor-theory
+read: R. S. Ward, R. O. Wells, Twistor Geometry and Field Theory; S. A. Huggett, K. P. Tod, An Introduction to Twistor Theory; M. Dunajski, Solitons, Instantons, and Twistors
+@ penrose-transform
+needs: twistor-space massless-field-equations cech-cohomology
+# quantum-chaos
+@ quantum-chaos
+read: M. Zworski, Semiclassical Analysis; S. Zelditch, Eigenfunctions of the Laplacian on a Riemannian Manifold; F. Haake, Quantum Signatures of Chaos
+@ quantum-ergodicity-theorem
+needs: laplace-beltrami-operator ergodicity pseudodifferential-operator
+@ berry-tabor-and-bgs-conjectures
+needs: laplace-beltrami-operator poisson-process gaussian-unitary-ensemble
+# supergeometry
+@ supergeometry
+read: V. S. Varadarajan, Supersymmetry for Mathematicians: An Introduction; Yu. I. Manin, Gauge Field Theory and Complex Geometry; P. Deligne, J. W. Morgan, Notes on supersymmetry
+@ berezin-integral
+needs: super-vector-space exterior-algebra
+# factorization-algebras
+@ factorization-algebras
+read: K. Costello, O. Gwilliam, Factorization Algebras in Quantum Field Theory; A. Beilinson, V. Drinfeld, Chiral Algebras; D. Ayala, J. Francis, Factorization homology of topological manifolds
+@ batalin-vilkovisky-formalism
+needs: brst-cohomology derived-critical-locus

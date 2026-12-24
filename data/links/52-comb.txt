@@ -1,0 +1,233 @@
+@ enumerative-combinatorics
+read: R. P. Stanley, Enumerative Combinatorics, vol. 1 and 2; M. Aigner, A Course in Enumeration
+@ generating-function
+needs: power-series
+@ binomial-coefficient
+lean: Nat.choose
+@ catalan-numbers
+needs: generating-function binomial-coefficient
+lean: catalan
+@ fibonacci-numbers
+needs: generating-function
+lean: Nat.fib
+@ inclusion-exclusion-principle
+lean: Finset.inclusion_exclusion_card_biUnion
+@ polya-enumeration-theorem
+needs: group-action
+@ lagrange-inversion
+needs: power-series
+@ matrix-tree-theorem
+needs: graph-laplacian tree determinant
+@ pigeonhole-principle
+lean: Fintype.exists_ne_map_eq_of_card_lt
+@ stirling-and-bell-numbers
+needs: generating-function
+lean: Nat.stirlingSecond, Nat.bell
+@ permutation-pattern
+needs: symmetric-group catalan-numbers
+@ plane-partition
+needs: young-diagram generating-function
+@ algebraic-combinatorics
+read: W. Fulton, Young Tableaux; R. P. Stanley, Algebraic Combinatorics: Walks, Trees, Tableaux, and More; B. E. Sagan, The Symmetric Group
+@ young-tableau
+needs: young-diagram
+lean: SemistandardYoungTableau
+@ robinson-schensted-knuth-correspondence
+needs: young-tableau
+@ association-scheme
+needs: adjacency-matrix
+@ simplicial-complex-and-face-ring
+needs: polynomial-ring cohen-macaulay-ring
+lean: AbstractSimplicialComplex
+@ symmetric-functions
+read: I. G. Macdonald, Symmetric Functions and Hall Polynomials; R. P. Stanley, Enumerative Combinatorics, vol. 2, ch. 7
+@ schur-function
+needs: young-tableau symmetric-function determinant
+@ littlewood-richardson-rule
+needs: schur-function
+@ macdonald-polynomial
+needs: schur-function symmetric-function
+@ horns-problem
+needs: littlewood-richardson-rule eigenvalue
+@ analytic-combinatorics
+read: P. Flajolet, R. Sedgewick, Analytic Combinatorics; R. Pemantle, M. C. Wilson, Analytic Combinatorics in Several Variables
+@ singularity-analysis
+needs: generating-function analytic-continuation gamma-function
+@ graph-theory
+read: R. Diestel, Graph Theory; J. A. Bondy, U. S. R. Murty, Graph Theory
+@ graph
+lean: SimpleGraph
+@ tree
+needs: graph
+lean: SimpleGraph.IsTree
+@ planar-graph
+needs: graph
+@ chromatic-number
+needs: graph
+lean: SimpleGraph.chromaticNumber
+@ halls-marriage-theorem
+needs: matching-in-a-graph
+lean: Finset.all_card_le_biUnion_card_iff_exists_injective
+@ hamiltonian-cycle
+needs: graph
+lean: SimpleGraph.IsHamiltonian
+@ perfect-graph
+needs: chromatic-number
+@ tutte-polynomial
+needs: graph
+@ hadwigers-conjecture
+needs: chromatic-number graph-minor
+@ reconstruction-conjecture
+needs: graph
+@ cayley-graph
+needs: graph group-action
+lean: SimpleGraph.mulCayley
+@ mengers-theorem
+needs: graph
+@ graph-homomorphism
+needs: graph
+lean: SimpleGraph.Hom
+@ cycle-double-cover-conjecture
+needs: graph
+@ crossing-number
+needs: planar-graph
+@ structural-graph-theory
+read: R. Diestel, Graph Theory, ch. 12; L. Lovász, Graph Minor Theory
+@ graph-minor-theorem
+needs: graph-minor well-quasi-order
+@ extremal-combinatorics
+read: B. Bollobás, Extremal Graph Theory; S. Jukna, Extremal Combinatorics; Y. Zhao, Graph Theory and Additive Combinatorics
+@ turans-theorem
+needs: extremal-number
+lean: SimpleGraph.isTuranMaximal_iff_nonempty_iso_turanGraph
+@ szemeredis-regularity-lemma
+needs: regular-pair
+lean: szemeredi_regularity
+@ erdos-ko-rado-theorem
+needs: binomial-coefficient
+lean: Finset.erdos_ko_rado
+@ ramsey-theory
+read: R. L. Graham, B. L. Rothschild, J. H. Spencer, Ramsey Theory
+@ van-der-waerdens-theorem
+lean: Combinatorics.exists_mono_homothetic_copy
+@ hales-jewett-theorem
+lean: Combinatorics.Line.exists_mono_in_high_dimension
+@ additive-combinatorics
+read: T. Tao, V. Vu, Additive Combinatorics; M. B. Nathanson, Additive Number Theory: Inverse Problems and the Geometry of Sumsets
+@ green-tao-theorem
+needs: szemeredis-theorem prime-number
+@ freimans-theorem
+needs: sumset generalised-arithmetic-progression
+@ gowers-norms
+needs: fourier-transform nilsequence
+@ cap-set-problem
+needs: finite-field
+@ sum-product-conjecture
+needs: sumset
+@ probabilistic-combinatorics
+read: N. Alon, J. H. Spencer, The Probabilistic Method
+@ lovasz-local-lemma
+needs: independence
+@ entropy-method
+needs: shannon-entropy
+@ kahn-kalai-conjecture
+needs: threshold-function first-moment-method
+@ random-graphs
+read: B. Bollobás, Random Graphs; S. Janson, T. Łuczak, A. Ruciński, Random Graphs; R. van der Hofstad, Random Graphs and Complex Networks
+@ giant-component
+needs: erdos-renyi-random-graph
+@ rado-graph
+needs: graph
+@ graph-limits
+read: L. Lovász, Large Networks and Graph Limits
+@ graphon
+needs: graph lebesgue-measure
+@ sidorenkos-conjecture
+needs: homomorphism-density bipartite-graph
+@ spectral-graph-theory
+read: F. R. K. Chung, Spectral Graph Theory; A. E. Brouwer, W. H. Haemers, Spectra of Graphs; S. Hoory, N. Linial, A. Wigderson, Expander graphs and their applications
+@ graph-laplacian
+needs: graph eigenvalue
+lean: SimpleGraph.lapMatrix
+@ ramanujan-graph
+needs: adjacency-matrix
+@ kadison-singer-problem
+needs: c-algebra
+@ matroid-theory
+read: J. Oxley, Matroid Theory
+@ matroid
+needs: vector-space
+lean: Matroid
+@ rotas-conjecture
+needs: representable-matroid matroid-minor
+@ lorentzian-polynomial
+needs: matroid polynomial-ring sylvesters-law-of-inertia
+@ design-theory
+read: T. Beth, D. Jungnickel, H. Lenz, Design Theory; J. H. van Lint, R. M. Wilson, A Course in Combinatorics
+@ steiner-system
+needs: block-design
+@ hadamard-matrix
+needs: determinant
+lean: Matrix.IsHadamard
+@ finite-geometry
+read: P. Dembowski, Finite Geometries; J. W. P. Hirschfeld, Projective Geometries over Finite Fields; S. Ball, Finite Geometry and Combinatorial Applications
+@ projective-plane-of-order-n
+lean: Configuration.ProjectivePlane, Configuration.ProjectivePlane.order
+@ incidence-geometry
+read: L. Guth, Polynomial Methods in Combinatorics; A. Sheffer, Polynomial Methods and Incidence Theory
+@ szemeredi-trotter-theorem
+needs: point-line-incidence
+@ combinatorial-nullstellensatz
+needs: polynomial-ring
+lean: MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
+@ order-theory
+read: B. A. Davey, H. A. Priestley, Introduction to Lattices and Order; G. Birkhoff, Lattice Theory
+@ partially-ordered-set
+lean: PartialOrder
+@ dilworths-theorem
+needs: partially-ordered-set
+@ lattice-order
+needs: partially-ordered-set
+lean: Lattice
+@ boolean-algebra
+needs: distributive-lattice
+lean: BooleanAlgebra
+@ knaster-tarski-theorem
+needs: complete-lattice
+lean: OrderHom.lfp, fixedPoints.completeLattice
+@ polytopes
+read: G. M. Ziegler, Lectures on Polytopes; B. Grünbaum, Convex Polytopes
+@ regular-polytope
+needs: convex-polytope group-action
+@ eulers-polyhedron-formula
+needs: convex-polytope
+@ ehrhart-polynomial
+needs: convex-polytope lattice
+@ associahedron
+needs: convex-polytope catalan-numbers
+@ topological-combinatorics
+read: J. Matoušek, Using the Borsuk–Ulam Theorem; D. Kozlov, Combinatorial Algebraic Topology; A. Björner, Topological Methods, in Handbook of Combinatorics
+@ kneser-graph
+needs: chromatic-number
+@ sperners-lemma
+needs: simplicial-complex-and-face-ring
+@ tverbergs-theorem
+needs: convex-polytope
+@ combinatorial-game-theory
+read: J. H. Conway, On Numbers and Games; E. R. Berlekamp, J. H. Conway, R. K. Guy, Winning Ways for your Mathematical Plays; A. N. Siegel, Combinatorial Game Theory
+@ surreal-numbers
+needs: disjunctive-sum-of-games ordinal-number
+@ combinatorics-on-words
+read: M. Lothaire, Combinatorics on Words; J.-P. Allouche, J. Shallit, Automatic Sequences
+@ thue-morse-sequence
+needs: morphic-word
+@ sturmian-word
+needs: word-over-an-alphabet morse-hedlund-theorem
+@ tilings
+read: B. Grünbaum, G. C. Shephard, Tilings and Patterns; M. Baake, U. Grimm, Aperiodic Order, vol. 1
+@ penrose-tiling
+needs: tiling-of-the-plane substitution-tiling
+@ einstein-tile
+needs: tiling-of-the-plane
+@ domino-problem
+needs: wang-tile halting-problem

@@ -1,0 +1,200 @@
+# numerical-analysis
+@ numerical-analysis
+read: E. Süli, D. F. Mayers, An Introduction to Numerical Analysis; E. Hairer, S. P. Nørsett, G. Wanner, Solving Ordinary Differential Equations I; J. Stoer, R. Bulirsch, Introduction to Numerical Analysis
+@ runge-kutta-methods
+needs: euler-method
+@ condition-number
+needs: derivative
+@ interpolation
+needs: polynomial-ring
+lean: Lagrange.interpolate
+@ gaussian-quadrature
+needs: orthogonal-polynomial-sequence interpolation
+@ monte-carlo-integration
+needs: law-of-large-numbers central-limit-theorem
+@ symplectic-integrator
+needs: hamiltons-equations euler-method
+@ interval-arithmetic
+needs: floating-point-arithmetic
+@ bisection-and-brents-method
+needs: intermediate-value-theorem
+@ finite-difference-method
+needs: taylors-theorem
+@ fixed-point-iteration
+needs: derivative banach-fixed-point-theorem
+# numerical-linear-algebra
+@ numerical-linear-algebra
+read: L. N. Trefethen, D. Bau, Numerical Linear Algebra; G. H. Golub, C. F. Van Loan, Matrix Computations; N. J. Higham, Accuracy and Stability of Numerical Algorithms
+@ qr-algorithm
+needs: qr-decomposition eigenvalue
+@ conjugate-gradient-method
+needs: krylov-subspace
+@ krylov-subspace
+needs: vector-space eigenvalue
+# numerical-pde
+@ numerical-pde
+read: S. C. Brenner, L. R. Scott, The Mathematical Theory of Finite Element Methods; R. J. LeVeque, Finite Volume Methods for Hyperbolic Problems; D. N. Arnold, Finite Element Exterior Calculus
+@ finite-element-method
+needs: galerkin-method finite-element weak-solution
+@ cfl-condition
+needs: finite-difference-method wave-equation
+@ multigrid-method
+needs: jacobi-and-gauss-seidel-methods finite-element-method
+# convex-optimization
+@ convex-optimization
+read: S. Boyd, L. Vandenberghe, Convex Optimization; Y. Nesterov, Lectures on Convex Optimization; A. Ben-Tal, A. Nemirovski, Lectures on Modern Convex Optimization
+@ kkt-conditions
+needs: lagrange-multiplier-rule convex-optimisation-problem
+@ semidefinite-programming
+needs: conic-programming
+@ lagrange-duality
+needs: convex-optimisation-problem
+@ interior-point-method
+needs: self-concordant-function newtons-method
+@ sum-of-squares-hierarchy
+needs: semidefinite-programming
+@ stochastic-gradient-descent
+needs: gradient-descent conditional-expectation
+@ subgradient-method
+needs: subdifferential
+@ alternating-projections
+needs: hilbert-space
+@ ellipsoid-method
+needs: convex-optimisation-problem
+# linear-integer-programming
+@ linear-integer-programming
+read: A. Schrijver, Theory of Linear and Integer Programming; B. Korte, J. Vygen, Combinatorial Optimization: Theory and Algorithms; M. Conforti, G. Cornuéjols, G. Zambelli, Integer Programming
+@ simplex-algorithm
+needs: linear-programme
+@ linear-programming-duality
+needs: linear-programme
+@ travelling-salesman-problem
+needs: hamiltonian-cycle np-completeness
+@ totally-unimodular-matrix
+needs: determinant integer-programme
+lean: Matrix.IsTotallyUnimodular
+@ branch-and-bound
+needs: integer-programme
+# control-theory
+@ control-theory
+read: E. D. Sontag, Mathematical Control Theory; A. A. Agrachev, Y. L. Sachkov, Control Theory from the Geometric Viewpoint; J.-M. Coron, Control and Nonlinearity
+@ pontryagins-maximum-principle
+needs: euler-lagrange-equation ode
+@ controllability
+needs: linear-control-system
+@ linear-quadratic-regulator
+needs: linear-control-system feedback-stabilisation
+@ feedback-stabilisation
+needs: controllability
+@ transfer-function
+needs: linear-control-system
+# stochastic-control
+@ stochastic-control
+read: W. H. Fleming, H. M. Soner, Controlled Markov Processes and Viscosity Solutions; J. Yong, X. Y. Zhou, Stochastic Controls; R. Carmona, F. Delarue, Probabilistic Theory of Mean Field Games with Applications
+@ hamilton-jacobi-bellman-equation
+needs: controlled-diffusion viscosity-solutions
+@ reinforcement-learning
+needs: markov-decision-process
+# game-theory
+@ game-theory
+read: M. J. Osborne, A. Rubinstein, A Course in Game Theory; M. Maschler, E. Solan, S. Zamir, Game Theory; D. Fudenberg, J. Tirole, Game Theory
+@ nash-equilibrium
+needs: normal-form-game
+@ minimax-theorem
+needs: normal-form-game
+lean: Sion.minimax
+@ shapley-value
+needs: symmetric-group
+@ prisoners-dilemma
+needs: nash-equilibrium
+@ evolutionarily-stable-strategy
+needs: nash-equilibrium
+@ correlated-equilibrium
+needs: nash-equilibrium
+@ bayesian-game
+needs: nash-equilibrium conditional-expectation
+@ extensive-form-game
+needs: nash-equilibrium tree
+# social-choice
+@ social-choice
+read: F. Brandt et al. (eds.), Handbook of Computational Social Choice; N. Nisan et al. (eds.), Algorithmic Game Theory; A. E. Roth, M. A. O. Sotomayor, Two-Sided Matching
+@ arrows-impossibility-theorem
+needs: social-choice-function
+@ gale-shapley-algorithm
+needs: matching-and-assignment partially-ordered-set
+@ vickrey-clarke-groves-mechanism
+needs: strategy-proof-mechanism
+# mathematical-finance
+@ mathematical-finance
+read: H. Föllmer, A. Schied, Stochastic Finance; F. Delbaen, W. Schachermayer, The Mathematics of Arbitrage; I. Karatzas, S. E. Shreve, Methods of Mathematical Finance
+@ black-scholes-formula
+needs: equivalent-martingale-measure stochastic-differential-equation normal-distribution
+@ fundamental-theorem-of-asset-pricing
+needs: arbitrage equivalent-martingale-measure
+# queueing-theory
+@ queueing-theory
+read: S. Asmussen, Applied Probability and Queues; F. P. Kelly, Reversibility and Stochastic Networks; W. Whitt, Stochastic-Process Limits
+@ littles-law
+needs: stochastic-processes
+@ m-m-1-queue
+needs: poisson-process stationary-distribution
+# mathematical-biology
+@ mathematical-biology
+read: J. D. Murray, Mathematical Biology; R. Durrett, Probability Models for DNA Sequence Evolution; M. Feinberg, Foundations of Chemical Reaction Network Theory
+@ lotka-volterra-equations
+needs: ode
+@ sir-model
+needs: ode
+@ turing-pattern
+needs: reaction-diffusion-equation
+@ kingmans-coalescent
+needs: poisson-process markov-chains
+@ hodgkin-huxley-equations
+needs: ode
+@ chemical-reaction-network
+needs: ode graph
+@ phylogenetic-tree
+needs: tree metric-space
+# network-science
+@ network-science
+read: R. van der Hofstad, Random Graphs and Complex Networks; M. Newman, Networks; R. Durrett, Random Graph Dynamics
+@ preferential-attachment
+needs: power-law-degree-distribution
+@ small-world-network
+needs: clustering-coefficient
+# signal-processing
+@ signal-processing
+read: S. Foucart, H. Rauhut, A Mathematical Introduction to Compressive Sensing; S. Mallat, A Wavelet Tour of Signal Processing; A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing
+@ nyquist-shannon-sampling-theorem
+needs: fourier-transform lp-space
+@ compressed-sensing
+needs: convex-optimisation-problem normal-distribution
+@ discrete-cosine-transform
+needs: discrete-fourier-transform orthogonal-group
+# theory-deep-learning
+@ theory-deep-learning
+read: P. L. Bartlett, A. Montanari, A. Rakhlin, Deep learning: a statistical viewpoint; R. DeVore, B. Hanin, G. Petrova, Neural network approximation; M. Anthony, P. L. Bartlett, Neural Network Learning: Theoretical Foundations
+@ universal-approximation-theorem
+needs: feedforward-neural-network uniform-convergence
+@ backpropagation
+needs: feedforward-neural-network derivative
+@ neural-tangent-kernel
+needs: feedforward-neural-network kernel-method gradient-descent
+@ transformer
+needs: feedforward-neural-network
+@ double-descent
+needs: least-squares
+@ kernel-method
+needs: reproducing-kernel-hilbert-space
+@ diffusion-model
+needs: stochastic-differential-equation ornstein-uhlenbeck-process
+# continuum-mechanics
+@ continuum-mechanics
+read: P. G. Ciarlet, Mathematical Elasticity; M. E. Gurtin, An Introduction to Continuum Mechanics; S. Müller, Variational models for microstructure and phase transitions
+@ cauchy-stress-theorem
+needs: deformation-gradient
+# data-assimilation
+@ data-assimilation
+read: K. Law, A. Stuart, K. Zygalakis, Data Assimilation: A Mathematical Introduction; A. Bain, D. Crisan, Fundamentals of Stochastic Filtering; S. Reich, C. Cotter, Probabilistic Forecasting and Bayesian Data Assimilation
+@ kalman-filter
+needs: bayesian-filtering-recursion normal-distribution

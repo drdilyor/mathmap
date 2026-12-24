@@ -1,0 +1,321 @@
+# linear-algebra
+@ linear-algebra
+read: P. R. Halmos, Finite-Dimensional Vector Spaces; S. Axler, Linear Algebra Done Right; R. A. Horn and C. R. Johnson, Matrix Analysis
+@ vector-space
+needs: field
+@ determinant
+needs: linear-map symmetric-group
+lean: Matrix.det, LinearMap.det
+@ eigenvalue
+needs: linear-map
+lean: Module.End.HasEigenvalue
+@ jordan-normal-form
+needs: eigenvalue algebraic-closure
+@ singular-value-decomposition
+needs: spectral-theorem inner-product-space
+@ tensor-product
+needs: linear-map
+lean: TensorProduct
+@ exterior-algebra
+needs: tensor-algebra
+lean: ExteriorAlgebra
+@ spectral-theorem
+needs: inner-product-space eigenvalue
+@ cayley-hamilton-theorem
+needs: characteristic-polynomial
+lean: Matrix.aeval_self_charpoly, LinearMap.aeval_self_charpoly
+@ perron-frobenius-theorem
+needs: eigenvalue
+# group-theory
+@ group-theory
+read: J. J. Rotman, An Introduction to the Theory of Groups; D. J. S. Robinson, A Course in the Theory of Groups
+@ group
+lean: Group
+@ normal-subgroup
+needs: group-homomorphism
+lean: Subgroup.Normal
+@ group-action
+needs: group-homomorphism
+lean: MulAction
+@ sylow-theorems
+needs: lagranges-theorem conjugacy-class
+lean: Sylow, Sylow.exists_subgroup_card_pow_prime
+@ symmetric-group
+needs: group
+lean: Equiv.Perm, alternatingGroup.isSimpleGroup
+@ solvable-group
+needs: normal-subgroup
+lean: IsSolvable
+@ nilpotent-group
+needs: normal-subgroup commutator-subgroup
+lean: Group.IsNilpotent
+@ free-group
+needs: group-homomorphism
+lean: FreeGroup
+@ semidirect-product
+needs: normal-subgroup group-homomorphism
+lean: SemidirectProduct
+@ homomorphism-theorem
+needs: normal-subgroup
+lean: QuotientGroup.quotientKerEquivRange
+@ conjugacy-class
+needs: group-action
+lean: ConjClasses, IsConj
+@ commutator-subgroup
+needs: normal-subgroup
+lean: commutator
+@ rubiks-cube-group
+needs: symmetric-group
+# ring-theory
+@ ring-theory
+read: T. Y. Lam, Lectures on Modules and Rings; F. W. Anderson and K. R. Fuller, Rings and Categories of Modules; S. Lang, Algebra
+@ ideal
+needs: ring
+lean: Ideal
+@ principal-ideal-domain
+needs: ideal integral-domain
+lean: IsPrincipalIdealRing
+@ unique-factorisation-domain
+needs: integral-domain polynomial-ring
+lean: UniqueFactorizationMonoid
+@ modules-over-a-pid
+needs: principal-ideal-domain free-module
+lean: Module.equiv_free_prod_directSum
+@ projective-module
+needs: free-module
+@ morita-equivalence
+needs: projective-module equivalence-of-categories
+lean: MoritaEquivalence, IsMoritaEquivalent
+@ localisation
+needs: ideal module
+lean: IsLocalization
+@ polynomial-ring
+needs: ring
+lean: Polynomial
+@ tensor-algebra
+needs: tensor-product associative-algebra
+lean: TensorAlgebra
+@ flat-module
+needs: module tensor-product exact-sequence
+lean: Module.Flat
+# galois-theory
+@ galois-theory
+read: D. A. Cox, Galois Theory; J. S. Milne, Fields and Galois Theory; E. Artin, Galois Theory
+@ finite-field
+needs: splitting-field cyclic-group
+lean: GaloisField
+@ algebraic-closure
+needs: field-extension
+lean: AlgebraicClosure, IsAlgClosure
+@ insolvability-of-the-quintic
+needs: solvability-by-radicals symmetric-group
+lean: AbelRuffini.exists_not_solvable_by_rad
+@ inverse-galois-problem
+needs: galois-extension
+@ kummer-theory
+needs: galois-extension
+@ transcendence-degree
+needs: field-extension
+lean: Algebra.trdeg, IsTranscendenceBasis
+@ ruler-and-compass-constructions
+needs: field-extension
+@ primitive-element-theorem
+needs: separable-extension
+lean: Field.exists_primitive_element
+@ differential-galois-group
+needs: picard-vessiot-extension algebraic-groups
+# commutative-algebra
+@ commutative-algebra
+read: M. F. Atiyah and I. G. Macdonald, Introduction to Commutative Algebra; H. Matsumura, Commutative Ring Theory; D. Eisenbud, Commutative Algebra with a View Toward Algebraic Geometry
+@ hilberts-nullstellensatz
+needs: polynomial-ring radical-of-an-ideal algebraic-closure
+lean: MvPolynomial.vanishingIdeal_zeroLocus_eq_radical
+@ krull-dimension
+needs: prime-ideal
+lean: ringKrullDim
+@ dedekind-domain
+needs: noetherian-ring integral-closure krull-dimension
+lean: IsDedekindDomain
+@ nakayamas-lemma
+needs: local-ring module
+lean: Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+@ regular-local-ring
+needs: noetherian-ring local-ring krull-dimension
+lean: IsRegularLocalRing
+@ cohen-macaulay-ring
+needs: depth-of-a-module krull-dimension
+@ noether-normalisation
+needs: polynomial-ring module krull-dimension
+lean: exists_integral_inj_algHom_of_fg
+@ primary-decomposition
+needs: noetherian-ring radical-of-an-ideal
+lean: Submodule.isLasker
+@ integral-closure
+needs: polynomial-ring
+lean: integralClosure, IsIntegralClosure
+@ gorenstein-ring
+needs: noetherian-ring injective-module local-ring
+@ completion
+needs: ideal limit-and-colimit
+lean: AdicCompletion
+@ tight-closure
+needs: noetherian-ring prime-ideal
+@ syzygy
+needs: free-module graded-ring
+# noncommutative-rings
+@ noncommutative-rings
+read: T. Y. Lam, A First Course in Noncommutative Rings; J. C. McConnell and J. C. Robson, Noncommutative Noetherian Rings
+@ artin-wedderburn-theorem
+needs: semisimple-module division-ring
+lean: IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing
+@ weyl-algebra
+needs: associative-algebra
+@ group-ring
+needs: associative-algebra group
+lean: MonoidAlgebra
+@ division-ring
+needs: ring
+lean: DivisionRing
+@ jacobson-radical
+needs: ideal
+lean: Ring.jacobson
+# finite-groups
+@ finite-groups
+read: M. Aschbacher, Finite Group Theory; I. M. Isaacs, Finite Group Theory; R. A. Wilson, The Finite Simple Groups
+@ classification-of-finite-simple-groups
+needs: simple-group finite-groups-of-lie-type
+@ sporadic-groups
+needs: classification-of-finite-simple-groups
+@ monster-group
+needs: sporadic-groups
+@ mathieu-groups
+needs: simple-group group-action
+@ p-group
+needs: lagranges-theorem nilpotent-group
+lean: IsPGroup
+@ fusion-system
+needs: sylow-theorems p-group functor
+# combinatorial-group-theory
+@ combinatorial-group-theory
+read: R. C. Lyndon and P. E. Schupp, Combinatorial Group Theory; W. Magnus, A. Karrass and D. Solitar, Combinatorial Group Theory; J.-P. Serre, Trees
+@ word-problem-for-groups
+needs: group-presentation halting-problem
+@ bass-serre-theory
+needs: amalgamated-free-product hnn-extension group-action tree
+@ burnside-problem
+needs: free-group
+@ tarski-monster
+needs: cyclic-group
+# geometric-group-theory
+@ geometric-group-theory
+read: C. Druţu and M. Kapovich, Geometric Group Theory; M. R. Bridson and A. Haefliger, Metric Spaces of Non-Positive Curvature; C. Löh, Geometric Group Theory: An Introduction
+@ hyperbolic-group
+needs: word-metric cayley-graph
+@ amenable-group
+needs: group
+@ kazhdans-property-t
+needs: unitary-representations
+@ quasi-isometry
+needs: metric-space
+@ gromovs-polynomial-growth-theorem
+needs: growth-of-a-group nilpotent-group
+@ thompsons-group-f
+needs: group-presentation
+@ cat-0-cube-complex
+needs: cw-complex fundamental-group
+# profinite-groups
+@ profinite-groups
+read: L. Ribes and P. Zalesskii, Profinite Groups; J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, Analytic Pro-p Groups; J. S. Wilson, Profinite Groups
+@ absolute-galois-group
+needs: krull-topology separable-extension
+lean: Field.absoluteGaloisGroup
+# coxeter-groups
+@ coxeter-groups
+read: J. E. Humphreys, Reflection Groups and Coxeter Groups; N. Bourbaki, Lie Groups and Lie Algebras, ch. 4–6; A. Björner and F. Brenti, Combinatorics of Coxeter Groups
+@ root-system
+needs: inner-product-space
+lean: RootPairing
+@ dynkin-diagram
+needs: root-system graph
+@ e8-lattice
+needs: unimodular-lattice root-system
+@ bruhat-order
+needs: length-function-of-a-coxeter-group partially-ordered-set
+@ tits-building
+needs: coxeter-group parabolic-subgroup-of-a-coxeter-group
+# brauer-groups
+@ brauer-groups
+read: P. Gille and T. Szamuely, Central Simple Algebras and Galois Cohomology; R. S. Pierce, Associative Algebras
+@ quaternion-algebra
+needs: associative-algebra
+lean: QuaternionAlgebra
+@ albert-brauer-hasse-noether-theorem
+needs: cyclic-algebra number-field local-field
+# quadratic-forms
+@ quadratic-forms
+read: T. Y. Lam, Introduction to Quadratic Forms over Fields; J.-P. Serre, A Course in Arithmetic; O. T. O'Meara, Introduction to Quadratic Forms
+@ hasse-minkowski-theorem
+needs: isotropic-quadratic-form p-adic-numbers
+@ sylvesters-law-of-inertia
+needs: quadratic-form
+@ clifford-algebra
+needs: quadratic-form tensor-algebra
+lean: CliffordAlgebra
+@ leech-lattice
+needs: unimodular-lattice
+# valuation-theory
+@ valuation-theory
+read: A. J. Engler and A. Prestel, Valued Fields; O. Endler, Valuation Theory
+@ hensels-lemma
+needs: discrete-valuation-ring completion
+@ puiseux-series
+needs: algebraic-closure valuation
+# semigroup-theory
+@ semigroup-theory
+read: J. M. Howie, Fundamentals of Semigroup Theory; A. H. Clifford and G. B. Preston, The Algebraic Theory of Semigroups; J. Rhodes and B. Steinberg, The q-theory of Finite Semigroups
+@ monoid
+needs: semigroup
+lean: Monoid
+# universal-algebra
+@ universal-algebra
+read: S. Burris and H. P. Sankappanavar, A Course in Universal Algebra; C. Bergman, Universal Algebra: Fundamentals and Selected Topics
+@ birkhoffs-variety-theorem
+needs: variety-of-algebras subdirectly-irreducible-algebra
+# hopf-algebras
+@ hopf-algebras
+read: M. E. Sweedler, Hopf Algebras; S. Montgomery, Hopf Algebras and Their Actions on Rings; D. E. Radford, Hopf Algebras
+@ steenrod-algebra
+needs: hopf-algebra steenrod-squares
+@ affine-group-scheme
+needs: hopf-algebra functor
+# nonassociative-algebras
+@ nonassociative-algebras
+read: R. D. Schafer, An Introduction to Nonassociative Algebras; K. McCrimmon, A Taste of Jordan Algebras; T. A. Springer and F. D. Veldkamp, Octonions, Jordan Algebras and Exceptional Groups
+@ octonions
+needs: alternative-algebra
+@ jordan-algebra
+needs: nonassociative-algebra
+lean: IsCommJordan
+@ quandle
+needs: group
+lean: Quandle
+# differential-algebra
+@ differential-algebra
+read: M. van der Put and M. F. Singer, Galois Theory of Linear Differential Equations; E. R. Kolchin, Differential Algebra and Algebraic Groups; M. Bronstein, Symbolic Integration I: Transcendental Functions
+@ liouvilles-theorem-on-integration
+needs: differential-field
+# computational-algebra
+@ computational-algebra
+read: D. A. Cox, J. Little and D. O'Shea, Ideals, Varieties, and Algorithms; J. von zur Gathen and J. Gerhard, Modern Computer Algebra
+@ grobner-basis
+needs: monomial-order multivariate-division-algorithm
+@ buchbergers-algorithm
+needs: buchbergers-criterion hilberts-basis-theorem
+@ resultant
+needs: polynomial-ring algebraic-closure
+lean: Polynomial.resultant
+# cluster-algebras
+@ cluster-algebras
+read: S. Fomin, L. Williams and A. Zelevinsky, Introduction to Cluster Algebras; R. J. Marsh, Lecture Notes on Cluster Algebras
+@ laurent-phenomenon
+needs: seed-of-a-cluster-algebra

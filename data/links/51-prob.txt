@@ -1,0 +1,226 @@
+@ probability-theory
+read: R. Durrett, Probability: Theory and Examples; O. Kallenberg, Foundations of Modern Probability; P. Billingsley, Probability and Measure
+@ stochastic-processes
+read: D. Williams, Probability with Martingales; D. Revuz and M. Yor, Continuous Martingales and Brownian Motion
+@ brownian-motion
+read: P. Mörters and Y. Peres, Brownian Motion
+@ markov-chains
+read: D. Levin and Y. Peres, Markov Chains and Mixing Times; J. Norris, Markov Chains
+@ stochastic-calculus
+read: J.-F. Le Gall, Brownian Motion, Martingales, and Stochastic Calculus; I. Karatzas and S. Shreve, Brownian Motion and Stochastic Calculus
+@ malliavin-calculus
+read: D. Nualart, The Malliavin Calculus and Related Topics; I. Nourdin and G. Peccati, Normal Approximations with Malliavin Calculus; S. Janson, Gaussian Hilbert Spaces
+@ levy-processes
+read: J. Bertoin, Lévy Processes; K. Sato, Lévy Processes and Infinitely Divisible Distributions; K. Athreya and P. Ney, Branching Processes
+@ large-deviations
+read: A. Dembo and O. Zeitouni, Large Deviations Techniques and Applications; F. den Hollander, Large Deviations
+@ concentration-of-measure
+read: S. Boucheron, G. Lugosi and P. Massart, Concentration Inequalities; M. Ledoux, The Concentration of Measure Phenomenon
+@ random-matrix-theory
+read: G. Anderson, A. Guionnet and O. Zeitouni, An Introduction to Random Matrices; T. Tao, Topics in Random Matrix Theory; M. L. Mehta, Random Matrices
+@ free-probability
+read: A. Nica and R. Speicher, Lectures on the Combinatorics of Free Probability; J. Mingo and R. Speicher, Free Probability and Random Matrices
+@ percolation
+read: G. Grimmett, Percolation; H. Duminil-Copin, Introduction to Bernoulli percolation (lecture notes)
+@ sle
+read: G. Lawler, Conformally Invariant Processes in the Plane; N. Berestycki and J. Norris, Lectures on Schramm–Loewner Evolution
+@ gaussian-free-field
+read: S. Sheffield, Gaussian free fields for mathematicians; R. Rhodes and V. Vargas, Gaussian multiplicative chaos and applications: a review; N. Berestycki and E. Powell, Gaussian Free Field and Liouville Quantum Gravity
+@ interacting-particles
+read: T. Liggett, Interacting Particle Systems; C. Kipnis and C. Landim, Scaling Limits of Interacting Particle Systems
+@ kpz-universality
+read: I. Corwin, The Kardar–Parisi–Zhang equation and universality class; D. Romik, The Surprising Mathematics of Longest Increasing Subsequences
+@ rough-paths
+read: P. Friz and M. Hairer, A Course on Rough Paths; P. Friz and N. Victoir, Multidimensional Stochastic Processes as Rough Paths
+@ spdes
+read: G. Da Prato and J. Zabczyk, Stochastic Equations in Infinite Dimensions; M. Hairer, An Introduction to Stochastic PDEs (lecture notes)
+@ random-walks-groups
+read: W. Woess, Random Walks on Infinite Graphs and Groups; R. Lyons and Y. Peres, Probability on Trees and Networks
+@ mathematical-statistics
+read: A. van der Vaart, Asymptotic Statistics; E. Lehmann and G. Casella, Theory of Point Estimation; E. Lehmann and J. Romano, Testing Statistical Hypotheses
+@ bayesian-statistics
+read: A. Gelman et al., Bayesian Data Analysis; C. Robert, The Bayesian Choice; S. Ghosal and A. van der Vaart, Fundamentals of Nonparametric Bayesian Inference
+@ high-dimensional-statistics
+read: M. Wainwright, High-Dimensional Statistics: A Non-Asymptotic Viewpoint; R. Vershynin, High-Dimensional Probability
+@ empirical-processes
+read: A. van der Vaart and J. Wellner, Weak Convergence and Empirical Processes; S. Shalev-Shwartz and S. Ben-David, Understanding Machine Learning
+@ causal-inference
+read: J. Pearl, Causality; S. Lauritzen, Graphical Models; G. Imbens and D. Rubin, Causal Inference for Statistics, Social, and Biomedical Sciences
+
+@ probability-space
+needs: sigma-algebra
+lean: MeasureTheory.IsProbabilityMeasure
+@ independence
+needs: probability-space
+lean: ProbabilityTheory.iIndep, ProbabilityTheory.iIndepFun
+@ conditional-expectation
+needs: probability-space radon-nikodym-theorem
+lean: MeasureTheory.condExp
+@ central-limit-theorem
+needs: independence normal-distribution convergence-in-distribution
+lean: ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+@ law-of-large-numbers
+needs: independence
+lean: ProbabilityTheory.strong_law_ae
+@ characteristic-function
+needs: probability-space convergence-in-distribution
+lean: MeasureTheory.charFun, MeasureTheory.tendstoInDistribution_iff_tendsto_charFun
+@ borel-cantelli-lemma
+needs: independence
+lean: MeasureTheory.measure_limsup_atTop_eq_zero, ProbabilityTheory.measure_limsup_eq_one
+@ bayess-theorem
+needs: probability-space
+lean: ProbabilityTheory.cond_eq_inv_mul_cond_mul
+@ normal-distribution
+needs: probability-space
+lean: ProbabilityTheory.gaussianReal
+@ stable-distribution
+needs: independence convergence-in-distribution
+@ de-finettis-theorem
+needs: independence
+@ convergence-in-distribution
+needs: probability-space
+lean: MeasureTheory.TendstoInDistribution, isCompact_closure_of_isTightMeasureSet
+@ moment-problem
+needs: probability-space
+@ kolmogorovs-zero-one-law
+needs: independence sigma-algebra
+lean: ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup_atTop
+@ steins-method
+needs: normal-distribution convergence-in-distribution
+@ polya-urn
+needs: martingale
+@ martingale
+needs: conditional-expectation filtered-probability-space
+lean: MeasureTheory.Martingale
+@ stopping-time
+needs: filtered-probability-space martingale
+lean: MeasureTheory.IsStoppingTime
+@ poisson-process
+needs: independence point-process
+@ stationary-gaussian-process
+needs: gaussian-process bochners-theorem ergodicity
+@ determinantal-point-process
+needs: point-process determinant trace-class-operator
+@ optimal-stopping
+needs: stopping-time martingale
+@ branching-random-walk
+needs: galton-watson-process
+@ renewal-theory
+needs: independence
+@ hidden-markov-model
+needs: transition-matrix conditional-expectation
+@ donskers-theorem
+needs: wiener-measure convergence-in-distribution central-limit-theorem
+@ recurrence-and-transience
+needs: independence
+@ local-time
+needs: wiener-measure
+@ stationary-distribution
+needs: transition-matrix
+lean: ProbabilityTheory.Kernel.Invariant
+@ metropolis-hastings-algorithm
+needs: stationary-distribution
+@ coupling
+needs: transition-matrix
+@ mixing-time
+needs: stationary-distribution transition-matrix
+@ itos-formula
+needs: ito-integral semimartingale quadratic-variation
+@ stochastic-differential-equation
+needs: ito-integral
+@ girsanovs-theorem
+needs: ito-integral radon-nikodym-theorem
+@ feynman-kac-formula
+needs: wiener-measure heat-equation
+@ ornstein-uhlenbeck-process
+needs: stochastic-differential-equation gaussian-process
+@ galton-watson-process
+needs: independence generating-function
+@ continuum-random-tree
+needs: brownian-excursion metric-space
+@ cramers-theorem
+needs: cumulant-generating-function legendre-transform independence
+@ sanovs-theorem
+needs: large-deviation-principle relative-entropy
+@ azuma-hoeffding-inequality
+needs: martingale sub-gaussian-random-variable
+lean: ProbabilityTheory.measure_sum_ge_le_of_hasCondSubgaussianMGF
+@ logarithmic-sobolev-inequality
+needs: multivariate-normal-distribution
+@ generic-chaining
+needs: gaussian-process metric-space
+@ wigners-semicircle-law
+needs: wigner-matrix empirical-spectral-distribution
+@ tracy-widom-distribution
+needs: gaussian-unitary-ensemble convergence-in-distribution
+@ gaussian-unitary-ensemble
+needs: normal-distribution eigenvalue
+@ marchenko-pastur-law
+needs: empirical-spectral-distribution independence
+@ circular-law
+needs: empirical-spectral-distribution independence
+@ universality-of-local-eigenvalue-statistics
+needs: wigner-matrix sine-kernel
+@ dyson-brownian-motion
+needs: stochastic-differential-equation gaussian-unitary-ensemble
+@ free-independence
+needs: noncommutative-probability-space
+@ critical-percolation-threshold
+needs: independence graph
+@ fortuin-kasteleyn-model
+needs: critical-percolation-threshold
+@ self-avoiding-walk
+needs: graph
+@ brownian-map
+needs: random-planar-map gromov-hausdorff-distance
+@ liouville-quantum-gravity
+needs: gaussian-multiplicative-chaos
+@ exclusion-process
+needs: feller-process
+@ kpz-equation
+needs: space-time-white-noise stochastic-heat-equation
+@ longest-increasing-subsequence
+needs: tracy-widom-distribution robinson-schensted-knuth-correspondence
+@ path-signature
+needs: tensor-algebra young-integral
+@ poisson-boundary
+needs: harmonic-function-on-a-group
+@ maximum-likelihood-estimator
+needs: statistical-model convergence-in-distribution
+@ sufficient-statistic
+needs: statistical-model conditional-expectation
+@ hypothesis-testing
+needs: statistical-model
+@ james-stein-estimator
+needs: minimax-risk multivariate-normal-distribution
+@ principal-component-analysis
+needs: variance-and-covariance spectral-theorem
+@ nonparametric-regression
+needs: minimax-risk
+@ bootstrap
+needs: statistical-model convergence-in-distribution
+@ least-squares
+needs: variance-and-covariance
+@ exponential-family
+needs: statistical-model variance-and-covariance
+@ confidence-interval
+needs: statistical-model
+@ expectation-maximisation-algorithm
+needs: maximum-likelihood-estimator conditional-expectation
+@ multiple-testing
+needs: hypothesis-testing p-value
+@ bernstein-von-mises-theorem
+needs: posterior-distribution maximum-likelihood-estimator fisher-information
+@ lasso
+needs: least-squares
+@ statistical-computational-gap
+needs: hypothesis-testing graph
+@ pac-learning
+needs: vapnik-chervonenkis-dimension
+@ glivenko-cantelli-theorem
+needs: law-of-large-numbers
+@ bayesian-network
+needs: conditional-independence graph
+@ do-calculus
+needs: structural-causal-model d-separation

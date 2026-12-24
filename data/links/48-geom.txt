@@ -1,0 +1,258 @@
+@ projective-geometry
+read: H. S. M. Coxeter, Projective Geometry; M. Berger, Geometry I and II; R. Hartshorne, Geometry: Euclid and Beyond
+@ cross-ratio
+needs: projective-space
+@ desarguess-theorem
+needs: projective-space division-ring
+@ pythagorean-theorem
+needs: affine-space
+lean: EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two
+@ smooth-manifolds
+read: J. M. Lee, Introduction to Smooth Manifolds; F. W. Warner, Foundations of Differentiable Manifolds and Lie Groups
+@ tangent-bundle
+needs: smooth-manifold vector-bundle
+lean: TangentBundle
+@ vector-field
+needs: tangent-bundle picard-lindelof-theorem
+@ partition-of-unity
+needs: smooth-manifold
+lean: SmoothPartitionOfUnity
+@ differential-form
+needs: tangent-bundle exterior-algebra
+@ stokess-theorem
+needs: differential-form volume-form
+@ de-rham-theorem
+needs: de-rham-cohomology cup-product
+@ lie-derivative
+needs: vector-field differential-form
+@ frobenius-theorem
+needs: distribution-on-a-manifold differential-form
+@ lie-groupoid
+needs: smooth-manifold immersion-and-submersion
+@ lie-algebroid
+needs: vector-field vector-bundle
+@ curves-surfaces
+read: M. P. do Carmo, Differential Geometry of Curves and Surfaces; S. Montiel and A. Ros, Curves and Surfaces
+@ gauss-curvature
+needs: second-fundamental-form first-fundamental-form
+@ gauss-bonnet-theorem
+needs: gauss-curvature geodesic-curvature euler-characteristic
+@ frenet-formulas
+needs: derivative
+@ isoperimetric-inequality
+needs: lebesgue-measure
+@ riemannian-geometry
+read: J. M. Lee, Introduction to Riemannian Manifolds; M. P. do Carmo, Riemannian Geometry; P. Petersen, Riemannian Geometry
+@ levi-civita-connection
+needs: riemannian-metric connection-on-a-vector-bundle
+lean: CovariantDerivative.leviCivitaConnection, CovariantDerivative.IsLeviCivitaConnection
+@ geodesic
+needs: levi-civita-connection
+@ riemann-curvature-tensor
+needs: levi-civita-connection tensor-field
+@ ricci-curvature
+needs: riemann-curvature-tensor
+@ jacobi-field
+needs: geodesic riemann-curvature-tensor
+@ cartan-hadamard-theorem
+needs: sectional-curvature riemannian-exponential-map covering-space
+@ bonnet-myers-theorem
+needs: ricci-curvature fundamental-group
+@ sphere-theorem
+needs: sectional-curvature
+@ nash-embedding-theorem
+needs: riemannian-metric immersion-and-submersion
+@ closed-geodesic
+needs: geodesic
+@ hopf-conjecture
+needs: sectional-curvature euler-characteristic
+@ minimal-entropy-rigidity
+needs: locally-symmetric-space
+@ symmetric-spaces
+read: S. Helgason, Differential Geometry, Lie Groups, and Symmetric Spaces; P. Eberlein, Geometry of Nonpositively Curved Manifolds
+@ margulis-superrigidity
+needs: rank-of-a-symmetric-space arithmetic-group
+@ siegel-upper-half-space
+needs: hermitian-symmetric-space
+@ hyperbolic-geometry
+read: J. G. Ratcliffe, Foundations of Hyperbolic Manifolds; W. P. Thurston, Three-Dimensional Geometry and Topology; R. Benedetti and C. Petronio, Lectures on Hyperbolic Geometry
+@ hyperbolic-plane
+needs: riemannian-metric gauss-curvature geodesic
+lean: UpperHalfPlane
+@ mostow-rigidity-theorem
+needs: hyperbolic-manifold fundamental-group
+@ kleinian-group
+needs: hyperbolic-space
+@ fuchsian-group
+needs: hyperbolic-plane
+@ hyperbolic-volume
+needs: hyperbolic-manifold
+@ metric-geometry
+read: D. Burago, Y. Burago and S. Ivanov, A Course in Metric Geometry; M. R. Bridson and A. Haefliger, Metric Spaces of Non-Positive Curvature; S. Alexander, V. Kapovitch and A. Petrunin, Alexandrov Geometry: Foundations
+@ cat-0-space
+needs: comparison-triangle length-space
+@ gromov-hausdorff-distance
+needs: metric-space compact-space
+lean: GromovHausdorff.ghDist, GromovHausdorff.GHSpace
+@ alexandrov-space
+needs: comparison-triangle length-space
+@ complex-geometry
+read: D. Huybrechts, Complex Geometry: An Introduction; P. Griffiths and J. Harris, Principles of Algebraic Geometry; J.-P. Demailly, Complex Analytic and Differential Geometry
+@ kodaira-embedding-theorem
+needs: positive-line-bundle projective-space
+@ almost-complex-structure
+needs: tangent-bundle tensor-field
+@ hopf-manifold
+needs: complex-manifold
+@ kobayashi-hyperbolicity
+needs: complex-manifold schwarz-lemma
+@ kahler-geometry
+read: A. Moroianu, Lectures on Kähler Geometry; G. Székelyhidi, An Introduction to Extremal Kähler Metrics; C. Voisin, Hodge Theory and Complex Algebraic Geometry I
+@ calabi-yau-theorem
+needs: kahler-class ricci-form
+@ fubini-study-metric
+needs: kahler-manifold projective-space
+@ symplectic-geometry
+read: D. McDuff and D. Salamon, Introduction to Symplectic Topology; A. Cannas da Silva, Lectures on Symplectic Geometry
+@ darbouxs-theorem
+needs: symplectic-manifold
+@ moment-map
+needs: hamiltonian-vector-field lie-groups
+@ gromovs-non-squeezing-theorem
+needs: symplectic-manifold
+@ lagrangian-submanifold
+needs: symplectic-manifold embedded-submanifold
+@ arnold-conjecture
+needs: hamiltonian-vector-field homology-group
+@ symplectic-capacity
+needs: gromovs-non-squeezing-theorem
+@ contact-geometry
+read: H. Geiges, An Introduction to Contact Topology; J. B. Etnyre, Introductory Lectures on Contact Geometry
+@ reeb-vector-field
+needs: contact-structure vector-field
+@ poisson-geometry
+read: M. Crainic, R. L. Fernandes and I. Mărcuţ, Lectures on Poisson Geometry; I. Vaisman, Lectures on the Geometry of Poisson Manifolds
+@ kontsevichs-formality-theorem
+needs: schouten-nijenhuis-bracket deformation-quantisation l-infinity-algebra
+@ gauge-theory
+read: S. K. Donaldson and P. B. Kronheimer, The Geometry of Four-Manifolds; D. S. Freed and K. K. Uhlenbeck, Instantons and Four-Manifolds
+@ connection-on-a-principal-bundle
+needs: fiber-bundles lie-algebras differential-form
+@ instanton
+needs: connection-on-a-principal-bundle yang-mills-equations
+@ chern-simons-functional
+needs: connection-on-a-principal-bundle flat-connection
+@ index-theory
+read: H. B. Lawson and M.-L. Michelsohn, Spin Geometry; N. Berline, E. Getzler and M. Vergne, Heat Kernels and Dirac Operators; J. Roe, Elliptic Operators, Topology and Asymptotic Methods
+@ dirac-operator
+needs: clifford-algebra connection-on-a-vector-bundle elliptic-operator-on-a-manifold
+@ atiyah-singer-index-theorem
+needs: elliptic-operator-on-a-manifold chern-class
+@ fredholm-operator
+needs: hilbert-space compact-operator
+lean: ContinuousLinearMap.IsFredholm
+@ spin-geometry
+read: H. B. Lawson and M.-L. Michelsohn, Spin Geometry; T. Friedrich, Dirac Operators in Riemannian Geometry
+@ positive-scalar-curvature
+needs: scalar-curvature
+@ special-holonomy
+read: D. D. Joyce, Riemannian Holonomy Groups and Calibrated Geometry; S. Salamon, Riemannian Geometry and Holonomy Groups
+@ holonomy-group
+needs: parallel-transport
+@ hyperkahler-manifold
+needs: holonomy-principle kahler-manifold
+@ geometric-analysis
+read: P. Li, Geometric Analysis; J. Jost, Riemannian Geometry and Geometric Analysis; R. Schoen and S.-T. Yau, Lectures on Differential Geometry
+@ yamabe-problem
+needs: conformal-laplacian
+@ harmonic-map
+needs: riemannian-metric euler-lagrange-equation
+@ ricci-flow
+read: P. Topping, Lectures on the Ricci Flow; B. Chow and D. Knopf, The Ricci Flow: An Introduction; J. Morgan and G. Tian, Ricci Flow and the Poincaré Conjecture
+@ perelmans-entropy
+needs: ricci-flow-equation heat-equation
+@ mean-curvature-flow
+needs: second-fundamental-form
+@ minimal-surfaces
+read: T. H. Colding and W. P. Minicozzi II, A Course in Minimal Surfaces; R. Osserman, A Survey of Minimal Surfaces
+@ plateaus-problem
+needs: minimal-surface
+@ willmore-conjecture
+needs: principal-curvatures
+@ geometric-measure-theory
+read: L. Simon, Lectures on Geometric Measure Theory; P. Mattila, Geometry of Sets and Measures in Euclidean Spaces; F. Maggi, Sets of Finite Perimeter and Geometric Variational Problems
+@ hausdorff-measure
+needs: metric-space measure-theory
+lean: MeasureTheory.Measure.hausdorffMeasure
+@ rectifiable-set
+needs: hausdorff-measure
+@ coarea-formula
+needs: hausdorff-measure
+@ fractal-geometry
+read: K. Falconer, Fractal Geometry: Mathematical Foundations and Applications; P. Mattila, Fourier Analysis and Hausdorff Dimension
+@ hausdorff-dimension
+needs: hausdorff-measure
+lean: dimH
+@ kakeya-conjecture
+needs: hausdorff-dimension
+@ falconers-distance-conjecture
+needs: hausdorff-dimension lebesgue-measure
+@ iterated-function-system
+needs: banach-fixed-point-theorem compact-space
+@ convex-geometry
+read: R. Schneider, Convex Bodies: The Brunn–Minkowski Theory; K. Ball, An Elementary Introduction to Modern Convex Geometry
+@ brunn-minkowski-inequality
+needs: lebesgue-measure compact-space
+@ hellys-theorem
+needs: convex-hull
+lean: Convex.helly_theorem
+@ mahlers-conjecture
+needs: polar-body
+@ johns-ellipsoid
+needs: convex-body
+@ discrete-geometry
+read: J. Matoušek, Lectures on Discrete Geometry; J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups; P. Brass, W. Moser and J. Pach, Research Problems in Discrete Geometry
+@ sphere-packing-problem
+needs: packing-density
+@ crystallographic-group
+needs: euclidean-isometry
+@ integral-geometry
+read: L. A. Santaló, Integral Geometry and Geometric Probability; D. A. Klain and G.-C. Rota, Introduction to Geometric Probability; S. Helgason, Integral Geometry and Radon Transforms
+@ radon-transform
+needs: lebesgue-measure fourier-transform
+@ croftons-formula
+needs: invariant-measure-on-affine-subspaces
+@ lorentzian-geometry
+read: B. O'Neill, Semi-Riemannian Geometry with Applications to Relativity; J. K. Beem, P. E. Ehrlich and K. L. Easley, Global Lorentzian Geometry; S. W. Hawking and G. F. R. Ellis, The Large Scale Structure of Space-Time
+@ minkowski-space
+needs: affine-space sylvesters-law-of-inertia
+@ penrose-singularity-theorem
+needs: globally-hyperbolic-spacetime trapped-surface ricci-curvature
+@ foliations
+read: A. Candel and L. Conlon, Foliations I and II; C. Camacho and A. Lins Neto, Geometric Theory of Foliations; D. Calegari, Foliations and the Geometry of 3-Manifolds
+@ reeb-foliation
+needs: foliation
+@ noncommutative-geometry
+read: A. Connes, Noncommutative Geometry; J. M. Gracia-Bondía, J. C. Várilly and H. Figueroa, Elements of Noncommutative Geometry; N. Higson and J. Roe, Analytic K-Homology
+@ noncommutative-torus
+needs: c-algebra
+@ spectral-triple
+needs: unbounded-operator compact-operator c-algebra
+@ sub-riemannian-geometry
+read: A. Agrachev, D. Barilari and U. Boscain, A Comprehensive Introduction to Sub-Riemannian Geometry; R. Montgomery, A Tour of Subriemannian Geometries, Their Geodesics and Applications
+@ cartan-geometry
+read: R. W. Sharpe, Differential Geometry: Cartan's Generalization of Klein's Erlangen Program; A. Čap and J. Slovák, Parabolic Geometries I; T. A. Ivey and J. M. Landsberg, Cartan for Beginners
+@ conformal-geometry
+needs: riemannian-metric conformal-map
+@ spectral-geometry
+read: I. Chavel, Eigenvalues in Riemannian Geometry; P. Buser, Geometry and Spectra of Compact Riemann Surfaces; M. Levitin, D. Mangoubi and I. Polterovich, Topics in Spectral Geometry
+@ laplace-beltrami-operator
+needs: riemannian-metric volume-form
+@ weyls-law
+needs: laplace-beltrami-operator
+@ isospectral-manifolds
+needs: laplace-beltrami-operator
+@ information-geometry
+read: S. Amari and H. Nagaoka, Methods of Information Geometry; N. Ay, J. Jost, H. V. Lê and L. Schwachhöfer, Information Geometry
+@ fisher-information
+needs: riemannian-metric

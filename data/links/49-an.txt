@@ -1,0 +1,365 @@
+# real-analysis
+@ real-analysis
+read: W. Rudin, Principles of Mathematical Analysis; T. Tao, Analysis I and II; G. B. Folland, Real Analysis: Modern Techniques and Their Applications
+@ completeness-of-the-real-numbers
+lean: Real.exists_isLUB
+@ limit-and-continuity
+lean: Continuous, ContinuousAt
+@ derivative
+needs: limit-and-continuity
+lean: HasFDerivAt
+@ fundamental-theorem-of-calculus
+needs: derivative riemann-integral absolutely-continuous-function
+lean: intervalIntegral.deriv_integral_right, intervalIntegral.integral_eq_sub_of_hasDerivAt, AbsolutelyContinuousOnInterval.integral_deriv_eq_sub
+@ inverse-function-theorem
+needs: derivative
+lean: HasStrictFDerivAt.toOpenPartialHomeomorph, ContDiffAt.toOpenPartialHomeomorph
+@ taylors-theorem
+needs: derivative
+lean: taylor_mean_remainder_lagrange
+@ arzela-ascoli-theorem
+needs: uniform-convergence compact-space
+lean: BoundedContinuousFunction.arzela_ascoli
+@ weierstrass-function
+needs: uniform-convergence derivative
+lean: NowhereDifferentiable.weierstrass
+@ banach-tarski-paradox
+needs: axiom-of-choice group-action
+@ power-series
+needs: absolute-convergence
+lean: HasFPowerSeriesOnBall, FormalMultilinearSeries.radius
+@ uniform-convergence
+needs: limit-and-continuity
+lean: TendstoUniformly
+@ riemann-integral
+needs: completeness-of-the-real-numbers
+@ exponential-function
+needs: power-series
+lean: Complex.exp, NormedSpace.exp
+@ cauchy-schwarz-inequality
+needs: vector-space
+lean: norm_inner_le_norm
+# measure-theory
+@ measure-theory
+read: W. Rudin, Real and Complex Analysis; D. L. Cohn, Measure Theory; V. I. Bogachev, Measure Theory
+@ lebesgue-measure
+needs: measure
+@ sigma-algebra
+lean: MeasurableSpace
+@ dominated-convergence-theorem
+needs: lebesgue-integral
+lean: MeasureTheory.tendsto_integral_of_dominated_convergence
+@ radon-nikodym-theorem
+needs: measure lebesgue-integral
+lean: MeasureTheory.Measure.withDensity_rnDeriv_eq, MeasureTheory.Measure.rnDeriv
+@ fubinis-theorem
+needs: lebesgue-integral
+lean: MeasureTheory.integral_prod, MeasureTheory.lintegral_prod
+@ lp-space
+needs: lebesgue-integral
+lean: MeasureTheory.Lp, MeasureTheory.MemLp
+@ lebesgue-differentiation-theorem
+needs: lebesgue-integral lebesgue-measure
+lean: IsUnifLocDoublingMeasure.ae_tendsto_average
+@ measure-algebra-and-lebesgue-spaces
+needs: measure lebesgue-measure boolean-algebra
+# complex-analysis
+@ complex-analysis
+read: L. V. Ahlfors, Complex Analysis; J. B. Conway, Functions of One Complex Variable; E. M. Stein and R. Shakarchi, Complex Analysis
+@ holomorphic-function
+needs: derivative power-series
+lean: DifferentiableOn
+@ cauchys-integral-formula
+needs: cauchys-integral-theorem
+@ fundamental-theorem-of-algebra
+needs: polynomial-ring
+lean: Complex.exists_root, Complex.isAlgClosed
+@ residue-theorem
+needs: isolated-singularity winding-number meromorphic-function
+@ riemann-mapping-theorem
+needs: holomorphic-function fundamental-group
+@ conformal-map
+needs: holomorphic-function
+lean: ConformalAt
+@ analytic-continuation
+needs: holomorphic-function
+@ picards-theorems
+needs: holomorphic-function isolated-singularity
+@ schwarz-lemma
+needs: holomorphic-function
+lean: Complex.norm_le_norm_of_mapsTo_ball, Complex.norm_deriv_le_one_of_mapsTo_ball
+@ gamma-function
+needs: meromorphic-function lebesgue-integral
+lean: Complex.Gamma, Real.eq_Gamma_of_log_convex
+# riemann-surfaces
+@ riemann-surfaces
+read: O. Forster, Lectures on Riemann Surfaces; H. M. Farkas and I. Kra, Riemann Surfaces; S. Donaldson, Riemann Surfaces
+@ uniformisation-theorem
+needs: riemann-surface covering-space
+@ riemann-hurwitz-formula
+needs: branched-covering genus
+@ monodromy
+needs: covering-space fundamental-group
+@ elliptic-function
+needs: meromorphic-function
+lean: PeriodPair.weierstrassP, PeriodPair.derivWeierstrassP_sq
+# teichmuller-theory
+@ teichmuller-theory
+read: Y. Imayoshi and M. Taniguchi, An Introduction to Teichmüller Spaces; J. H. Hubbard, Teichmüller Theory and Applications to Geometry, Topology, and Dynamics; B. Farb and D. Margalit, A Primer on Mapping Class Groups
+@ fenchel-nielsen-coordinates
+needs: teichmuller-space hyperbolic-geometry
+@ translation-surface
+needs: riemann-surface abelian-differential
+@ quadratic-differential
+needs: riemann-surface
+# quasiconformal-maps
+@ quasiconformal-maps
+read: L. V. Ahlfors, Lectures on Quasiconformal Mappings; K. Astala, T. Iwaniec and G. Martin, Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane; P. L. Duren, Univalent Functions
+@ beltrami-equation
+needs: quasiconformal-map weak-derivative
+@ loewner-equation
+needs: conformal-map ode
+# several-complex-variables
+@ several-complex-variables
+read: L. Hörmander, An Introduction to Complex Analysis in Several Variables; R. M. Range, Holomorphic Functions and Integral Representations in Several Complex Variables; S. G. Krantz, Function Theory of Several Complex Variables
+@ hartogss-extension-theorem
+needs: holomorphic-function-of-several-variables
+@ stein-manifold
+needs: holomorphic-function-of-several-variables complex-geometry
+@ bergman-kernel
+needs: holomorphic-function-of-several-variables reproducing-kernel-hilbert-space
+# value-distribution
+@ value-distribution
+read: W. K. Hayman, Meromorphic Functions; R. Nevanlinna, Analytic Functions; B. Ya. Levin, Lectures on Entire Functions
+@ hadamard-factorisation
+needs: order-of-an-entire-function weierstrass-factorisation-theorem
+# functional-analysis
+@ functional-analysis
+read: W. Rudin, Functional Analysis; J. B. Conway, A Course in Functional Analysis; H. Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations
+@ banach-space
+needs: vector-space cauchy-sequence
+lean: NormedSpace, CompleteSpace
+@ hilbert-space
+needs: banach-space cauchy-schwarz-inequality
+lean: InnerProductSpace, InnerProductSpace.toDual
+@ hahn-banach-theorem
+needs: topological-vector-space
+lean: exists_extension_of_le_sublinear, exists_extension_norm_eq, geometric_hahn_banach_open
+@ uniform-boundedness-principle
+needs: bounded-operator
+lean: banach_steinhaus
+@ open-mapping-theorem
+needs: bounded-operator
+lean: ContinuousLinearMap.isOpenMap, LinearMap.continuous_of_isClosed_graph
+@ banach-alaoglu-theorem
+needs: weak-topology compact-space
+lean: WeakDual.isCompact_closedBall
+@ krein-milman-theorem
+needs: locally-convex-space compact-space
+lean: closure_convexHull_extremePoints
+@ compact-operator
+needs: bounded-operator compact-space
+lean: IsCompactOperator, IsCompactOperator.hasEigenvalue_or_mem_resolventSet
+@ reproducing-kernel-hilbert-space
+needs: hilbert-space
+lean: RKHS, RKHS.OfKernel
+@ locally-convex-space
+needs: topological-vector-space
+lean: LocallyConvexSpace
+@ nuclear-space
+needs: locally-convex-space tensor-product
+# banach-space-geometry
+@ banach-space-geometry
+read: F. Albiac and N. J. Kalton, Topics in Banach Space Theory; J. Lindenstrauss and L. Tzafriri, Classical Banach Spaces I and II; V. D. Milman and G. Schechtman, Asymptotic Theory of Finite Dimensional Normed Spaces
+@ dvoretzkys-theorem
+needs: banach-mazur-distance
+@ johnson-lindenstrauss-lemma
+needs: hilbert-space
+@ grothendiecks-inequality
+needs: hilbert-space
+# function-spaces
+@ function-spaces
+read: R. A. Adams and J. J. F. Fournier, Sobolev Spaces; L. C. Evans and R. F. Gariepy, Measure Theory and Fine Properties of Functions; H. Triebel, Theory of Function Spaces
+@ sobolev-inequality
+needs: weak-derivative lp-space
+lean: MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq
+@ weak-derivative
+needs: test-function
+@ bounded-mean-oscillation
+needs: lebesgue-integral
+# distribution-theory
+@ distribution-theory
+read: L. Hörmander, The Analysis of Linear Partial Differential Operators I; L. Schwartz, Théorie des distributions; F. G. Friedlander and M. Joshi, Introduction to the Theory of Distributions
+@ dirac-delta
+needs: distribution
+lean: Distribution.delta, TemperedDistribution.delta
+@ fundamental-solution
+needs: dirac-delta convolution-of-distributions
+# fourier-analysis
+@ fourier-analysis
+read: E. M. Stein and R. Shakarchi, Fourier Analysis: An Introduction; Y. Katznelson, An Introduction to Harmonic Analysis; L. Grafakos, Classical Fourier Analysis
+@ fourier-transform
+needs: lp-space schwartz-space
+lean: VectorFourier.fourierIntegral, SchwartzMap.fourierTransformCLM, MeasureTheory.Lp.fourierTransformₗᵢ
+@ fourier-series
+needs: lp-space
+lean: AddCircle.fourierCoeff, AddCircle.hasSum_fourier_series_L2
+@ poisson-summation-formula
+needs: fourier-transform schwartz-space
+lean: SchwartzMap.tsum_eq_tsum_fourier, Real.tsum_eq_tsum_fourier
+@ heisenberg-uncertainty-principle
+needs: fourier-transform
+@ carlesons-theorem
+needs: fourier-series
+@ convolution
+needs: lp-space
+lean: MeasureTheory.convolution
+# harmonic-analysis
+@ harmonic-analysis
+read: E. M. Stein, Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals; J. Duoandikoetxea, Fourier Analysis; L. Grafakos, Modern Fourier Analysis
+@ calderon-zygmund-operator
+needs: lp-space weak-type-inequality
+@ hardy-littlewood-maximal-function
+needs: lebesgue-integral weak-type-inequality
+@ restriction-conjecture
+needs: fourier-transform
+@ decoupling-theorem
+needs: fourier-transform lp-space
+@ littlewood-paley-theory
+needs: fourier-transform lp-space
+@ interpolation-of-operators
+needs: bounded-operator lp-space weak-type-inequality
+# abstract-harmonic-analysis
+@ abstract-harmonic-analysis
+read: G. B. Folland, A Course in Abstract Harmonic Analysis; E. Hewitt and K. A. Ross, Abstract Harmonic Analysis; W. Rudin, Fourier Analysis on Groups
+@ bochners-theorem
+needs: fourier-transform-on-a-locally-compact-abelian-group measure
+@ plancherel-theorem
+needs: fourier-transform-on-a-locally-compact-abelian-group lp-space
+# wavelets
+@ wavelets
+read: I. Daubechies, Ten Lectures on Wavelets; S. Mallat, A Wavelet Tour of Signal Processing; K. Gröchenig, Foundations of Time-Frequency Analysis
+@ multiresolution-analysis
+needs: orthonormal-basis lp-space
+# operator-theory
+@ operator-theory
+read: J. B. Conway, A Course in Operator Theory; P. R. Halmos, A Hilbert Space Problem Book; M. Reed and B. Simon, Methods of Modern Mathematical Physics I: Functional Analysis
+@ unbounded-operator
+needs: adjoint-operator
+lean: LinearPMap, LinearMap.IsSymmetric.continuous
+@ invariant-subspace-problem
+needs: hilbert-space bounded-operator
+@ trace-class-operator
+needs: positive-operator orthonormal-basis
+@ one-parameter-semigroup
+needs: closed-operator resolvent
+# spectral-theory
+@ spectral-theory
+read: M. Reed and B. Simon, Methods of Modern Mathematical Physics I–IV; E. B. Davies, Spectral Theory and Differential Operators; K. Schmüdgen, Unbounded Self-adjoint Operators on Hilbert Space
+@ spectrum-of-an-operator
+needs: bounded-operator
+lean: spectrum, spectralRadius
+@ sturm-liouville-theory
+needs: ode eigenvalue orthonormal-basis
+# operator-algebras
+@ operator-algebras
+read: G. J. Murphy, C*-Algebras and Operator Theory; K. R. Davidson, C*-Algebras by Example; N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations
+@ c-algebra
+needs: banach-space bounded-operator
+lean: CStarAlgebra, NonUnitalCStarAlgebra
+@ gelfand-duality
+needs: c-algebra compact-space equivalence-of-categories
+lean: gelfandStarTransform
+@ gns-construction
+needs: state-on-a-c-algebra hilbert-space
+lean: PositiveLinearMap.gnsStarAlgHom
+@ cuntz-algebra
+needs: c-algebra k-theory-of-operator-algebras
+@ k-theory-of-operator-algebras
+needs: c-algebra exact-sequence
+# von-neumann-algebras
+@ von-neumann-algebras
+read: M. Takesaki, Theory of Operator Algebras I–III; R. V. Kadison and J. R. Ringrose, Fundamentals of the Theory of Operator Algebras; J. Dixmier, Von Neumann Algebras
+@ double-commutant-theorem
+needs: strong-and-weak-operator-topologies adjoint-operator
+@ hyperfinite-ii1-factor
+needs: trace-on-a-ii1-factor
+@ connes-embedding-problem
+needs: hyperfinite-ii1-factor ultraproduct
+@ tomita-takesaki-theory
+needs: von-neumann-algebra closed-operator polar-decomposition
+# subfactors
+@ subfactors
+read: V. F. R. Jones and V. S. Sunder, Introduction to Subfactors; D. E. Evans and Y. Kawahigashi, Quantum Symmetries on Operator Algebras; V. F. R. Jones, S. Morrison and N. Snyder, The classification of subfactors of index at most 5
+@ jones-index-theorem
+needs: index-of-a-subfactor
+# microlocal-analysis
+@ microlocal-analysis
+read: L. Hörmander, The Analysis of Linear Partial Differential Operators I–IV; M. Zworski, Semiclassical Analysis; A. Grigis and J. Sjöstrand, Microlocal Analysis for Differential Operators
+@ pseudodifferential-operator
+needs: fourier-transform symbol-class
+@ wave-front-set
+needs: distribution fourier-transform
+# potential-theory
+@ potential-theory
+read: T. Ransford, Potential Theory in the Complex Plane; D. H. Armitage and S. J. Gardiner, Classical Potential Theory; J. L. Doob, Classical Potential Theory and Its Probabilistic Counterpart
+@ harmonic-function
+needs: derivative
+lean: InnerProductSpace.HarmonicOnNhd
+@ dirichlet-problem
+needs: harmonic-function
+# calculus-of-variations
+@ calculus-of-variations
+read: B. Dacorogna, Direct Methods in the Calculus of Variations; M. Giaquinta and S. Hildebrandt, Calculus of Variations I and II; M. Struwe, Variational Methods
+@ euler-lagrange-equation
+needs: first-variation
+@ direct-method
+needs: weak-topology sobolev-space lower-semicontinuous-function
+@ gamma-convergence
+needs: lower-semicontinuous-function
+@ mountain-pass-theorem
+needs: banach-space first-variation
+# convex-analysis
+@ convex-analysis
+read: R. T. Rockafellar, Convex Analysis; I. Ekeland and R. Temam, Convex Analysis and Variational Problems; H. H. Bauschke and P. L. Combettes, Convex Analysis and Monotone Operator Theory in Hilbert Spaces
+@ legendre-transform
+needs: convex-function
+@ jensens-inequality
+needs: convex-function lebesgue-integral
+lean: ConvexOn.map_integral_le
+# special-functions
+@ special-functions
+read: G. E. Andrews, R. Askey and R. Roy, Special Functions; E. T. Whittaker and G. N. Watson, A Course of Modern Analysis; F. W. J. Olver, D. W. Lozier, R. F. Boisvert and C. W. Clark (eds.), NIST Handbook of Mathematical Functions
+@ hypergeometric-function
+needs: power-series
+lean: ordinaryHypergeometric
+@ bessel-function
+needs: power-series gamma-function
+lean: Complex.besselJ
+@ spherical-harmonics
+needs: harmonic-function
+@ wilf-zeilberger-method
+needs: generalised-hypergeometric-series
+# orthogonal-polynomials
+@ orthogonal-polynomials
+read: G. Szegő, Orthogonal Polynomials; T. S. Chihara, An Introduction to Orthogonal Polynomials; P. Deift, Orthogonal Polynomials and Random Matrices: A Riemann–Hilbert Approach
+@ hermite-polynomials
+needs: orthogonal-polynomial-sequence normal-distribution
+lean: Polynomial.hermite
+# approximation-theory
+@ approximation-theory
+read: E. W. Cheney, Introduction to Approximation Theory; R. A. DeVore and G. G. Lorentz, Constructive Approximation; L. N. Trefethen, Approximation Theory and Approximation Practice
+@ stone-weierstrass-theorem
+needs: uniform-convergence compact-space
+lean: ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
+@ chebyshev-polynomials
+needs: polynomial-ring
+lean: Polynomial.Chebyshev.T
+# asymptotic-analysis
+@ asymptotic-analysis
+read: N. G. de Bruijn, Asymptotic Methods in Analysis; F. W. J. Olver, Asymptotics and Special Functions; O. Costin, Asymptotics and Borel Summability
+@ stirlings-formula
+needs: gamma-function asymptotic-expansion
+lean: Stirling.factorial_isEquivalent_stirling
+@ method-of-stationary-phase
+needs: landau-notation derivative

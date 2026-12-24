@@ -1,0 +1,353 @@
+@ elementary-number-theory
+read: G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers; K. Ireland and M. Rosen, A Classical Introduction to Modern Number Theory
+@ prime-number
+lean: Nat.Prime
+@ fundamental-theorem-of-arithmetic
+needs: prime-number
+lean: Nat.primeFactorsList_unique
+@ quadratic-reciprocity
+needs: legendre-symbol
+lean: legendreSym.quadratic_reciprocity, jacobiSym.quadratic_reciprocity
+@ fermats-little-theorem
+needs: congruence eulers-totient-function
+lean: ZMod.pow_totient, ZMod.pow_card_sub_one_eq_one
+@ chinese-remainder-theorem
+needs: congruence ideal
+lean: Ideal.quotientInfRingEquivPiQuotient, ZMod.chineseRemainder
+@ mobius-inversion
+needs: arithmetic-function
+lean: ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq, ArithmeticFunction.moebius
+@ perfect-number
+needs: arithmetic-function
+lean: Nat.Perfect
+@ lagranges-four-square-theorem
+lean: Nat.sum_four_squares
+@ continued-fraction
+needs: completeness-of-the-real-numbers
+lean: GenContFract, GenContFract.of, Real.convergent
+
+@ algebraic-number-theory
+read: J. Neukirch, Algebraic Number Theory; D. A. Marcus, Number Fields
+@ number-field
+lean: NumberField
+@ ideal-class-group
+needs: ring-of-integers
+lean: ClassGroup
+@ dirichlets-unit-theorem
+needs: ring-of-integers
+lean: NumberField.Units.exist_unique_eq_mul_prod, NumberField.Units.rank
+@ cyclotomic-field
+needs: ring-of-integers eulers-totient-function galois-theory
+lean: IsCyclotomicExtension
+@ adele-ring
+needs: completion-of-a-number-field
+lean: NumberField.AdeleRing
+@ frobenius-element
+needs: decomposition-and-inertia-groups
+lean: IsArithFrobAt
+@ ramification
+needs: ring-of-integers
+lean: Ideal.ramificationIdx, Ideal.inertiaDeg, Ideal.sum_ramification_inertia
+@ gaussian-integers
+needs: prime-number congruence
+lean: GaussianInt
+@ discriminant
+needs: ring-of-integers norm-and-trace-of-an-algebraic-number
+lean: NumberField.discr
+@ starks-conjectures
+needs: artin-l-function dirichlets-unit-theorem
+
+@ analytic-number-theory
+read: H. Davenport, Multiplicative Number Theory; H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I. Classical Theory; H. Iwaniec and E. Kowalski, Analytic Number Theory
+@ riemann-hypothesis
+needs: riemann-zeta-function
+lean: RiemannHypothesis
+@ riemann-zeta-function
+needs: dirichlet-series analytic-continuation gamma-function
+lean: riemannZeta
+@ prime-number-theorem
+needs: prime-number
+lean: Nat.isEquivalent_primeCounting
+@ dirichlets-theorem-on-arithmetic-progressions
+needs: congruence prime-number
+lean: Nat.forall_exists_prime_gt_and_eq_mod, Nat.isEquivalent_card_prime_modEq
+@ twin-prime-conjecture
+needs: prime-number
+@ siegel-zero
+needs: dirichlet-l-function
+@ large-sieve
+needs: congruence
+@ exponential-sums-over-primes
+needs: von-mangoldt-function
+@ dirichlet-character
+needs: congruence
+lean: DirichletCharacter
+@ subconvexity
+needs: functional-equation-of-an-l-function
+@ sarnaks-conjecture
+needs: mobius-inversion topological-entropy
+@ chowlas-conjecture
+needs: arithmetic-function
+@ erdos-kac-theorem
+needs: arithmetic-function normal-distribution convergence-in-distribution
+
+@ l-functions
+read: H. Iwaniec and E. Kowalski, Analytic Number Theory, ch. 5; J. Tate, Fourier Analysis in Number Fields and Hecke's Zeta-Functions
+@ generalised-riemann-hypothesis
+needs: dirichlet-l-function riemann-hypothesis
+@ euler-product
+needs: dirichlet-series
+lean: EulerProduct.eulerProduct_hasProd
+@ chebotarev-density-theorem
+needs: frobenius-element
+@ special-values-of-l-functions
+needs: functional-equation-of-an-l-function analytic-class-number-formula
+@ montgomerys-pair-correlation-conjecture
+needs: riemann-zeta-function
+
+@ sieve-theory
+read: J. Friedlander and H. Iwaniec, Opera de Cribro; H. Halberstam and H.-E. Richert, Sieve Methods
+@ chens-theorem
+needs: prime-number
+@ selberg-sieve
+needs: sieve-of-eratosthenes-legendre
+lean: SelbergSieve
+
+@ additive-number-theory
+read: R. C. Vaughan, The Hardy–Littlewood Method; M. B. Nathanson, Additive Number Theory: The Classical Bases
+@ goldbachs-conjecture
+needs: prime-number
+
+@ partitions-q-series
+read: G. E. Andrews, The Theory of Partitions; G. Gasper and M. Rahman, Basic Hypergeometric Series
+@ rogers-ramanujan-identities
+needs: partition-of-an-integer q-pochhammer-symbol
+@ mock-theta-function
+needs: maass-form theta-function
+
+@ local-fields
+read: J.-P. Serre, Local Fields; F. Q. Gouvêa, p-adic Numbers: An Introduction
+@ p-adic-numbers
+needs: nonarchimedean-absolute-value metric-space
+lean: Padic, PadicInt
+@ lubin-tate-formal-group
+needs: local-field formal-group-law
+
+@ p-adic-analysis
+read: N. Koblitz, p-adic Numbers, p-adic Analysis, and Zeta-Functions; A. M. Robert, A Course in p-adic Analysis
+@ p-adic-zeta-function
+needs: p-adic-numbers riemann-zeta-function kummers-congruences
+
+@ galois-cohomology
+read: J.-P. Serre, Galois Cohomology; J. Neukirch, A. Schmidt and K. Wingberg, Cohomology of Number Fields
+@ hilberts-theorem-90
+needs: group-cohomology norm-and-trace-of-an-algebraic-number
+lean: groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units
+@ selmer-group
+needs: galois-cohomology-group kummer-exact-sequence completion-of-a-number-field
+@ tate-shafarevich-group
+needs: galois-cohomology-group hasse-principle
+
+@ class-field-theory
+read: J. W. S. Cassels and A. Fröhlich (eds.), Algebraic Number Theory; J. S. Milne, Class Field Theory
+@ artin-reciprocity
+needs: idele-class-group frobenius-element
+@ kronecker-weber-theorem
+needs: cyclotomic-field
+@ hilbert-class-field
+needs: ideal-class-group ramification
+@ complex-multiplication
+needs: j-invariant hilbert-class-field uniformisation-of-complex-elliptic-curves ray-class-group
+
+@ diophantine-equations
+read: L. J. Mordell, Diophantine Equations; H. Cohen, Number Theory, vols. I and II
+@ fermats-last-theorem
+lean: FermatLastTheorem
+@ hilberts-tenth-problem
+needs: diophantine-set turing-machine
+@ abc-conjecture
+needs: radical-of-an-integer
+@ pells-equation
+needs: continued-fraction
+lean: Pell.exists_of_not_isSquare, Pell.existsUnique_pos_generator
+
+@ diophantine-approximation
+read: J. W. S. Cassels, An Introduction to Diophantine Approximation; W. M. Schmidt, Diophantine Approximation
+@ roths-theorem-on-approximation
+needs: irrationality-exponent
+@ subspace-theorem
+needs: roths-theorem-on-approximation
+@ littlewood-conjecture
+needs: dirichlets-approximation-theorem
+@ equidistribution
+needs: fourier-series
+
+@ transcendental-number-theory
+read: A. Baker, Transcendental Number Theory; M. Waldschmidt, Diophantine Approximation on Linear Algebraic Groups
+@ transcendence-of-e-and-pi
+needs: transcendental-number exponential-function
+lean: Complex.transcendental_e, Real.transcendental_pi, Complex.transcendental_exp
+@ schanuels-conjecture
+needs: transcendental-number transcendence-degree
+@ period
+needs: differential-form
+@ multiple-zeta-values
+needs: riemann-zeta-function
+
+@ geometry-of-numbers
+read: J. W. S. Cassels, An Introduction to the Geometry of Numbers; C. L. Siegel, Lectures on the Geometry of Numbers
+@ minkowskis-convex-body-theorem
+needs: lattice
+lean: MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
+@ lattice
+needs: vector-space
+lean: IsZLattice, ZLattice.covolume
+
+@ elliptic-curves
+read: J. H. Silverman, The Arithmetic of Elliptic Curves; J. H. Silverman and J. Tate, Rational Points on Elliptic Curves
+@ mordell-weil-theorem
+needs: group-law-on-an-elliptic-curve height-function
+@ birch-swinnerton-dyer-conjecture
+needs: l-function-of-an-elliptic-curve mordell-weil-theorem tate-shafarevich-group canonical-height-on-an-elliptic-curve
+@ modularity-theorem
+needs: l-function-of-an-elliptic-curve newform modular-curve
+@ torsion-theorem-of-mazur
+needs: group-law-on-an-elliptic-curve
+@ tate-module
+needs: group-law-on-an-elliptic-curve absolute-galois-group p-adic-numbers
+@ j-invariant
+needs: weierstrass-equation
+lean: WeierstrassCurve.j
+@ sato-tate-conjecture
+needs: hasses-theorem-on-elliptic-curves equidistribution
+@ weil-pairing
+needs: group-law-on-an-elliptic-curve
+@ supersingular-elliptic-curve
+needs: group-law-on-an-elliptic-curve isogeny
+
+@ modular-forms
+read: F. Diamond and J. Shurman, A First Course in Modular Forms; J.-P. Serre, A Course in Arithmetic, ch. VII
+@ eisenstein-series
+needs: modular-form q-expansion bernoulli-number
+lean: ModularForm.E
+@ hecke-operator
+needs: modular-form q-expansion petersson-inner-product
+@ theta-function
+needs: modular-form lattice
+@ ramanujan-petersson-conjecture
+needs: newform
+@ modular-curve
+needs: congruence-subgroup
+@ dedekind-eta-function
+needs: modular-group
+lean: ModularForm.eta
+@ eichler-shimura-construction
+needs: newform modular-curve jacobian-variety
+
+@ automorphic-forms
+read: D. Bump, Automorphic Forms and Representations; J. R. Getz and H. Hahn, An Introduction to Automorphic Representations
+@ maass-form
+needs: congruence-subgroup laplace-beltrami-operator
+@ trace-formula
+needs: haar-measure unitary-representations
+
+@ langlands-program
+read: J. Bernstein and S. Gelbart (eds.), An Introduction to the Langlands Program; A. Borel and W. Casselman (eds.), Automorphic Forms, Representations, and L-Functions
+@ functoriality
+needs: l-group automorphic-representation
+@ fundamental-lemma
+needs: endoscopy
+@ geometric-langlands-correspondence
+needs: langlands-dual-group algebraic-stacks d-modules
+@ artins-conjecture-on-l-functions
+needs: artin-l-function
+
+@ galois-representations
+read: G. Cornell, J. H. Silverman and G. Stevens (eds.), Modular Forms and Fermat's Last Theorem; J.-P. Serre, Abelian l-adic Representations and Elliptic Curves
+@ r-t-theorem
+needs: universal-deformation-ring hecke-operator galois-representation-of-a-modular-form
+@ fontaine-mazur-conjecture
+needs: l-adic-galois-representation de-rham-representation etale-cohomology
+
+@ iwasawa-theory
+read: L. C. Washington, Introduction to Cyclotomic Fields; J. Coates and R. Sujatha, Cyclotomic Fields and Zeta Values
+@ iwasawa-main-conjecture
+needs: characteristic-ideal-of-an-iwasawa-module p-adic-l-function
+@ euler-system
+needs: selmer-group euler-product
+
+@ arithmetic-geometry
+read: M. Hindry and J. H. Silverman, Diophantine Geometry: An Introduction; B. Poonen, Rational Points on Varieties
+@ faltingss-theorem
+needs: rational-point genus
+@ weil-conjectures
+needs: finite-field rational-point
+@ height-function
+needs: place-of-a-number-field projective-space
+lean: Height.mulHeight, Height.logHeight
+@ brauer-manin-obstruction
+needs: hasse-principle adele-ring brauer-groups
+@ manins-conjecture
+needs: height-function fano-variety
+@ bombieri-lang-conjecture
+needs: rational-point kodaira-dimension
+
+@ shimura-varieties
+read: J. S. Milne, Introduction to Shimura Varieties; P. Deligne, Travaux de Shimura
+@ heegner-point
+needs: modular-curve complex-multiplication modularity-theorem
+@ andre-oort-conjecture
+needs: special-point
+
+@ p-adic-hodge-theory
+read: O. Brinon and B. Conrad, CMI Summer School Notes on p-adic Hodge Theory; L. Fargues and J.-M. Fontaine, Courbes et fibrés vectoriels en théorie de Hodge p-adique
+@ hodge-tate-decomposition
+needs: completed-algebraic-closure-of-the-p-adic-numbers etale-cohomology cyclotomic-character
+@ fontaines-period-rings
+needs: de-rham-period-ring
+@ fargues-fontaine-curve
+needs: perfectoid-field slope-stability
+
+@ perfectoid-spaces
+read: P. Scholze, Perfectoid Spaces; P. Scholze and J. Weinstein, Berkeley Lectures on p-adic Geometry
+@ tilting-equivalence
+needs: tilt-of-a-perfectoid-field perfectoid-algebra
+
+@ arakelov-geometry
+read: S. Lang, Introduction to Arakelov Theory; C. Soulé, Lectures on Arakelov Geometry
+@ faltings-height
+needs: arithmetic-degree neron-model
+
+@ anabelian-geometry
+read: T. Szamuely, Galois Groups and Fundamental Groups; J. Stix, Rational Points and Arithmetic of Fundamental Groups
+@ dessins-denfants
+needs: covering-space belyis-theorem
+@ section-conjecture
+needs: arithmetic-fundamental-group rational-point
+
+@ iut
+read: S. Mochizuki, Inter-universal Teichmüller Theory I–IV; P. Scholze and J. Stix, Why abc is still a conjecture
+
+@ arithmetic-statistics
+read: M. M. Wood, Asymptotics for Number Fields and Class Groups; M. Bhargava, The Density of Discriminants of Quartic Rings and Fields
+@ cohen-lenstra-heuristics
+needs: ideal-class-group quadratic-field
+@ goldfelds-conjecture
+needs: mordell-weil-theorem l-function-of-an-elliptic-curve
+
+@ arithmetic-dynamics
+read: J. H. Silverman, The Arithmetic of Dynamical Systems
+@ uniform-boundedness-conjecture
+needs: preperiodic-point number-field
+
+@ function-field-arithmetic
+read: M. Rosen, Number Theory in Function Fields; D. Goss, Basic Structures of Function Field Arithmetic
+@ drinfeld-module
+needs: global-function-field
+
+@ computational-number-theory
+read: H. Cohen, A Course in Computational Algebraic Number Theory; R. Crandall and C. Pomerance, Prime Numbers: A Computational Perspective
+@ general-number-field-sieve
+needs: smooth-number ring-of-integers
+@ aks-primality-test
+needs: fermats-little-theorem polynomial-ring

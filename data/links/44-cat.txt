@@ -1,0 +1,212 @@
+@ category-theory
+read: S. Mac Lane, Categories for the Working Mathematician; E. Riehl, Category Theory in Context; T. Leinster, Basic Category Theory
+@ functor
+needs: category
+lean: CategoryTheory.Functor
+@ natural-transformation
+needs: functor
+lean: CategoryTheory.NatTrans
+@ presheaf
+needs: functor
+@ yoneda-lemma
+needs: natural-transformation presheaf
+lean: CategoryTheory.yonedaEquiv
+@ universal-property
+needs: yoneda-lemma
+lean: CategoryTheory.Functor.RepresentableBy, CategoryTheory.Functor.IsRepresentable
+@ equivalence-of-categories
+needs: natural-transformation
+lean: CategoryTheory.Equivalence
+@ adjoint-functors
+needs: natural-transformation
+lean: CategoryTheory.Adjunction
+@ limit-and-colimit
+needs: functor
+lean: CategoryTheory.Limits.IsLimit, CategoryTheory.Limits.HasLimits
+@ kan-extension
+needs: natural-transformation limit-and-colimit
+lean: CategoryTheory.Functor.IsLeftKanExtension, CategoryTheory.Functor.leftKanExtension
+@ category-of-sets
+needs: elementary-topos natural-numbers-object axiom-of-choice
+@ initial-algebra
+needs: functor
+lean: CategoryTheory.Endofunctor.Algebra, CategoryTheory.Endofunctor.Algebra.Initial.str_isIso
+
+@ homological-algebra
+read: C. Weibel, An Introduction to Homological Algebra; H. Cartan and S. Eilenberg, Homological Algebra; S. Gelfand and Y. Manin, Methods of Homological Algebra
+@ exact-sequence
+needs: chain-complex
+lean: CategoryTheory.ShortComplex.Exact, CategoryTheory.ShortComplex.ShortExact
+@ projective-resolution
+needs: projective-module chain-homotopy
+lean: CategoryTheory.ProjectiveResolution
+@ ext-functor
+needs: derived-functor
+lean: CategoryTheory.Abelian.Ext
+@ tor-functor
+needs: derived-functor tensor-product
+lean: CategoryTheory.Tor
+@ koszul-duality
+needs: ext-functor tensor-algebra derived-category
+@ koszul-complex
+needs: chain-complex tensor-product
+@ local-cohomology
+needs: ext-functor filtered-colimit ideal
+lean: localCohomology
+@ spectral-sequence-of-a-double-complex
+needs: double-complex convergence-of-a-spectral-sequence
+
+@ abelian-categories
+read: P. Freyd, Abelian Categories; N. Popescu, Abelian Categories with Applications to Rings and Modules
+@ grothendieck-group
+needs: exact-sequence
+@ snake-lemma
+needs: exact-sequence kernel-and-cokernel
+lean: CategoryTheory.ShortComplex.SnakeInput.snake_lemma, CategoryTheory.ShortComplex.SnakeInput.δ
+
+@ derived-categories
+read: D. Huybrechts, Fourier–Mukai Transforms in Algebraic Geometry; A. Neeman, Triangulated Categories; A. Yekutieli, Derived Categories
+@ triangulated-category
+needs: additive-category
+lean: CategoryTheory.Pretriangulated, CategoryTheory.IsTriangulated
+@ t-structure
+needs: triangulated-category
+lean: CategoryTheory.Triangulated.TStructure
+@ exceptional-collection
+needs: derived-category
+@ fourier-mukai-transform
+needs: total-derived-functor coherent-sheaves
+@ bridgeland-stability-condition
+needs: triangulated-category grothendieck-group
+@ verdier-duality
+needs: total-derived-functor proper-base-change-theorem
+
+@ dg-categories
+read: B. Keller, On differential graded categories; P. Seidel, Fukaya Categories and Picard–Lefschetz Theory
+@ a-infinity-algebra
+needs: chain-complex tensor-product
+@ fukaya-category
+needs: a-infinity-category lagrangian-submanifold pseudoholomorphic-curve
+
+@ group-cohomology
+read: K. S. Brown, Cohomology of Groups; D. J. Benson, Representations and Cohomology
+@ classifying-space-of-a-group
+needs: covering-space fundamental-group
+@ schur-multiplier
+needs: free-group commutator-subgroup
+@ bounded-cohomology
+needs: cochain-complex-of-a-group
+
+@ sheaf-theory
+read: B. Iversen, Cohomology of Sheaves; G. Bredon, Sheaf Theory; M. Kashiwara and P. Schapira, Sheaves on Manifolds
+@ cech-cohomology
+needs: sheaf-cohomology
+@ six-operations
+needs: direct-and-inverse-image total-derived-functor proper-base-change-theorem
+@ local-system
+needs: sheaf fundamental-group
+
+@ topos-theory
+read: S. Mac Lane and I. Moerdijk, Sheaves in Geometry and Logic; P. T. Johnstone, Sketches of an Elephant: A Topos Theory Compendium
+@ subobject-classifier
+needs: pullback-and-pushout monomorphism-and-epimorphism
+lean: CategoryTheory.HasSubobjectClassifier
+@ grothendieck-topology
+needs: pullback-and-pushout
+lean: CategoryTheory.GrothendieckTopology
+@ synthetic-differential-geometry
+needs: elementary-topos
+
+@ categorical-logic
+read: J. Lambek and P. J. Scott, Introduction to Higher Order Categorical Logic; M. Makkai and G. E. Reyes, First Order Categorical Logic; B. Jacobs, Categorical Logic and Type Theory
+@ lawvere-theory
+needs: functor limit-and-colimit
+@ classifying-topos
+needs: geometric-theory geometric-morphism
+
+@ monoidal-categories
+read: P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, Tensor Categories; P. Selinger, A survey of graphical languages for monoidal categories
+@ braided-monoidal-category
+needs: monoidal-category
+lean: CategoryTheory.BraidedCategory
+@ closed-monoidal-category
+needs: monoidal-category adjoint-functors
+lean: CategoryTheory.MonoidalClosed
+
+@ enriched-categories
+read: G. M. Kelly, Basic Concepts of Enriched Category Theory; F. W. Lawvere, Metric spaces, generalized logic, and closed categories
+@ 2-category
+needs: natural-transformation
+lean: CategoryTheory.Bicategory.Strict
+
+@ monads
+read: M. Barr and C. Wells, Toposes, Triples and Theories; S. Mac Lane, Categories for the Working Mathematician, ch. VI
+@ becks-monadicity-theorem
+needs: algebra-over-a-monad
+lean: CategoryTheory.Monad.monadicOfCreatesGSplitCoequalizers, CategoryTheory.Monad.createsGSplitCoequalizersOfMonadic
+
+@ operads
+read: J.-L. Loday and B. Vallette, Algebraic Operads; B. Fresse, Homotopy of Operads and Grothendieck–Teichmüller Groups; J. P. May, The Geometry of Iterated Loop Spaces
+@ little-disks-operad
+needs: algebra-over-an-operad
+@ l-infinity-algebra
+needs: chain-complex lie-algebra
+@ delignes-conjecture-on-hochschild-cochains
+needs: hochschild-cohomology little-disks-operad algebra-over-an-operad
+
+@ model-categories
+read: M. Hovey, Model Categories; P. G. Goerss and J. F. Jardine, Simplicial Homotopy Theory; P. S. Hirschhorn, Model Categories and Their Localizations
+@ simplicial-set
+needs: presheaf
+lean: SSet
+@ quillen-adjunction
+needs: homotopy-category-of-a-model-category adjoint-functors
+@ dold-kan-correspondence
+needs: simplicial-set chain-complex abelian-category
+lean: CategoryTheory.Abelian.DoldKan.equivalence
+
+@ infinity-categories
+read: J. Lurie, Higher Topos Theory; J. Lurie, Higher Algebra; D.-C. Cisinski, Higher Categories and Homotopical Algebra
+@ quasicategory
+needs: simplicial-set
+lean: SSet.Quasicategory
+@ stable-infinity-category
+needs: limit-in-an-infinity-category
+@ straightening-unstraightening
+needs: cocartesian-fibration
+@ presentable-infinity-category
+needs: infinity-category-of-spaces locally-presentable-category
+@ e-infinity-ring
+needs: symmetric-monoidal-infinity-category spectrum
+
+@ higher-categories
+read: N. Johnson and D. Yau, 2-Dimensional Categories; T. Leinster, Higher Operads, Higher Categories
+@ homotopy-hypothesis
+needs: homotopy-groups kan-complex
+
+@ algebraic-k-theory
+read: C. Weibel, The K-book: An Introduction to Algebraic K-theory; J. Rosenberg, Algebraic K-Theory and Its Applications
+@ grothendieck-witt-and-l-theory
+needs: q-construction quadratic-forms
+@ milnor-k-theory
+needs: tensor-algebra steinberg-group
+@ whitehead-group
+needs: k1-of-a-ring group-ring
+
+@ hochschild-homology
+read: J.-L. Loday, Cyclic Homology; T. Nikolaus and P. Scholze, On topological cyclic homology
+@ cyclic-homology
+needs: hochschild-complex
+@ topological-cyclic-homology
+needs: topological-hochschild-homology
+
+@ condensed-mathematics
+read: P. Scholze, Lectures on Condensed Mathematics; P. Scholze, Lectures on Analytic Geometry
+@ extremally-disconnected-space
+needs: compact-space
+lean: ExtremallyDisconnected, Stonean, CompactT2.projective_iff_extremallyDisconnected
+
+@ applied-category-theory
+read: B. Fong and D. I. Spivak, An Invitation to Applied Category Theory: Seven Sketches in Compositionality; B. Coecke and A. Kissinger, Picturing Quantum Processes
+@ string-diagram
+needs: monoidal-category
