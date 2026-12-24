@@ -87,6 +87,9 @@ function flyTo(t, dist, dir) {
   const d = (dir || cam.position.clone().sub(ctl.target)).normalize();
   // the open panel covers the right edge: aim so the target sits in the free area
   const to = t.clone(), side = !$('panel').hidden && W > 760 ? 215 / H * 2 * Math.tan(cam.fov * Math.PI / 360) * dist : 0;
+  // the path panel covers the left edge in the same way
+  const px = !$('path').hidden && W > 760 ? -(W > 1100 ? 232 : 120) / H * 2 * Math.tan(cam.fov * Math.PI / 360) * dist : 0;
+  if (px) to.add(new THREE.Vector3().crossVectors(cam.up, d).normalize().multiplyScalar(px));
   if (side) to.add(new THREE.Vector3().crossVectors(cam.up, d).normalize().multiplyScalar(side));
   if (!$('panel').hidden && W <= 760) to.addScaledVector(new THREE.Vector3().crossVectors(d, new THREE.Vector3().crossVectors(cam.up, d)).normalize(), -.2 * 2 * Math.tan(cam.fov * Math.PI / 360) * dist);
   fly = { t0: performance.now(), d: calm ? 1 : 900, a: ctl.target.clone(), b: to, pa: cam.position.clone(), pb: to.clone().addScaledVector(d, dist) }; dirty = true;
@@ -195,7 +198,7 @@ function select(i, keep) {
     $('panel').innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="area" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)}</div><h1>${tex(n.name)}</h1><div class="msc">${n.parent ? `${KIND[n.kind][0]} in <a data-n="${n.par}" href="#${n.parent}">${esc(nodes[n.par].name)}</a>` : 'MSC ' + esc(n.msc)}</div>
 <p class="text">${linked(n)}</p><div class="acts"><button data-path="a">Path from here</button><button data-path="b">Path to here</button></div>
 ${n.thm.length ? `<h2>Key results</h2><ul class="thm">${n.thm.map(t => `<li>${tex(t)}</li>`).join('')}</ul>` : ''}${n.lean.length ? `<h2>In Mathlib</h2><ul class="lean">${n.lean.map(([l, u]) => `<li><a target="_blank" rel="noopener" href="https://leanprover-community.github.io/mathlib4_docs/${esc(u)}#${encodeURIComponent(l)}">${esc(l)}</a></li>`).join('')}</ul>` : ''}${sec('Needs', n.needs)}${n.sub.length ? `<h2>Definitions and milestones, in learning order</h2><ol class="steps">${n.sub.map(j => `<li><button data-n="${j}" style="--c:${c.color}"><i class="dot k${nodes[j].kind}"></i><span>${esc(plain(nodes[j].name))}</span>${nodes[j].lean.length ? '<small>Mathlib</small>' : ''}</button></li>`).join('')}</ol>` : ''}${sec('Used for', n.used)}${sec('Builds on', n.pre)}${sec('Leads to', bySize(n.next))}
-${br.length ? `<h2>Connections</h2><ul class="br">${br.map(([j, e]) => `<li><button data-n="${j}" style="--c:${clusters[nodes[j].c].color}"><i class="dot"></i><b>${esc(nodes[j].name)}</b>${e.l ? `<small>${esc(e.l)}</small>` : ''}</button></li>`).join('')}</ul>` : ''}${sec('Nearby', bySize(loc.map(x => x[0])))}${sec('See also', bySize(see))}${n.read.length ? `<h2>Standard references</h2><ul class="thm">${n.read.map(r => `<li>${tex(r)}</li>`).join('')}</ul>` : ''}${n.parent ? sec('In the same field', nodes[n.par].sub.filter(j => j !== i && !see.includes(j) && !n.needs.includes(j) && !n.used.includes(j))) : ''}`;
+${br.length ? `<h2>Connections</h2><ul class="br">${br.map(([j, e]) => `<li><button data-n="${j}" style="--c:${clusters[nodes[j].c].color}"><i class="dot"></i><b>${esc(nodes[j].name)}</b></button>${e.l ? `<small>${conn(e)}</small>` : ''}</li>`).join('')}</ul>` : ''}${sec('Nearby', bySize(loc.map(x => x[0])))}${sec('See also', bySize(see))}${n.read.length ? `<h2>Standard references</h2><ul class="thm">${n.read.map(r => `<li>${tex(r)}</li>`).join('')}</ul>` : ''}${n.parent ? sec('In the same field', nodes[n.par].sub.filter(j => j !== i && !see.includes(j) && !n.needs.includes(j) && !n.used.includes(j))) : ''}`;
     $('panel').scrollTop = 0;
     if (!keep) flyTo(n.v, n.parent ? 95 : 150);
     local.build(i);
@@ -205,6 +208,8 @@ ${br.length ? `<h2>Connections</h2><ul class="br">${br.map(([j, e]) => `<li><but
 $('panel').addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); if (b.dataset.n) select(+b.dataset.n); else if ('close' in b.dataset) select(-1); else if (b.dataset.path) { openPath(true); $(b.dataset.path === 'a' ? 'pA' : 'pB').value = nodes[sel].name; runPath(); $(b.dataset.path === 'a' ? 'pB' : 'pA').focus(); } });
 $('panel').addEventListener('pointerover', e => { const b = e.target.closest('[data-n]'); setHov(b ? +b.dataset.n : -1); }); $('panel').addEventListener('pointerleave', () => setHov(-1));
 
+// a connection with the entry it goes through: linked inside the label if it is named there, otherwise added
+const conn = e => { let h = esc(e.l); const rest = []; for (const v of e.via || []) { const nm = plain(nodes[v].name), at = e.l.toLowerCase().indexOf(nm.toLowerCase()), a = t => `<a data-n="${v}" href="#${nodes[v].id}">${esc(t)}</a>`; if (at >= 0 && !h.includes('<a')) h = esc(e.l.slice(0, at)) + a(e.l.slice(at, at + nm.length)) + esc(e.l.slice(at + nm.length)); else rest.push(a(nm)); } return h + (rest.length ? ` (via ${rest.join(', ')})` : ''); };
 // ---------- local graph
 const local = (() => {
   const c = $('lg'), g = c.getContext('2d'); let P = [], E = [], root = -1, depth = 1, heat = 0, h = -1, w = 0, ht = 0, tf = { s: 1, x: 0, y: 0 };
@@ -265,13 +270,13 @@ function runPath() {
     path = shortest(A, B, pathUsed); $('pMore').hidden = !path;
     if (!path) o.textContent = 'No chain of links joins these two fields.';
     else {
-      const rel = (e, a, b) => e.l || (e.t === 'part' ? (nodes[a].par === b ? 'belongs to' : 'contains') : e.t === 'need' ? (nodes[b].needs.includes(a) ? 'is needed for' : 'needs') : e.t === 'ref' ? 'related' : '') || (nodes[b].pre.includes(a) ? 'is a prerequisite for' : nodes[a].pre.includes(b) ? 'builds on' : 'closely related');
-      o.innerHTML = path.nodes.map((n, k) => `<li><button class="f" data-n="${n}" style="--c:${clusters[nodes[n].c].color}"><i class="dot"></i>${esc(nodes[n].name)}</button>${path.edges[k] ? `<span class="e">${esc(rel(path.edges[k], n, path.nodes[k + 1]))}</span>` : ''}</li>`).join('');
+      const rel = (e, a, b) => (e.l ? conn(e) : '') || esc( (e.t === 'part' ? (nodes[a].par === b ? 'belongs to' : 'contains') : e.t === 'need' ? (nodes[b].needs.includes(a) ? 'is needed for' : 'needs') : e.t === 'ref' ? 'related' : '') || (nodes[b].pre.includes(a) ? 'is a prerequisite for' : nodes[a].pre.includes(b) ? 'builds on' : 'closely related'));
+      o.innerHTML = path.nodes.map((n, k) => `<li><button class="f" data-n="${n}" style="--c:${clusters[nodes[n].c].color}"><i class="dot"></i>${esc(nodes[n].name)}</button>${path.edges[k] ? `<span class="e">${rel(path.edges[k], n, path.nodes[k + 1])}</span>` : ''}</li>`).join('');
       if (sel >= 0) select(-1);
       const c = path.nodes.reduce((s, n) => s.add(nodes[n].v), new THREE.Vector3()).divideScalar(path.nodes.length), r = Math.max(45, ...path.nodes.map(n => nodes[n].v.distanceTo(c)));
       // look at the path broadside, so its steps are spread out on screen
       const ab = nodes[B].v.clone().sub(nodes[A].v).normalize(), d = cam.position.clone().sub(ctl.target).normalize(); d.addScaledVector(ab, -d.dot(ab)); if (d.lengthSq() < .05) d.set(0, 0, 1);
-      flyTo(c, fitDist(r * 1.08), d);
+      flyTo(c, fitDist(r * (W > 1100 ? 1.2 : 1.08)), d);
     }
   }
   restyle();
@@ -280,7 +285,7 @@ $('bPath').onclick = () => { const v = $('path').hidden; openPath(v); if (v) { i
 $('pMore').onclick = () => { if (!path) return; path.edges.forEach(e => pathUsed.set(e.k, (pathUsed.get(e.k) || 0) + 1)); runPath(); };
 $('pX').onclick = () => openPath(false); $('pSwap').onclick = () => { [$('pA').value, $('pB').value] = [$('pB').value, $('pA').value]; runPath(); };
 for (const id of ['pA', 'pB']) { $(id).addEventListener('input', runPath); $(id).addEventListener('focus', e => e.target.select()); }
-$('pOut').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) select(+b.dataset.n); });
+$('pOut').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { e.preventDefault(); select(+b.dataset.n); } });
 
 // ---------- search
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[–—-]/g, ' ');

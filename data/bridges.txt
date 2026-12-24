@@ -1020,7 +1020,7 @@ symmetric-functions | category-o | BGG resolution ↔ Jacobi–Trudi identity
 algebraic-combinatorics | type-theory | Combinatorial species ↔ data types
 discrete-geometry | dimension-theory | Lebesgue's paving theorem
 teichmuller-theory | quadratic-forms | ℍ as the space of binary quadratic forms
-transcendental-number-theory | computability-theory | Macintyre–Wilkie: decidability of ℝ_exp
+schanuels-conjecture | computability-theory | Macintyre–Wilkie: decidability of ℝ_exp
 p-adic-hodge-theory | deformation-theory | Beilinson: derived de Rham complex
 deformation-theory | model-categories | Quillen's cotangent complex
 modular-forms | elliptic-pde | Lin–Wang: mean field equations on tori

@@ -59,3 +59,4 @@ body.sel #key{display:none}
 #panel ul.lean{list-style:none;margin:0;padding:0;font:14px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
 #key [data-lean][aria-pressed]{text-decoration:none;color:var(--dim);margin-left:10px}#key [data-lean][aria-pressed=true]{color:#14161a;background:#e9e7e1;text-shadow:none}
 #pMore{margin-top:10px;font-size:14px;padding:5px 10px}
+.br li{padding:5px 0}.br button{padding:0!important}.br small{display:block;margin-left:18px}#pOut .e a{color:var(--ink);text-decoration:underline;text-decoration-color:#6b7280;text-underline-offset:3px}

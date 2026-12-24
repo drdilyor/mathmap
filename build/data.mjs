@@ -85,11 +85,23 @@ export function load(root, leanNames) {
     if (!l.trim() || l.startsWith('#')) continue;
     const [x, y, label = ''] = l.split('|').map(s => s.trim());
     if (!idx.has(x) || !idx.has(y)) { errors.push(`bridge: unknown "${idx.has(x) ? y : x}"`); continue; }
-    const a = idx.get(x), b = idx.get(y), kk = key(a, b);
+    // an end may be an entry: the connection then lives there, and the fields inherit it (with "via")
+    const ends = [x, y].map(id => byId.get(id)), via = ends.filter(n => n.parent).map(n => idx.get(n.id)), top = ends.map(n => idx.get(n.parent || n.id));
+    if (via.length) { const p = idx.get(x), q = idx.get(y), o = edges.get(key(p, q)); if (o) o.l ||= label; else edges.set(key(p, q), { a: Math.min(p, q), b: Math.max(p, q), t: 'ref', l: label }); }
+    const [a, b] = top, kk = key(a, b); if (a === b) continue;
     if (seen.has(kk)) errors.push(`bridge duplicate: ${x} | ${y}`); seen.add(kk);
     const old = edges.get(kk);
-    if (old) { old.l = label; if (old.t === 'ref' || old.t === 'need') old.t = 'bridge'; } // already adjacent: keep it as a local link, just named
-    else edges.set(kk, { a: Math.min(a, b), b: Math.max(a, b), t: 'bridge', l: label });
+    if (old) { old.l = label; if (via.length) old.via = via; if (old.t === 'ref' || old.t === 'need') old.t = 'bridge'; } // already adjacent: keep it as a local link, just named
+    else edges.set(kk, { a: Math.min(a, b), b: Math.max(a, b), t: 'bridge', l: label, ...(via.length && { via }) });
+  }
+  // a label that names an entry points to it, and the entry is tied to both fields
+  for (const e of [...edges.values()]) if (e.l && !nodes[e.a].parent && !nodes[e.b].parent) {
+    const found = [...new Set(e.l.toLowerCase().match(/[\p{L}]+/gu) || [])].flatMap(w => byWord.get(w) || []).sort((p, q) => p.k - q.k).filter(o => {
+      const n = nodes[o.i]; if (!n.parent || !o.r.test(e.l)) return false; if ([nodes[e.a].id, nodes[e.b].id].includes(n.parent)) return true;
+      // an entry of a third field counts only if the label, or a part of it, is exactly its name ("Riemann hypothesis for curves" is not the Riemann hypothesis)
+      return e.l.replace(/\([^)]*\)/g, '').split(/[;:↔⇔⇒,]/).some(t => new RegExp('^(?:the )?' + o.r.source.replace(/^\(\?<![^)]*\)/, '').replace(/\(\?!\[[^\]]*\]\)$/, '') + '$', 'iu').test(t.trim()));
+    });
+    if (found.length) { const o = found[0]; e.via = [...new Set([...(e.via || []), o.i])]; for (const f of [e.a, e.b]) if (idx.get(nodes[o.i].parent) !== f) add(o.i, f, 'ref'); }
   }
   // prerequisites must be acyclic
   const st = new Map(); const visit = (id, trail) => { if (st.get(id) === 2) return; if (st.get(id) === 1) { errors.push('prerequisite cycle: ' + [...trail.slice(trail.indexOf(id)), id].join(' → ')); return; } st.set(id, 1); for (const p of byId.get(id).pre) if (byId.has(p)) visit(p, [...trail, id]); st.set(id, 2); };

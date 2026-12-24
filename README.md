@@ -28,7 +28,7 @@ the Mathlib links and the connection labels have been reviewed by sample only an
 
   The id is made from the name (`Zorn's lemma` → `zorns-lemma`). If the text contains the multi-word name of another entry, the two are linked automatically.
 
-- `data/bridges.txt`: long-range links, `id | id | label`. The label may be empty. They do not affect positions.
+- `data/bridges.txt`: long-range links, `id | id | label`. The label may be empty. An end may be an entry instead of a field (preferred if the connection is about that entry): it is shown there, and the two fields inherit the link, so paths still find it. They do not affect positions.
 
 Then run `npm run build`. It stops on unknown ids, duplicates, prerequisite cycles and invalid LaTeX.
 Positions are recomputed on each build, so adding fields can shift the map.
